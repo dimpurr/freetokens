@@ -1149,7 +1149,11 @@ def translate_dataset(base):
         lo["note"] = zh_text(lo.get("note") or "")
         ls = l.get("limits_stated") or {}
         ls["note"] = zh_text(ls.get("note") or "")
-        l["ends"]["note"] = zh_text((l.get("ends") or {}).get("note") or "")
+        # Preserve the source's uncertainty before free-text translation changes its wording.
+        end_note = (l.get("ends") or {}).get("note") or ""
+        end_events = " ".join(e.get("text", "") for e in z.get("events", []) if e.get("kind") == "ended" and l["id"] in e.get("lanes", []))
+        l["ends"]["approximate"] = bool(re.search(r"approx|upper bound", end_note + " " + end_events, re.I))
+        l["ends"]["note"] = zh_text(end_note)
         l["started"]["note"] = zh_text((l.get("started") or {}).get("note") or "")
         if (l.get("pool") or {}).get("note"):
             l["pool"]["note"] = zh_text(l["pool"]["note"])

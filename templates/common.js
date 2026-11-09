@@ -138,6 +138,7 @@ const evId = (e) => `ev-${e.date.replace(/[^0-9]/g, "")}-${((e.lanes || [])[0] |
 const findEv = (l, pred) => D.events.find((e) => (e.lanes || []).includes(l.id) && pred(e));
 const whenLink = (s, ev) => ev ? `<a class="when" href="#${evId(ev)}">${esc(absDate(s))}</a>` : esc(absDate(s));
 const endedEvent = (l) => findEv(l, (e) => e.kind === "ended");
+const approximateEnd = (l, e) => !!l.ends.approximate || /approx|upper bound|近似|上界|不晚于/i.test((l.ends.note || "") + " " + ((e && e.text) || ""));
 const startEvent = (l) => l.started.date && findEv(l, (e) => e.date === l.started.date);
 const announceEvent = (l) => l.ends.announced && findEv(l, (e) => e.end_date === l.ends.announced);
 
@@ -146,7 +147,7 @@ function endInfo(l) {
   const conf = l.ends.confidence;
   if (l.status === "ended") {
     const e = endedEvent(l);
-    return { main: e ? `${Tx("ended", "ended")} ${relDays(pd(e.date).t) || absDate(e.date)}` : Tx("ended", "ended"), sub: e ? whenLink(e.date, e) : "" };
+    return { main: e ? (approximateEnd(l, e) ? (ZH ? "不晚于该日结束" : "Ended by this date") : `${Tx("ended", "ended")} ${relDays(pd(e.date).t) || absDate(e.date)}`) : Tx("ended", "ended"), sub: e ? whenLink(e.date, e) : "" };
   }
   if (l.status === "unavailable") return { main: Tx("not answering", "not answering"), sub: `${Tx("at last check,", "at last check,")} ${esc(absDate(l.checked.date))}` };
   const end = effEnd(l);
@@ -467,7 +468,7 @@ function renderChart(el, rows, fit = false, stick = false) {
     if (l.status === "unavailable" || l.status === "ended") {
       const e = endedEvent(l), stop = e ? pd(e.date).t : todayT;
       segs += `<div class="seg past unavailable" style="left:${pct(from)};width:calc(${pct(stop)} - ${pct(from)})"></div>`;
-      if (e) segs += `<div class="note" style="left:calc(${pct(stop)} + 8px)">ended ${esc(absDate(e.date).replace(" UTC", ""))}</div>`;
+      if (e) segs += `<div class="note" style="left:calc(${pct(stop)} + 8px)">${approximateEnd(l, e) ? (ZH ? "不晚于 " : "ended by ") : (ZH ? "结束于 " : "ended ")}${esc(absDate(e.date).replace(" UTC", ""))}</div>`;
     } else {
       const pastEnd = l.status === "overdue" && ann ? ann : todayT;
       segs += `<div class="seg past" style="left:${pct(from)};width:calc(${pct(Math.min(pastEnd, todayT))} - ${pct(from)})"></div>`;
