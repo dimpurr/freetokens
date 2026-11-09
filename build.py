@@ -2076,7 +2076,8 @@ def render_md_article(md_text, ctx, slug):
         if not wh:
             sys.exit(f"✗ {slug}: cannot read image dimensions: {src[:60]}")
         ctx["imgs"].append((slug, src))
-        img = f'<a class="fig-img" href="/blog/{slug}/{src}"><img src="/blog/{slug}/{src}" alt="{html.escape(alt)}" width="{wh[0]}" height="{wh[1]}" loading="lazy"></a>'
+        base = "preview" if ctx.get("draft") else "blog"
+        img = f'<a class="fig-img" href="/{base}/{slug}/{src}"><img src="/{base}/{slug}/{src}" alt="{html.escape(alt)}" width="{wh[0]}" height="{wh[1]}" loading="lazy"></a>'
         dark = src[:-len("-light.webp")] + "-dark.webp" if src.endswith("-light.webp") else None
         dp = article_img_path(slug, dark) if dark else None
         if dp is not None:  # light/dark pair (article-images: shot.py --theme both): the reader's mode picks one; CSS hides the other, lazy loading skips it
@@ -2084,8 +2085,8 @@ def render_md_article(md_text, ctx, slug):
             if not dwh:
                 sys.exit(f"✗ {slug}: cannot read image dimensions: {dark[:60]}")
             ctx["imgs"].append((slug, dark))
-            img = (f'<a class="fig-img theme-light" href="/blog/{slug}/{src}"><img src="/blog/{slug}/{src}" alt="{html.escape(alt)}" width="{wh[0]}" height="{wh[1]}" loading="lazy"></a>'
-                   f'<a class="fig-img theme-dark" href="/blog/{slug}/{dark}"><img src="/blog/{slug}/{dark}" alt="{html.escape(alt)}" width="{dwh[0]}" height="{dwh[1]}" loading="lazy"></a>')
+            img = (f'<a class="fig-img theme-light" href="/{base}/{slug}/{src}"><img src="/{base}/{slug}/{src}" alt="{html.escape(alt)}" width="{wh[0]}" height="{wh[1]}" loading="lazy"></a>'
+                   f'<a class="fig-img theme-dark" href="/{base}/{slug}/{dark}"><img src="/{base}/{slug}/{dark}" alt="{html.escape(alt)}" width="{dwh[0]}" height="{dwh[1]}" loading="lazy"></a>')
         mc = re.match(r"^(.*?)\s*(?:Source:|来源：)\s*(\S+)\s*(?:[Ss]hot:|截图：)\s*(\d{4}-\d{2}-\d{2})\s*$", cap)
         if not mc:
             return f'<figure>{img}<figcaption>{html.escape(cap)}</figcaption></figure>'
@@ -2237,7 +2238,7 @@ def build_blog(lanes, events, models, today, mode, lang="en"):
 
     def render_one(slug_, meta, body_md, url):
         srcs = {s["id"]: s for s in meta.get("sources", [])}
-        ctx = dict(ctx_base, sources=srcs, imgs=[])
+        ctx = dict(ctx_base, sources=srcs, imgs=[], draft=bool(meta.get("draft", False)))
         html_body, cites = render_md_article(body_md, ctx, slug_)
         unused = [s["id"] for s in meta.get("sources", []) if s["id"] not in cites]
         if unused:
@@ -2276,7 +2277,7 @@ def build_blog(lanes, events, models, today, mode, lang="en"):
                "author": {"@type": "Person", "name": "Dim", "url": f"{SITE}/about"},
                "inLanguage": "zh-CN" if zh else "en"}]
         for _, src in ctx["imgs"]:
-            BLOG_IMGS.append((slug_, src))
+            BLOG_IMGS.append((slug_, src, bool(meta.get("draft", False))))
         return (title, desc, ld, body)
 
     drafts = {}
@@ -2851,11 +2852,11 @@ def main():
         if nested:  # every page is x.html served at /x; a nested index.html would need /x/ and loop with nginx's slash rule
             sys.exit(f"✗ nested index.html is not allowed (use <dir>.html): {nested}")
         import shutil as _sh
-        for slug, src in BLOG_IMGS:
+        for slug, src, draft in BLOG_IMGS:
             s = article_img_path(slug, src)
             if s is None:
                 sys.exit(f"✗ {slug}: image missing at copy: {src[:60]}")
-            d = dist / "blog" / slug / src
+            d = dist / ("preview" if draft else "blog") / slug / src
             d.parent.mkdir(parents=True, exist_ok=True)
             _sh.copyfile(s, d)
         for p, (h, b) in drafts_all.items():

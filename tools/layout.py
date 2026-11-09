@@ -71,7 +71,7 @@ def main(argv):
     if a.dist:
         a.base = serve(Path(a.dist))
         if a.pages == list(PAGES):  # every published article, both languages, not just the ones named above
-            for f in sorted(Path(a.dist).glob("blog/*.html")) + sorted(Path(a.dist).glob("zh/blog/*.html")):
+            for f in sorted(Path(a.dist).glob("blog/*.html")) + sorted(Path(a.dist).glob("zh/blog/*.html")) + sorted(Path(a.dist).glob("preview/*.html")) + sorted(Path(a.dist).glob("zh/preview/*.html")):
                 u = "/" + str(f.relative_to(a.dist))[:-5]
                 if u not in a.pages:
                     a.pages.append(u)
