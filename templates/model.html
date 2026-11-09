@@ -62,6 +62,7 @@ const ML = lanesOf(M.id);
       <span class="kicker">${mklink(M.maker)}${suspectedHTML(M)}</span>
       <h1>${esc(M.name)}</h1>
     </div></div>
+    ${M.id === "deepseek-v4.1-flash" ? `<p class="notes">${ZH ? "比较各渠道提供的免费 DeepSeek V4.1 Flash 使用条件与限额。" : "Compare free DeepSeek V4.1 Flash access and limits across channels."}</p>` : ""}
     ${M.notes ? `<p class="notes">${esc(M.notes)}</p>` : ""}
     ${M.snapshots ? `<p class="notes snaps">${Tx("Snapshots", "Snapshots")}: ${M.snapshots.map((s, i) => `<a class="mono" href="${esc(s.source)}" target="_blank" rel="noopener">${esc(s.id)}</a> <span class="muted">${esc(absDate(s.date))}${i === M.snapshots.length - 1 ? " · " + Tx("current", "current") : ""}</span>`).join(" → ")}</p>` : ""}
     <div class="stats">

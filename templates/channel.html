@@ -57,6 +57,7 @@ const CL = lanesOn(C);
       <span class="kicker">${esc(CL[0] ? lab("channel_type", CL[0].type) : Tx("free programs only", "free programs only"))}</span>
       <h1>${esc(C)}</h1>
     </div></div>
+    ${C === "OpenCode Zen" ? `<p class="notes">${ZH ? "查看 OpenCode Zen 当前免费模型、使用条件与核查日期。" : "See current free models on OpenCode Zen, their access conditions and check dates."}</p>` : ""}
     <p class="chlinks">${chLinks(C)}</p>
     ${CH[C] && CH[C].free_condition ? `<p class="chcond"><b>${Tx("Free if:", "Free if:")}</b> ${esc(CH[C].free_condition)}</p>` : ""}
     ${CH[C] ? `<p class="costline">${Tx("To start:", "To start:")} ${costHTML(C)} <span class="muted">${esc(CH[C].entry.note)}</span></p><p class="costline">${Tx("Use it:", "Use it:")} ${accessHTML(CH[C].access)}</p>` : ""}

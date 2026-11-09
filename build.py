@@ -865,6 +865,11 @@ def seo_model(m, lanes, today):
     free = [l for l in ml if l["status"] in FREE]
     chs = [l["channel"] for l in free]
     n = len(chs)
+    if m["id"] == "deepseek-v4.1-flash" and n:
+        channels = ", ".join(chs)
+        if LANG == "zh":
+            return brand_title(f"{m['name']} 免费 API：可用渠道与额度"), clip(f"查看 {m['name']} 的免费渠道：{channels}。各渠道的免费条件、限额和核查日期均有出处。")
+        return brand_title(f"Free {m['name']} API: channels and limits"), clip(f"Find where {m['name']} is available free via {channels}. Compare each channel's conditions, limits and check dates.")
     if LANG == "zh":
         if n == 0:
             core = f"{m['name']}：当前没有免费渠道"
@@ -930,6 +935,10 @@ def seo_channel(c, lanes, models):
                      + "; ".join(f"{o['name']}: {o['gets']['text']}" for o in os_) + ". Conditions, sources and dates."))
     free = [l for l in cl if l["status"] in FREE]
     names = {m["id"]: m["name"] for m in models}
+    if c == "OpenCode Zen":
+        if LANG == "zh":
+            return brand_title(f"OpenCode Zen 免费模型：{len(free)} 个及使用条件"), clip(f"查看 OpenCode Zen 当前 {len(free)} 个免费模型、使用条件、限额与核查日期。")
+        return brand_title(f"OpenCode Zen free models: {len(free)} now"), clip(f"Compare {len(free)} currently free models on OpenCode Zen, with access conditions, limits, sources and check dates.")
     if LANG == "zh":
         title = brand_title(f"{c} 上的免费模型：当前 {len(free)} 个")
         desc = clip(f"{c} 上跟踪的 {len(cl)} 个模型中有 {len(free)} 个免费（{label('channel_type', cl[0]['type'])}）："
