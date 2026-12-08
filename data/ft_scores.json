@@ -7378,6 +7378,36 @@
    "evidence": 0,
    "independent": 0,
    "sources": []
+  },
+  "qwen4-max": {
+   "status": "none",
+   "evidence": 0,
+   "independent": 0,
+   "sources": []
+  },
+  "seaglass-alpha": {
+   "status": "none",
+   "evidence": 0,
+   "independent": 0,
+   "sources": []
+  },
+  "toolcall": {
+   "status": "none",
+   "evidence": 0,
+   "independent": 0,
+   "sources": []
+  },
+  "tinsel-alpha": {
+   "status": "none",
+   "evidence": 0,
+   "independent": 0,
+   "sources": []
+  },
+  "subq-savant-1.4": {
+   "status": "none",
+   "evidence": 0,
+   "independent": 0,
+   "sources": []
   }
  }
 }

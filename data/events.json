@@ -4159,5 +4159,356 @@
       "label": "OpenRouter Stealth model page",
       "url": "https://openrouter.ai/stealth"
     }
+  },
+  {
+    "date": "2026-11-23",
+    "lanes": [
+      "qwen4-max-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/qwen4-max-free (Qwen4 Max Free) is listed at cost 0/0 in the OpenCode Zen model list at the 2026-11-23 daily check (106 models at our 09:31Z re-read); the entry gives canonical_id alibaba/qwen4-max with release_date 2026-11-16, 1,000,000 context and 262,144 max output, text/image/video input; the OpenCode docs Free-models section does not name qwen4 (0 hits), so no limited-time, retention or end-date terms are on record; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "lanes": [
+      "longcat-2.5-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-24",
+    "text": "the free id opencode/longcat-2.5-free is gone from the OpenCode Zen model list — no longcat id remains there at all (free or paid): last seen listed in our 2026-11-21T23:31Z read, our 2026-11-23T03:31Z re-read already had it out, the 2026-11-23T09:01Z daily check then reported it gone, and it stayed absent at our 2026-11-23T09:31Z and 2026-11-24T03:30Z re-reads (105 models at the last one, a second read 21 seconds later identical) — four absence observations across two days; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); the lane was added 2026-11-10 and last seen listed at our 2026-11-21T23:31Z catalogue read; no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "lanes": [
+      "longcat-2.5-go"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-24",
+    "text": "the free id opencode-go/longcat-2.5-free is gone from the OpenCode Go model list while the paid longcat-2.5 stays listed at $0.30 input / $1.20 output per 1M (canonical meituan/longcat-2.5, our 2026-11-24T03:30Z read): last seen listed in our 2026-11-21T23:31Z read, our 2026-11-23T03:31Z re-read already had it out, the 2026-11-23T09:01Z daily check then reported it gone, and it stayed absent at our 2026-11-23T09:31Z and 2026-11-24T03:30Z re-reads — four absence observations across two days; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); the lane was added 2026-11-10 and last seen listed at our 2026-11-21T23:31Z catalogue read; no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "lanes": [
+      "qwen4-max-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-24",
+    "text": "the free id opencode/qwen4-max-free, listed at our 2026-11-23 check, is gone from the OpenCode Zen model list: last seen listed at our 2026-11-23T09:31Z read; our first two re-reads already had it out the next day (2026-11-24T03:30Z and a same-day second read at 09:43Z), and it stayed absent at every re-read through our 2026-12-02T12:56Z check — eleven absence observations across ten days, first corroborated by two same-day re-reads on 2026-11-24; closed per the one-day rule for catalogue removals (ADR-022); the paid qwen4-max stays listed in the OpenCode Go catalogue at $1.50 input / $4.50 output per 1M (canonical alibaba/qwen4-max, our 2026-12-02 re-read); no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "lanes": [
+      "tidepool-alpha-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-26",
+    "text": "the free id opencode/tidepool-alpha-free is gone from the OpenCode Zen model list — no tidepool id remains in the Zen or Go lists at all (free or paid): last seen listed at our 2026-11-25T09:30Z read, the 2026-11-26T09:00Z daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent at every re-read through our 2026-12-02T12:56Z check — seven absence observations across seven days; closed per the one-day rule for catalogue removals (ADR-022); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "lanes": [
+      "ling-3.2-flash-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-28",
+    "text": "the :free listing inclusionai/ling-3.2-flash:free is gone from the OpenRouter models API — the free arm was replaced by a paid arm: last seen listed at our 2026-11-27T09:30Z read, the 2026-11-28T09:01Z daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent through our 2026-12-02T12:56Z check — five absence observations across five days; closed per the one-day rule for catalogue removals (ADR-022); the paid inclusionai/ling-3.2-flash that took its place at $0.30 input / $0.90 output per 1M at the 2026-11-28 re-read has itself also left the catalogue by our 2026-12-02 re-read; no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "lanes": [
+      "ling-3.2-flash-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-28",
+    "text": "the :free listing inclusionai/ling-3.2-flash:free is gone from the Kilo Code gateway catalogue — the free arm was replaced by a paid arm: last seen listed at our 2026-11-27T09:30Z read, the 2026-11-28T09:01Z daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent through our 2026-12-02T12:56Z check — five absence observations across five days; closed per the one-day rule for catalogue removals (ADR-022); the paid inclusionai/ling-3.2-flash that took its place at $0.30 input / $0.90 output per 1M at the 2026-11-28 re-read has itself also left the catalogue by our 2026-12-02 re-read; no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "own check of the Kilo Gateway model list",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "lanes": [
+      "hy4-flash-go"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-01",
+    "text": "the free id opencode-go/hy4-flash-free is gone from the OpenCode Go model list while the paid hy4-flash (canonical tencent/hy4-flash, release_date 2026-11-30) stays listed at $0.07 input / $0.281 output per 1M (our 2026-12-02T12:56Z re-read): last seen listed at our 2026-11-30T09:30Z read, the 2026-12-01T09:02Z daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent at our 2026-12-02 re-read — two absence observations, the first corroborated by a same-day re-read; closed per the one-day rule for catalogue removals (ADR-022); the Zen free id hy4-flash-free is unaffected and still listed; no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "beam-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-02",
+    "text": "the free id opencode/beam-free is gone from the OpenCode Zen model list — no beam id remains there at all (the Zen list and docs both dropped beam with no replacement on this channel): last seen listed at our 2026-12-01T09:30Z read, the 2026-12-02T09:02Z daily check first reported it gone and two same-day re-reads confirmed (09:30Z and our 12:56Z); first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); Reflection replaced the free Beam arm with a $0 beam-contributor arm on the Go, Vercel and Kilo catalogues the same day under contributor terms that permit training on prompts and outputs, and the paid reflection/beam on Vercel moved from $0 to $0.125 input / $0.40 output per 1M (our 2026-12-02 re-read); a same-window replacement is observed, not an announced rename (the official catalogues state none); no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "beam-go"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-02",
+    "text": "the free id opencode-go/beam-free is gone from the OpenCode Go model list: last seen listed at our 2026-12-01T09:30Z read, the 2026-12-02T09:02Z daily check first reported it gone and two same-day re-reads confirmed (09:30Z and our 12:56Z); first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); the Go list gained a $0 beam-contributor arm (canonical reflection/beam-1.0-501b-a23b) the same day under contributor terms that permit training on prompts and completions with 30-day retention and a training-endpoint toggle; a same-window replacement is observed, not an announced rename (the official catalogues state none); no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "beam-vercel"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-02",
+    "text": "the free id reflection/beam-free is gone from the Vercel AI Gateway catalogue: last seen listed at our 2026-12-01T09:30Z read, the 2026-12-02T09:02Z daily check first reported it gone and two same-day re-reads confirmed (09:30Z and our 12:56Z, two Vercel files md5-identical); first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); the paid reflection/beam stays listed but moved from $0 to $0.125 input / $0.40 output per 1M, and a $0 reflection/beam-contributor arm (contributor terms: Reflection may use prompts and outputs to improve its models) appeared the same day; a same-window replacement is observed, not an announced rename (the official catalogues state none); no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "lanes": [
+      "ampersand-v0.1-vercel"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-28",
+    "text": "the free tier this lane tracked has ended: the humansand/ampersand-v0.1 id is still listed in the Vercel AI Gateway catalogue (our 2026-12-02 re-reads confirm it present, two reads minutes apart md5-identical) but is no longer $0 — the lane was added on a $0 basis (our 2026-11-07 read and the 2026-11-23 read both priced it at $0/$0), and the first read that saw a non-zero price was our 2026-11-28T09:30Z check at $1.00 input / $5.20 output per 1M, unchanged through our 2026-12-02 re-read; the free arm was converted to paid, so the free lane is closed per the one-day rule for catalogue removals (ADR-022) with the price change dated to 2026-11-28; no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "lanes": [
+      "dots-3-note-preview-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-25",
+    "text": "the :free listing dots-studio/dots-3-note-preview:free is gone from the OpenRouter models API — this is its second removal (after a first removal on 2026-11-21 it was relisted at our 2026-11-23T09:31Z read, and the 2026-11-24T23:23Z daily check reported it gone again): our independent re-reads on 2026-11-25 (04:30Z and 09:30Z, the same day the daily check kept it in gone) found it out, and it has stayed absent at every re-read through our 2026-12-02T12:56Z check — nine independent absence observations across eight days, first corroborated by two same-day re-reads on 2026-11-25; closed per the one-day rule for catalogue removals (ADR-022); no dots variant (free or paid) is found in the OpenRouter catalogue; no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "lanes": [
+      "dots-3-note-preview-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-11-25",
+    "text": "the :free listing dots-studio/dots-3-note-preview:free is gone from the Kilo Code gateway catalogue — this is its second removal (after a first removal on 2026-11-21 it was relisted at our 2026-11-23T09:31Z read, and the 2026-11-24T23:23Z daily check reported it gone again): our independent re-reads on 2026-11-25 (04:30Z and 09:30Z, the same day the daily check kept it in gone) found it out, and it has stayed absent at every re-read through our 2026-12-02T12:56Z check — nine independent absence observations across eight days, first corroborated by two same-day re-reads on 2026-11-25; closed per the one-day rule for catalogue removals (ADR-022); no dots variant (free or paid) is found in the Kilo catalogue; no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+    "source": {
+      "label": "own check of the Kilo Gateway model list",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "lanes": [
+      "seaglass-alpha-free-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/seaglass-alpha-free (seaglass-alpha) is listed at cost/pricing 0 in the OpenCode Zen at the 2026-11-26 daily check (release_date 2026-11-26); may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "beam-contributor-go"
+    ],
+    "kind": "listed",
+    "text": "opencode-go/beam-contributor (beam) is listed at cost/pricing 0 in the OpenCode Go at the 2026-12-02 daily check (released 2026-12-01); may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "beam-contributor-vercel"
+    ],
+    "kind": "listed",
+    "text": "reflection/beam-contributor (beam) is listed at cost/pricing 0 in the Vercel AI Gateway at the 2026-12-02 daily check (released 2026-12-01); may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "scaledown-or"
+    ],
+    "kind": "listed",
+    "text": "scaledown/toolcall:free (toolcall) is listed at cost/pricing 0 in the OpenRouter at the 2026-12-02 daily check (released 2026-12-01); not_checked; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "scaledown-kilo"
+    ],
+    "kind": "listed",
+    "text": "scaledown/toolcall:free (toolcall) is listed at cost/pricing 0 in the Kilo Code at the 2026-12-02 daily check (released 2026-12-01); may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "own check of the Kilo Gateway model list",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lanes": [
+      "scaledown-vercel"
+    ],
+    "kind": "listed",
+    "text": "scaledown/toolcall (toolcall) is listed at cost/pricing 0 in the Vercel AI Gateway at the 2026-12-02 daily check (released 2026-12-01); unstated; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "lanes": [
+      "tinsel-alpha-or"
+    ],
+    "kind": "listed",
+    "text": "stealth/tinsel-alpha (tinsel-alpha) is listed at pricing prompt/completion 0 in the OpenRouter models API at the 2026-12-05 daily check (created 2026-12-04T02:40:12Z); not_checked; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "lanes": [
+      "tinsel-alpha-kilo"
+    ],
+    "kind": "listed",
+    "text": "stealth/tinsel-alpha (tinsel-alpha) is listed at pricing prompt/completion 0, isFree true, on the Kilo gateway at the 2026-12-05 daily check (created 2026-12-04T02:40:12Z); may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "own check of the Kilo Gateway model list",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "lanes": [
+      "tinsel-alpha-vercel"
+    ],
+    "kind": "listed",
+    "text": "stealth/tinsel-alpha (tinsel-alpha) is listed at pricing input/output 0 in the Vercel AI Gateway at the 2026-12-05 daily check (released 2026-12-04); may_train (the entry says prompts and outputs may be retained by the provider); catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "lanes": [
+      "tinsel-alpha-free-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/tinsel-alpha-free (tinsel-alpha) is listed at cost 0/0 in the OpenCode Zen model list at the 2026-12-05 daily check (release_date 2026-12-04); stealth, data retained 30 days and not used for training; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "lanes": [
+      "subq-savant-1.4-free-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/subq-savant-1.4-free (subq-savant-1.4) is listed at cost 0/0 in the OpenCode Zen model list at the 2026-12-05 daily check (release_date 2026-12-04); data retained to detect misuse and not used for training; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "lanes": [
+      "beam-contributor-kilo"
+    ],
+    "kind": "listed",
+    "text": "reflection/beam-contributor (beam) is listed at pricing prompt/completion 0, isFree true, on the Kilo gateway at the 2026-12-04 daily check (created 2026-12-01); the isFree flag had just flipped false to true; may_train; catalogue read only, no call was made",
+    "source": {
+      "label": "own check of the Kilo Gateway model list",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "lanes": [
+      "flint-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-03",
+    "text": "recursive/flint-v1.0:free is gone from the OpenRouter models API: the 2026-12-03 daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent through our 2026-12-06T09:14Z read; the free v1.1 arms (recursive/flint-v1.1:free, ~recursive/flint-latest:free) carry the listing instead; closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "lanes": [
+      "flint-vercel"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-03",
+    "text": "recursive/flint-v1.0 is gone from the Vercel AI Gateway catalogue: the 2026-12-03 daily check first reported it gone and our same-day 09:30Z re-read confirmed, and it stayed absent through our 2026-12-06T09:14Z read; recursive/flint-v1.1 carries the listing instead at $0; closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
   }
 ]

@@ -295,5 +295,15 @@
   "id": "particle-ai",
   "name": "Particle AI",
   "note": "Catalogue namespace for particle-ai/particle-1:free on OpenRouter and the Kilo gateway (our 2026-11-21 reads). Both catalogues describe Particle-1 as a token-efficient agentic coding model from Particle AI. No maker site was verified this round."
+ },
+ {
+  "id": "scaledown",
+  "name": "ScaleDown",
+  "note": "Catalogue namespace scaledown/ on the OpenRouter models API, the Kilo gateway and the Vercel AI Gateway for the Toolcall model (our 2026-12-02 reads). The catalogue entries self-describe Toolcall as a Constrained Decoding Model from ScaleDown. No maker site was verified this round."
+ },
+ {
+  "id": "subquadratic",
+  "name": "Subquadratic",
+  "note": "Catalogue namespace subquadratic/ on OpenCode Zen (canonical_id subquadratic/subq-savant-1.4), the Kilo gateway and the Vercel AI Gateway for the SubQ Savant 1.4 model (our 2026-12-06 reads). No maker site was verified this round."
  }
 ]

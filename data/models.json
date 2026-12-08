@@ -1056,5 +1056,45 @@
   "context": "1M",
   "image_input": "no",
   "notes": "Stealth reasoning model on OpenCode Zen (opencode/tidepool-alpha-free, read 2026-11-21): catalogue description \"Stealth reasoning model, free for a limited time\", release_date 2026-11-18, 1,048,576 context, 131,072 output, text input only. OpenCode docs do not name a maker (owned_by opencode is the platform label); the team uses the free period to collect feedback."
- }
+ },
+ {
+  "id": "qwen4-max",
+  "name": "Qwen4 Max",
+  "maker": "qwen",
+  "context": "1M",
+  "image_input": "yes",
+  "notes": "OpenCode Zen catalogue entry opencode/qwen4-max-free (our 2026-11-23T09:31Z read): name \"Qwen4 Max Free\", canonical_id alibaba/qwen4-max, release_date and last_updated 2026-11-16, 1,000,000 context, 262,144 max output, text/image/video input with tools and reasoning, cost 0/0, described as the flagship multimodal model for coding, office productivity, frontend design and complex agentic tasks. The OpenCode docs Free-models section does not name qwen4 (0 hits, 2026-11-23 read), so no free-period, retention or end-date terms are on record."
+ },
+ {
+  "id": "seaglass-alpha",
+  "name": "Seaglass Alpha (stealth)",
+  "maker": "undisclosed",
+  "context": "1M",
+  "image_input": "no",
+  "notes": "Stealth reasoning model on OpenCode Zen (opencode/seaglass-alpha-free, our 2026-12-02 read): catalogue description \"Stealth reasoning model, free for a limited time\", release_date 2026-11-26, 1,048,576 context, 131,072 output, text input only, cost 0/0. The catalogue gives no canonical_id and owned_by is the opencode platform label, so no maker is named; the OpenCode docs Privacy section states \"Seaglass Alpha Free: During its free period, collected data is retained and used to improve the model\", so the free-period data is retained and used for training."
+ },
+ {
+  "id": "toolcall",
+  "name": "Toolcall",
+  "maker": "scaledown",
+  "context": "1M",
+  "image_input": "no",
+  "notes": "ScaleDown Toolcall, a Constrained Decoding Model (CDM) for tool selection, listed as scaledown/toolcall:free on OpenRouter (canonical_slug scaledown/toolcall-20261201) and the Kilo gateway and as scaledown/toolcall on Vercel AI Gateway; created 2026-12-01, 1,000,000 context, text-only input/output. Entries self-describe ScaleDown as the maker (our 2026-12-02 reads)."
+ },
+  {
+    "id": "tinsel-alpha",
+    "name": "Tinsel Alpha (stealth)",
+    "maker": "undisclosed",
+    "context": "1M",
+    "image_input": "yes",
+    "notes": "Stealth model listed as stealth/tinsel-alpha on the OpenRouter models API, the Kilo gateway and the Vercel AI Gateway, and as opencode/tinsel-alpha-free on OpenCode Zen, all at $0 (our 2026-12-06 reads). The OpenRouter, Kilo and Vercel entries give context 1,048,576 and accept text plus image input. No catalogue names a maker (the id is under the stealth namespace and the Zen owned_by is the opencode platform label). OpenCode docs call it a stealth model free for a limited time while the team collects feedback and improves it; the Privacy section says its free-period data is \"Not used for model training\" but \"retained for 30 days\". Whether the three stealth/tinsel-alpha ids and the Zen tinsel-alpha-free id are one model is not stated by any catalogue."
+  },
+  {
+    "id": "subq-savant-1.4",
+    "name": "SubQ Savant 1.4",
+    "maker": "subquadratic",
+    "context": "4M",
+    "image_input": "yes",
+    "notes": "Subquadratic's long-context reasoning model, offered free as opencode/subq-savant-1.4-free on OpenCode Zen (canonical_id subquadratic/subq-savant-1.4, our 2026-12-06 read); the same model is priced, not free, as subquadratic/subq-savant-1.4 on the Kilo gateway and the Vercel AI Gateway. The Zen catalogue description says it \"reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input\". OpenCode docs state the free offering is time-limited with its own daily request limit and that the provider does not use your data for model training, retaining requests only to detect misuse."
+  }
 ]
