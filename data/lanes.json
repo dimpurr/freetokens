@@ -7174,12 +7174,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the :free listing baidu/ernie-5.5-flash-preview:free is gone from the OpenRouter models API: last present in our 2026-12-06 catalogue read; the 2026-12-07 daily free-catalogue check first reported it gone and our same-day 2026-12-07T09:32:33Z re-read confirmed the absence, and it stayed absent at our 2026-12-08T03:22:19Z re-read - two absence observations across two days, the first corroborated by a same-day re-read on 2026-12-07; closed per the one-day rule for catalogue removals (ADR-022) and the crouton precedent (first daily-report gone plus a same-day re-read); the same-window appearance of the paid base baidu/ernie-5.5-flash-preview (0.28/1.13) is a same-window lane-switch observation, not a same-ID free-to-paid conversion (the :free ID itself left the catalogue); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-11",
+   "date": "2026-12-07",
    "method": "catalogue"
   },
   "volume": {
@@ -7207,12 +7208,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the :free listing baidu/ernie-5.5-flash-preview:free is gone from the Kilo gateway model list: last present in our 2026-12-06 catalogue read; the 2026-12-07 daily free-catalogue check first reported it gone and our same-day 2026-12-07T09:32:33Z re-read confirmed the absence, and it stayed absent at our 2026-12-08T03:22:21Z re-read - two absence observations across two days, the first corroborated by a same-day re-read on 2026-12-07; closed per the one-day rule for catalogue removals (ADR-022) and the crouton precedent (first daily-report gone plus a same-day re-read); the same-window appearance of the paid base baidu/ernie-5.5-flash-preview (0.28/1.13, isFree false) is a same-window lane-switch observation, not a same-ID free-to-paid conversion (the :free ID itself left the catalogue); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-11",
+   "date": "2026-12-07",
    "method": "catalogue"
   },
   "volume": {
@@ -7938,5 +7940,74 @@
    "basis": "Kilo gateway free listing; this model not load-tested"
   },
   "note": "Kilo gateway entry: name \"Reflection: Beam 1.0 Contributor\", pricing prompt/completion 0, isFree true, mayTrainOnYourPrompts true, context 1,048,576, created 2026-12-01T00:00:00Z (our 2026-12-06T09:14Z read, 460 models). Description: \"Beam 1.0 Contributor is Reflection's Beam reasoning model for coding and agentic workflows, offered free under contributor terms: Reflection may use prompts and outputs to improve its models.\" The distinct-id paid arm reflection/beam-1.0-501b-a23b is separately listed (isFree false) and is not this lane. Observed the same window as the free reflection/beam-free arm leaving Kilo; no rename is stated by the official catalogue."
+ },
+ {
+  "id": "subq-savant-1.4-vercel",
+  "model": "subq-savant-1.4",
+  "channel": "Vercel AI Gateway",
+  "type": "router",
+  "model_id": "subquadratic/subq-savant-1.4",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://ai-gateway.vercel.sh/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-07",
+   "note": "first listed free at $0 at our 2026-12-07 catalogue read; the same ID was already in the Vercel catalogue on 2026-12-06 at input/output 0.10/0.50 (paid, not free), so the free listing starts 2026-12-07; the Vercel entry gives released 2026-12-02"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "may_train",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-08",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Vercel AI Gateway free model; this model not load-tested"
+  },
+  "note": "Vercel entry: name \"SubQ Savant 1.4\", owned_by subquadratic, released 2026-12-02, pricing input/output 0, context window and max 4,194,304 (our 2026-12-08T03:22Z read, 531 models). The entry description states it is Subquadratic's long-context reasoning model that reads up to 4,194,304 tokens in one request; zdr and no_training are both none (no zero-retention and no no-training commitment), so data is retained and the coarse data_policy bucket is may_train. The created timestamp 2025-08-21 is the gateway's shared seed value, not the build date. This is the paid base id (no -free suffix) whose Vercel price flipped from 0.10/0.50 on 2026-12-06 to $0 on 2026-12-07; the Kilo same-id arm keeps isFree false. No catalogue states it is the same offering as the OpenCode Zen/Go subq-savant-1.4-free arms."
+ },
+ {
+  "id": "subq-savant-1.4-free-go",
+  "model": "subq-savant-1.4",
+  "channel": "OpenCode Go",
+  "type": "agent_tool",
+  "model_id": "opencode-go/subq-savant-1.4-free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://opencode.ai/zen/go/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-06",
+   "note": "first seen in the 2026-12-06 daily free-catalogue check (Go cross-day added set); the Go entry gives release_date and last_updated 2026-12-06"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none",
+   "note": "Officially described as free for a limited time; no end date published"
+  },
+  "data_policy": "not_checked",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-08",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Go free model, allowance is per subscription; this model not load-tested"
+  },
+  "note": "Go entry: name \"SubQ Savant 1.4 Free\", canonical_id subquadratic/subq-savant-1.4, release_date 2026-12-06, last_updated 2026-12-06, cost text input/cache-read/output 0/0/0, owned_by opencode, open_weights false (our 2026-12-08T03:22Z read, 36 models). OpenCode Go docs state only \"SubQ Savant 1.4 Free: Free for a limited time\" and give no per-model data-training statement, so data_policy is not_checked on this channel; the OpenCode Zen free arm of the same model is may_train, but that determination is not carried across channels. Catalogue read only, no call was made."
  }
 ]

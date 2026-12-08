@@ -4510,5 +4510,55 @@
       "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
       "url": "https://ai-gateway.vercel.sh/v1/models"
     }
+  },
+  {
+    "date": "2026-12-06",
+    "lanes": [
+      "subq-savant-1.4-free-go"
+    ],
+    "kind": "listed",
+    "text": "opencode-go/subq-savant-1.4-free (subq-savant-1.4) is listed at cost 0/0 in the OpenCode Go model list at the 2026-12-06 daily check (release_date and last_updated 2026-12-06, the day it entered the Go list); canonical_id subquadratic/subq-savant-1.4; free for a limited time, no per-model data-training statement on the Go channel; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "lanes": [
+      "subq-savant-1.4-vercel"
+    ],
+    "kind": "listed",
+    "text": "subquadratic/subq-savant-1.4 (subq-savant-1.4) is listed at input/output 0 in the Vercel AI Gateway models API at our 2026-12-07 read; the same ID was input/output 0.10/0.50 (paid, not free) at our 2026-12-06 read, so the free listing begins 2026-12-07; data is retained (zdr and no_training both none); catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "lanes": [
+      "ernie-5.5-flash-preview-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-07",
+    "text": "baidu/ernie-5.5-flash-preview:free is gone from the OpenRouter models API: the 2026-12-07 daily check first reported it gone and our same-day 09:32:33Z re-read confirmed, and it stayed absent through our 2026-12-08T03:22:19Z read (last present 2026-12-06); the paid base baidu/ernie-5.5-flash-preview (0.28/1.13) appeared the same day as a same-window lane-switch, not a same-ID conversion; closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-07",
+    "lanes": [
+      "ernie-5.5-flash-preview-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-07",
+    "text": "baidu/ernie-5.5-flash-preview:free is gone from the Kilo gateway model list: the 2026-12-07 daily check first reported it gone and our same-day 09:32:33Z re-read confirmed, and it stayed absent through our 2026-12-08T03:22:21Z read (last present 2026-12-06); the paid base baidu/ernie-5.5-flash-preview (0.28/1.13, isFree false) appeared the same day as a same-window lane-switch, not a same-ID conversion; closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
   }
 ]
