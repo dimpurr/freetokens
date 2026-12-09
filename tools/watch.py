@@ -13,11 +13,16 @@ lane this same run already reported as gone (SCAN-PATCH-1208 item 5, FTI-PATROL-
 Channels: OpenRouter, OpenCode Zen/Go, Vercel AI Gateway, Kilo Code and SiliconFlow report $0 models (full);
 OVHcloud AI Endpoints, Groq, Google AI Studio and AIHubMix are gone-only (no per-model $0 price in their
 machine-readable list, so they only flag tracked lanes that vanished).
+Free always means a published price of 0, never an id suffix (WATCH-FIX-1209 item 1). A lane we closed (status
+ended) whose model_id is $0 in a full catalogue again is reported as a re-open candidate, 📔 latest.json "back"
+(item 2; the gemma-4-31b-it-kilo precedent). PAGES (promo pages with no catalogue) is empty on 2026-12-09: its one
+entry, the Qoder flashoffer page, answers 404 and has no current replacement (item 3); a page that answers 404
+from now on alerts once and then stays quiet, because this report is only delivered when it has a line in it.
 A new channel's first read is a baseline run: it reports no "new" (that would flood on onboarding) and instead
 prints the untracked free inventory. Groq and Google AI Studio need an API key (GROQ_API_KEY /
 GOOGLE_GEMINI_API_KEY from the environment or chco .env); when the key is absent the channel is skipped cleanly.
 """
-import json, os, re, sys, time, urllib.request, datetime as dt
+import json, os, re, sys, time, urllib.error, urllib.request, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,7 +49,8 @@ def _pool_policy():
 
 PASS_BAR, BORDER_BAR, MAIN_BAR = _pool_policy()  # FTI scale (the FTAA numbers, kept by ADR-036; main-session ruling 2026-11-01): 及格层 20-24 (retrieval / docs only), 擦线层 24-28, 主层 >= 28 (was 25/30/35 on the old AA scale; Dim, 2026-10-08)
 POOL_BAR = PASS_BAR  # lowest floor: anything at or above it is worth flagging
-# ids whose return to a free catalogue matters to someone: (channel, model_id) -> who to tell
+# ids whose return to a free catalogue matters to someone beyond the public record: (channel, model_id) -> who to
+# tell. Any closed lane whose id comes back at $0 is reported (reopen_candidates); this only adds a name to the line.
 WATCH_RETURN = {
     ("OpenCode Go", "opencode-go/space-bunny-free"): "m1max-dimmodel can restore the bunny arm (retired 2026-10-06)",
 }
@@ -120,6 +126,26 @@ def snapshot_hint(mid, tracked_ids):
     return None
 
 
+def reopen_candidates(lanes, ch, free, mode):
+    """Closed lanes (status ended) whose model_id is in this catalogue's free list again — WATCH-FIX-1209 item 2.
+    The precedent is gemma-4-31b-it-kilo: the same id came back at $0 on Kilo on 2026-12-08, so the lane went
+    ended→listed with a `listed` event and a note (commit 3c60a45e8). The old `back` list could never fire: it was
+    filtered out of `new`, and `new` skips every tracked model_id, so a lane we had closed was invisible to it by
+    construction (checked at 069e01949: latest.json back has been [] on every run since the key was added).
+    Only a "full" catalogue counts: a "gone"-mode dict is an availability list, not a $0 list.
+    `unavailable` lanes are deliberately left alone — that status is not "the free offer ended", and ids such as
+    opencode-go/iceman-contributor-free sit at $0 today, so including them would alert every day.
+    A reopen that is decided against is silenced by adding the id to IGNORE with the reason."""
+    if mode != "full":
+        return []
+    out = []
+    for l in lanes:
+        if l["status"] != "ended" or l["channel"] != ch or l["model_id"] not in free or (ch, l["model_id"]) in IGNORE:
+            continue
+        out.append({"channel": ch, "model_id": l["model_id"], "lane": l["id"], "note": WATCH_RETURN.get((ch, l["model_id"]))})
+    return out
+
+
 def zero(*vals):
     return all(str(v) in ("0", "0.0", "0.00") for v in vals)
 
@@ -132,6 +158,16 @@ def nzero(*vals):
         return False
 
 
+def num(v):
+    """A price as a float, or None when the field is absent or not a number (JSON true/false is not a price)."""
+    if isinstance(v, bool):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 # each catalogue: channel name as in lanes.json -> (ids that are free now, how our model_id is written)
 def openrouter():
     d = json.loads(get("https://openrouter.ai/api/v1/models"))["data"]
@@ -142,8 +178,22 @@ def openrouter():
 
 
 def opencode(url, prefix):
+    """Zen and Go publish a per-model price (cost.text.input.price / cost.text.output.price, $/M tokens):
+    free is both of them being 0. The "-free" id suffix is not the rule — WATCH-FIX-1209 item 1: keeping only
+    suffixed ids missed opencode-go/beam-contributor (published 0/0 under a plain id) and reported our listed
+    lane beam-contributor-go as 🕳️ gone on 2026-12-09, and it also carried `big-pickle` as a hard-coded name.
+    Only the base price counts: a cost.text.multipliers window (a 0× night rate, say) is not a free lane."""
     d = json.loads(get(url))["data"]
-    return {f"{prefix}/{m['id']}": m["id"] for m in d if m["id"].endswith("-free") or m["id"] == "big-pickle"}
+
+    def price_pair(m):
+        c = (m.get("cost") or {}).get("text") or {}
+        return num((c.get("input") or {}).get("price")), num((c.get("output") or {}).get("price"))
+
+    pairs = [price_pair(m) for m in d]
+    if d and not any(p is not None and q is not None for p, q in pairs):
+        # an empty free list would read as "every tracked OpenCode lane left", which is never the right answer
+        raise RuntimeError(f"{prefix} catalogue publishes no per-model prices (page shape changed)")
+    return {f"{prefix}/{m['id']}": m["id"] for m, (p, q) in zip(d, pairs) if (p, q) == (0.0, 0.0)}
 
 
 def vercel():
@@ -161,14 +211,69 @@ def kilo():
             and not m["id"].startswith(("kilo-auto/", "openrouter/"))}  # router pseudo-models are routing meta, not models
 
 
+def rsc_payload(html):
+    """The unescaped Next.js flight payload of a page. siliconflow.cn ships its page state inside
+    self.__next_f.push([1,"..."]) string literals, so the escaping comes off with json.loads, not with string
+    surgery (WATCH-FIX-1209 item 4; page shape read 2026-12-09T17:23Z)."""
+    out = []
+    for lit in re.findall(r'self\.__next_f\.push\(\[1,(".*?")\]\)</script>', html, re.S):
+        try:
+            out.append(json.loads(lit))
+        except ValueError:
+            pass  # a chunk we cannot read is not a reason to lose the ones we can
+    return "".join(out)
+
+
+def json_array_at(text, start):
+    """The text of the JSON array beginning at text[start] (string-aware balanced slice), or None if it never closes."""
+    depth, i, instr, esc = 0, start, False, False
+    while i < len(text):
+        c = text[i]
+        if instr:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                instr = False
+        elif c == '"':
+            instr = True
+        elif c in "[{":
+            depth += 1
+        elif c in "]}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1]
+        i += 1
+    return None
+
+
+def sf_model_list(html):
+    """SiliconFlow's model plaza as a list of dicts. The list used to sit in the page as `{"modelId":"org/model",…}`
+    text, which a split on that literal could walk record by record; the 2026-12 page build escapes it one level
+    deeper and no longer puts modelId first, so the split found nothing and the channel failed for 13 straight
+    days. It is still the same array inside the payload, so it is read as JSON now."""
+    payload = rsc_payload(html) or html  # `or html`: a page that is not Next.js flight is checked as itself
+    best = []
+    for m in re.finditer(r'[{,]"data":\[', payload):
+        seg = json_array_at(payload, m.end() - 1)
+        try:
+            arr = json.loads(seg) if seg else None
+        except ValueError:
+            continue
+        if isinstance(arr, list) and arr and isinstance(arr[0], dict) and "modelName" in arr[0] and len(arr) > len(best):
+            best = arr
+    if not best:
+        raise RuntimeError("model plaza page no longer embeds the model list (page shape changed)")
+    return [x for x in best if isinstance(x, dict) and x.get("modelName")]
+
+
 def siliconflow():
     # free = model-level price "0" (¥/M tokens) on the China model plaza; v1/models is 401 without a key and no chco key exists
     global SF_CONFLICTS, SF_WEAK
     SF_CONFLICTS = []
     SF_WEAK = set()
-    txt = get("https://siliconflow.cn/models").replace('\\\"', '"')
-    if '{"modelId":"' not in txt:
-        raise RuntimeError("model plaza page no longer embeds the model list (page shape changed)")
+    models = sf_model_list(get("https://siliconflow.cn/models"))
     # Cross-check against the rendered pricing table: that table is authoritative for SiliconFlow
     # (the model plaza's price field is only a lead). A model present there with a non-free price is NOT free;
     # a model absent from it keeps the directory judgement but is marked as weak evidence.
@@ -189,16 +294,13 @@ def siliconflow():
         print(f"ℹ️ SiliconFlow pricing table unreadable ({str(e)[:60]}); falling back to directory-only (weak evidence)")
         price_table = {}
     free = {}
-    for c in txt.split('{"modelId":"')[1:]:
-        mid, price = re.search(r'"modelName":"([^"]+)"', c), re.search(r'"price":"?(-?[0-9.]+)"?', c)
-        sub = re.search(r'"subType":"([^"]*)"', c)
-        if sub and sub.group(1) in NOT_CHAT:
+    for m in models:
+        if (m.get("subType") or "") in NOT_CHAT:
             continue  # embedding / reranker / ASR / image endpoints: not a lane candidate even when $0
-        if not (mid and price and nzero(price.group(1))):
+        if not nzero(m.get("price")):
             continue
-        mid_val = mid.group(1)
-        name = re.search(r'"DisplayName":"([^"]+)"', c)  # field order is not stable, so pull each independently
-        display = name.group(1) if name else mid_val
+        mid_val = m["modelName"]
+        display = m.get("DisplayName") or mid_val
         if mid_val in price_table:
             if price_table[mid_val] is False:
                 seg = pricing_html[pricing_html.find(mid_val):pricing_html.find(mid_val) + 1500] if mid_val in pricing_html else ''
@@ -309,9 +411,15 @@ def screen(gone=()):
 
 
 # promo pages with no machine-readable catalogue: alert when the page text changes (e.g. an end date is announced)
-PAGES = {
-    "Qoder · Qwen3.8-Flash promo": ("https://docs.qoder.com/zh/events/flashoffer", "结束"),
-}
+# "Qoder · Qwen3.8-Flash promo" (https://docs.qoder.com/zh/events/flashoffer) is retired here (WATCH-FIX-1209
+# item 3, 2026-12-09): the URL answers 404 and no current docs.qoder.com page replaces it — the site's sitemap
+# lists /events/{offpeakrate,100credits,bogo,…} with no flashoffer, and the promo it watched ended 2026-11-06
+# (lane qwen3.8-flash-qoder closed 2026-11-11 on that page's own announcement). While it was listed, its ⚠️ line
+# made every daily report non-empty, i.e. a Telegram message a day about nothing. The dead URL is still cited as
+# evidence in data/channels.json, data/lanes.json and data/events.json: that is a data ticket, not this tool.
+PAGES = {}
+
+PAGE_GONE = "gone"  # state marker: this page answered 404/410, so it is reported once and then kept quiet
 
 
 def norm_name(s):
@@ -319,22 +427,39 @@ def norm_name(s):
 
 
 def page_changes(out):
+    """One line per page-watch event (empty list = nothing to say). A 404/410 is not a transient failure: the
+    daily report is delivered only when it has a line in it, so a permanently dead URL would alert every day
+    until a human deletes the entry — WATCH-FIX-1209 item 3. Such a page is reported the first time it is seen
+    gone and then stays silent (a network error keeps alerting, because that one can clear by itself)."""
     import hashlib, html as H
     state_f = out / "pages.json"
     state = json.loads(state_f.read_text()) if state_f.exists() else {}
     lines = []
     for name, (url, key) in PAGES.items():
+        prev = state.get(name)
         try:
             t = re.sub(r"<script.*?</script>|<style.*?</style>", "", get(url), flags=re.S)
             t = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", t)))
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                if prev != PAGE_GONE:
+                    lines.append(f"📄 {name} is gone (HTTP {e.code}) · {url} → retire this PAGES entry (the promo it watches "
+                                 f"has no current page, so there is nothing left to read here)")
+                state[name] = PAGE_GONE
+                continue
+            lines.append(f"⚠️ could not read {name}: {str(e)[:60]}")
+            continue
         except Exception as e:
             lines.append(f"⚠️ could not read {name}: {str(e)[:60]}")
             continue
         h = hashlib.sha1(t.encode()).hexdigest()
-        if name in state and state[name] != h:
+        if prev == PAGE_GONE:
+            lines.append(f"📄 {name} answers again after a 404 · check it ({url})")
+        elif prev is not None and prev != h:
             snips = [t[max(0, m.start() - 60):m.end() + 80] for m in re.finditer(key, t)][:2]
             lines.append(f"📄 {name} changed: " + " … ".join(snips) + f" ({url})")
         state[name] = h
+    state = {k: v for k, v in state.items() if k in PAGES}  # an entry retired from PAGES leaves no state behind
     state_f.write_text(json.dumps(state, ensure_ascii=False, indent=1))
     return lines
 
@@ -346,7 +471,7 @@ def main():
     tracked = {(l["channel"], l["model_id"]) for l in lanes}
     tracked_ids = {l["model_id"] for l in lanes}
     live = {(l["channel"], l["model_id"]): l for l in lanes if l["status"] in ("live", "listed", "overdue")}
-    new, gone, errors, skipped = [], [], [], []
+    new, gone, errors, skipped, back = [], [], [], [], []
     baseline_lines = []  # (channel, total free, [untracked entries]) printed only on a channel's first baseline run
     fail_f = out / "source_failures.json"  # P18: single-day failure is logged, alert only after 2 consecutive days
     fails = json.loads(fail_f.read_text()) if fail_f.exists() else {}
@@ -397,11 +522,11 @@ def main():
             else:
                 for mid, name in cands:
                     new.append({"channel": ch, "model_id": mid, "name": name, "snapshot_hint": snapshot_hint(mid, tracked_ids)})
+        back += reopen_candidates(lanes, ch, free, mode)  # item 2: a closed lane whose id is back at $0
         for (c, mid), l in live.items():
             if c == ch and mid not in free:
                 gone.append({"channel": ch, "model_id": mid, "lane": l["id"], "status": l["status"], "note": WATCH_GONE.get((ch, mid))})
-    back = [{"channel": c, "model_id": m, "note": n} for (c, m), n in WATCH_RETURN.items()
-            if any(x["channel"] == c and x["model_id"] == m for x in new)]
+    back.sort(key=lambda x: (x["channel"], x["model_id"]))
     new.sort(key=lambda x: x["name"])
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     fail_f.write_text(json.dumps(fails, ensure_ascii=False, indent=1))
@@ -409,7 +534,10 @@ def main():
     latest = {"checked": now, "back": back, "new": new, "gone": gone, "errors": errors,
               "skipped": skipped, "baseline": [e for _, _, ents in baseline_lines for e in ents]}
     (out / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1))
-    lines = page_changes(out) + [f"🔁 back in a free catalogue: {x['model_id']} · {x['channel']} → {x['note']}" for x in back]
+    lines = page_changes(out) + [f"🔁 back in a free catalogue: {x['model_id']} · {x['channel']} (lane {x['lane']}, ended)"
+                                 f" → re-open candidate: the same id is $0 again ⇒ ended→listed + a listed event + a note"
+                                 f" (gemma-4-31b-it-kilo, 2026-12-08)" + (f" · {x['note']}" if x.get("note") else "")
+                                 for x in back]
     if new:
         lines.append(f"🆕 {len(new)} free model(s) not on freetokens yet:")
         for x in new:
