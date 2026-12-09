@@ -4560,5 +4560,17 @@
       "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
       "url": "https://api.kilo.ai/api/gateway/models"
     }
+  },
+  {
+    "date": "2026-12-08",
+    "lanes": [
+      "gemma-4-31b-it-kilo"
+    ],
+    "kind": "listed",
+    "text": "google/gemma-4-31b-it:free (gemma-4-31b-it) is back in the Kilo gateway model list at prompt/completion 0 with isFree true and mayTrainOnYourPrompts true (expiration_date null) at our 2026-12-08T09:47:57Z read (470 models); the free id is absent from every daily snapshot 2026-11-26 through 2026-12-07 and present at 2026-12-08, so the current free listing first appears 2026-12-08 (it had first appeared 2026-11-03 and been removed 2026-11-04); the paid base google/gemma-4-31b-it stays listed with isFree false; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
   }
 ]
