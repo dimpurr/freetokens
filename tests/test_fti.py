@@ -229,7 +229,7 @@ def test_public_data_has_no_aa_values():
     for mid, e in scores.items():
         for s in e["sources"]:
             if s["name"] == "Artificial Analysis":
-                assert set(s) <= {"name", "benchmark", "url", "type", "used", "method"}, mid
+                assert set(s) <= {"name", "benchmark", "url", "type", "used", "method", "source_kind"}, mid  # source_kind = evidence category label (3ce1e2316), not an AA value
 
 
 def main():
