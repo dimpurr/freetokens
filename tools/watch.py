@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Daily watch: compare public free-model catalogues with data/lanes.json (stdlib only, no LLM).
 
-    python3 tools/watch.py [--out DIR] [--heartbeat]
+    python3 tools/watch.py [--out=DIR] [--heartbeat]
 
 Prints a short report only when something changed (new $0 models, or tracked lanes missing from a catalogue);
 prints nothing otherwise, unless --heartbeat. Writes DIR/latest.json (default ~/scratch/DimResearchS/freetokens-watch).
 A free model whose ID ends in a date and resembles a tracked ID is marked for manual confirmation (a snapshot of that model, or a separate one; ADR-037).
 A model that is not on freetokens yet has no FT Intelligence score, so a new free model is listed without one (ADR-036:
 no Artificial Analysis calls and no page scraping here). The weekly self-check (--heartbeat) lists tracked lanes whose FTI
-(its centre, for a band) is at or above the pass floor.
+(its centre, for a band) is at or above the pass floor; it re-reads data/lanes.json when it builds that list and skips any
+lane this same run already reported as gone (SCAN-PATCH-1208 item 5, FTI-PATROL-1208 §6.3).
 Channels: OpenRouter, OpenCode Zen/Go, Vercel AI Gateway, Kilo Code and SiliconFlow report $0 models (full);
 OVHcloud AI Endpoints, Groq, Google AI Studio and AIHubMix are gone-only (no per-model $0 price in their
 machine-readable list, so they only flag tracked lanes that vanished).
@@ -271,15 +272,31 @@ CATALOGUES = {
 BASELINED = {"Kilo Code", "SiliconFlow"}
 
 
-def screen():
+def screen(gone=()):
     """Weekly self-check (the Dots3 lesson): lanes already in our data that agents may use, score >= POOL_BAR
-    (FT Intelligence centre), still free, but never load-tested. Pool membership is not ours to know; just list them."""
+    (FT Intelligence centre), still free, but never load-tested. Pool membership is not ours to know; just list them.
+
+    SCAN-PATCH-1208 item 5 (FTI-PATROL-1208 §6.3): the evidence list is now built from a lanes.json read taken
+    HERE, at generation time, and from this run's own `gone` hits, not from the snapshot main() read before the
+    catalogue fetches. The 12-07 heartbeat listed 6 lanes as testable (longcat-2.5 zen/go, hy4-flash-go,
+    beam-vercel/zen/go) that were already ended by the time anyone read the report, and the same 12-07 report
+    said in its own 🕳️ section that two of those model_ids had left the catalogue. Two reasons, both in code now:
+    (1) a watch run is long (catalogue retries sleep 30s), so a data ticket can land a status change mid-run and
+    the printed `(listed)` would be stale by the time it reaches Dim; (2) even when lanes.json on disk still says
+    `listed`, this run's catalogue check is fresher evidence that the lane is gone, so the same lane must not be
+    offered as testable in the same report. Honest limit: neither trick fixes the 12-07 case on its own - there
+    the watch run simply happened before the ending was committed (跑分在先、落库在后); that needs the heartbeat
+    to run after the apply ticket, which is scheduling, not code."""
     sys.path.insert(0, str(ROOT))
     import build
     models = {m["id"]: m for m in build.load("models")}
     chans = {c["name"]: c for c in build.load_optional("channels", [])}
+    lanes_now = json.loads((ROOT / "data/lanes.json").read_text())  # re-read, not main()'s earlier snapshot
+    dropped = {x.get("lane") for x in (gone or []) if x.get("lane")}  # already reported as gone this run
     out = []
-    for l in build.load("lanes"):
+    for l in lanes_now:
+        if l["id"] in dropped:
+            continue
         a = (l.get("access") or chans.get(l["channel"], {}).get("access") or {})
         if l["status"] not in ("live", "listed", "overdue") or "no_automation" in a.get("rules", []) or a.get("form") not in ("api", "own_cli"):
             continue
@@ -416,7 +433,8 @@ def main():
     elif "--heartbeat" in sys.argv:
         print(f"freetokens watch · {now[:10]} · no catalogue changes this run (weekly heartbeat)")
     if "--heartbeat" in sys.argv:
-        todo = screen()
+        todo = screen(gone)  # SCAN-PATCH-1208 item 5: pass this run's gone[] so a lane already reported as
+        # missing from the catalogue is not offered as testable in the same report (FTI-PATROL-1208 §6.3)
         if todo:
             print(f"🔎 {len(todo)} lane(s) agents could use, score ≥{POOL_BAR}, never tested by us:")
             print("\n".join(f"  {s:g} · {n} · {c} ({st})" for s, n, c, st in todo))
