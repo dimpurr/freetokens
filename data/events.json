@@ -4572,5 +4572,117 @@
       "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
       "url": "https://api.kilo.ai/api/gateway/models"
     }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "muse-ember-1.1-or"
+    ],
+    "kind": "listed",
+    "text": "meta/muse-ember-1.1:free is listed at $0 in the OpenRouter models API at the 2026-12-09 daily check (475 models); Meta's Muse Ember 1.1 (free), canonical_slug meta/muse-ember-1.1-20261208, created 2026-12-08T14:53:55Z, 1,048,576 context, 524,288 max completion, reasoning mandatory; a dated-slug snapshot per ADR-037",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "muse-ember-1.1-kilo"
+    ],
+    "kind": "listed",
+    "text": "meta/muse-ember-1.1:free is listed at $0 in the Kilo gateway model list at the 2026-12-09 daily check (476 models); Muse Ember 1.1 (free), isFree true, mayTrainOnYourPrompts true, 1,048,576 context, created 2026-12-08T14:53:55Z",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "muse-ember-1.1-vercel"
+    ],
+    "kind": "listed",
+    "text": "meta/muse-ember-1.1 is listed at $0 in the Vercel AI Gateway model list at the 2026-12-09 daily check (532 models); Muse Ember 1.1, released 2026-12-08, pricing input/output 0, 1,048,576 context, zdr all and no_training all",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "muse-ember-1.1-free-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/muse-ember-1.1-free is listed at $0 in the OpenCode Zen model list at the 2026-12-09 daily check (116 models); Muse Ember 1.1 Free, canonical_id meta/muse-ember-1.1, release_date 2026-12-08, free for a limited time, its own daily request limit, data retained 30 days but not used for training",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "muse-ember-1.1-free-go"
+    ],
+    "kind": "listed",
+    "text": "opencode-go/muse-ember-1.1-free is listed at $0 in the OpenCode Go model list at the 2026-12-09 daily check (37 models); Muse Ember 1.1 Free, canonical_id meta/muse-ember-1.1, release_date 2026-12-09, free for a limited time, go.training false and go.zdr false",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "tinsel-alpha-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-09",
+    "text": "stealth/tinsel-alpha is gone from the OpenRouter models API: the 2026-12-09 daily check (09:31Z) first reported it gone and our same-day 16:14Z re-read confirmed (last present in our 2026-12-08 catalogue read); closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "tinsel-alpha-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-09",
+    "text": "stealth/tinsel-alpha is gone from the Kilo gateway model list: the 2026-12-09 daily check (09:31Z) first reported it gone and our same-day 16:14Z re-read confirmed (last present in our 2026-12-08 catalogue read); closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "tinsel-alpha-vercel"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-09",
+    "text": "stealth/tinsel-alpha is gone from the Vercel AI Gateway model list: the 2026-12-09 daily check (09:31Z) first reported it gone and our same-day 16:14Z re-read confirmed (last present in our 2026-12-08 catalogue read); closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "tinsel-alpha-free-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-09",
+    "text": "opencode/tinsel-alpha-free is gone from the OpenCode Zen model list: the 2026-12-09 daily check (09:31Z) first reported it gone and our same-day 16:14Z re-read confirmed (last present in our 2026-12-08 catalogue read); closed per the one-day rule for catalogue removals (ADR-022)",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
   }
 ]

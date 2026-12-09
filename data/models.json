@@ -1096,5 +1096,13 @@
     "context": "4M",
     "image_input": "yes",
     "notes": "Subquadratic's long-context reasoning model, offered free as opencode/subq-savant-1.4-free on OpenCode Zen (canonical_id subquadratic/subq-savant-1.4, our 2026-12-06 read); the same model is priced, not free, as subquadratic/subq-savant-1.4 on the Kilo gateway and the Vercel AI Gateway. The Zen catalogue description says it \"reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input\". OpenCode docs state the free offering is time-limited with its own daily request limit and that the provider does not use your data for model training, retaining requests only to detect misuse."
+  },
+  {
+    "id": "muse-ember-1.1",
+    "name": "Muse Ember 1.1",
+    "maker": "meta",
+    "context": "1M",
+    "image_input": "yes",
+    "notes": "Meta's multimodal reasoning and execution model, successor to Muse Ember 1.0. Listed free at $0 on 2026-12-09 across five channels: meta/muse-ember-1.1:free on OpenRouter and the Kilo gateway, meta/muse-ember-1.1 on the Vercel AI Gateway, and opencode/muse-ember-1.1-free and opencode-go/muse-ember-1.1-free on OpenCode Zen and OpenCode Go (the Zen and Go entries carry canonical_id meta/muse-ember-1.1). 1,048,576-token context; the catalogue modalities list text plus image, and file/PDF input on the gateway, Zen and Go entries. Data policy differs by channel: OpenRouter not checked (the public API entry carries no policy field), Kilo may_train (mayTrainOnYourPrompts true), Vercel zero_retention (zdr and no_training both all), and OpenCode Zen and Go retained-but-not-trained (data logged for 30 days, not trained on), bucketed may_train."
   }
 ]

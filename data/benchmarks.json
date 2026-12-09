@@ -137,6 +137,24 @@
       "metric": "Best score across scorers, %, best of effort settings (Epoch AI Benchmarking Hub)",
       "url": "https://epoch.ai/benchmarks",
       "source_type": "third_party"
+    },
+    "epoch_gpqa_diamond": {
+      "name": "GPQA Diamond (Epoch AI)",
+      "metric": "Best score across scorers, %, best of effort settings (Epoch AI Benchmarking Hub)",
+      "url": "https://epoch.ai/benchmarks",
+      "source_type": "third_party"
+    },
+    "epoch_math_level_5": {
+      "name": "MATH Level 5 (Epoch AI)",
+      "metric": "Best score across scorers, %, best of effort settings (Epoch AI Benchmarking Hub)",
+      "url": "https://epoch.ai/benchmarks",
+      "source_type": "third_party"
+    },
+    "openrouter_gpqa_diamond": {
+      "name": "GPQA Diamond (OpenRouter production routing)",
+      "metric": "Aggregate of successful production-traffic runs over the newest 90 days, weighted by question count, minimum sample threshold per model-provider pair; default routing when available else median provider; fixed GPQA Diamond question set held fixed across endpoints (not an offline controlled run)",
+      "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+      "source_type": "third_party"
     }
   },
   "claims": [
@@ -4854,6 +4872,121 @@
       "seen": "2026-11-24",
       "quote": "Terminal-Bench 2.1 | 88.3",
       "source_kind": "vendor"
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 35.4798,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (default)",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "quote": "gpqa_diamond.csv qwen2.5-7b-instruct Best score 0.3547979797979798; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "qwen3.5-9b",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 78.9773,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (default; _none row 78.9141 lower)",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "quote": "gpqa_diamond.csv qwen3.5-9B Best score 0.7897727272727273; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "qwen3-8b",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 56.7551,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (default; _none row 47.4747 lower)",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "quote": "gpqa_diamond.csv qwen3-8b Best score 0.5675505050505051; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "gpt-oss-20b",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 60.7955,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (medium; _low 53.1566 and _high 45.9596 lower)",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "quote": "gpqa_diamond.csv gpt-oss-20b_medium Best score 0.6079545454545454; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "qwen3.5-397b-a17b",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 86.3636,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (none; default row 85.8586 lower)",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "quote": "gpqa_diamond.csv qwen3.5-397b-a17b_none Best score 0.8636364 (best of effort); epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "llama-3.3-70b",
+      "benchmark": "epoch_gpqa_diamond",
+      "score": 47.4432,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (default); Epoch run 2025-01-27 (stale eval); name-level match to OVH Meta-Llama-3_3-70B-Instruct, weights/quantisation not verified",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "date": "2025-01-27",
+      "quote": "gpqa_diamond.csv Llama-3.3-70B-Instruct Best score 0.4744318181818182 started 2025-01-27; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "llama-3.3-70b",
+      "benchmark": "epoch_math_level_5",
+      "score": 41.5974,
+      "variant": "Epoch AI Benchmarking Hub, best of effort settings (default); Epoch run 2025-01-27 (stale eval); name-level match, weights/quantisation not verified",
+      "source_type": "third_party",
+      "url": "https://epoch.ai/benchmarks",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "date": "2025-01-27",
+      "quote": "math_level_5.csv Llama-3.3-70B-Instruct Best score 0.41597432024169184 started 2025-01-27; epoch.ai/data/benchmark_data.zip ETag 139ad3ac4a85c41bd6b158133081afee, retrieved 2026-12-08"
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "benchmark": "openrouter_gpqa_diamond",
+      "score": 82.7,
+      "variant": "OpenRouter production traffic, newest 90 days, default routing; +-1.4 pp, rank 81; page snapshot 2026-12-08, last run 2026-11-20T18:05:59Z; Methodology SHA-256 839ed4ead2b7b0c244104009d1e1f22afeab2fafb8f7df9086885bc153fa97e6",
+      "source_type": "third_party",
+      "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "date": "2026-11-20",
+      "quote": "Google: Gemma 4 31B | 82.7% | Std dev +- 1.4 pp; snapshot 2026-12-08, last run 2026-11-20T18:05:59.353Z"
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "benchmark": "openrouter_gpqa_diamond",
+      "score": 69.4,
+      "variant": "OpenRouter production traffic, newest 90 days, default routing; +-2.1 pp, rank 110; page snapshot 2026-12-08, last run 2026-11-20T18:05:59Z",
+      "source_type": "third_party",
+      "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "date": "2026-11-20",
+      "quote": "Google: Gemma 4 26B A4B | 69.4% | Std dev +- 2.1 pp; snapshot 2026-12-08, last run 2026-11-20T18:05:59.353Z"
+    },
+    {
+      "model": "gpt-oss-20b",
+      "benchmark": "openrouter_gpqa_diamond",
+      "score": 66.6,
+      "variant": "OpenRouter production traffic, newest 90 days, default routing; +-1.4 pp, rank 114; page snapshot 2026-12-08, last run 2026-11-20T18:05:59Z; no OpenRouter :free lane carries this model (n/a by-channel; NOT a score of our OVH/Groq lanes); Epoch best-of-effort 60.7955 differs (different harness)",
+      "source_type": "third_party",
+      "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+      "seen": "2026-12-08",
+      "source_kind": "independent",
+      "date": "2026-11-20",
+      "quote": "OpenAI: gpt-oss-20b | 66.6% | Std dev +- 1.4 pp; snapshot 2026-12-08, last run 2026-11-20T18:05:59.353Z"
     }
   ]
 }

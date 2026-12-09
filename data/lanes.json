@@ -7756,12 +7756,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free listing stealth/tinsel-alpha is gone from the OpenRouter models API: last present in our 2026-12-08T09:32Z daily catalogue read; the 2026-12-09 daily free-catalogue check (09:31Z) first reported it gone and our same-day 2026-12-09T16:14Z re-read confirmed the absence; closed per the one-day rule for catalogue removals (ADR-022) and the crouton/ernie precedent (first daily-report gone plus a same-day re-read); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "method": "catalogue"
   },
   "volume": {
@@ -7790,12 +7791,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free listing stealth/tinsel-alpha is gone from the Kilo gateway model list: last present in our 2026-12-08T09:32Z daily catalogue read; the 2026-12-09 daily free-catalogue check (09:31Z) first reported it gone and our same-day 2026-12-09T16:14Z re-read confirmed the absence; closed per the one-day rule for catalogue removals (ADR-022) and the crouton/ernie precedent (first daily-report gone plus a same-day re-read); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "method": "catalogue"
   },
   "volume": {
@@ -7824,12 +7826,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free listing stealth/tinsel-alpha is gone from the Vercel AI Gateway model list: last present in our 2026-12-08T09:32Z daily catalogue read; the 2026-12-09 daily free-catalogue check (09:31Z) first reported it gone and our same-day 2026-12-09T16:14Z re-read confirmed the absence; closed per the one-day rule for catalogue removals (ADR-022) and the crouton/ernie precedent (first daily-report gone plus a same-day re-read); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "method": "catalogue"
   },
   "volume": {
@@ -7859,12 +7862,12 @@
    "announced": null,
    "expected": null,
    "confidence": "none",
-   "note": "Officially described as free for a limited time; no end date published"
+   "note": "the free listing opencode/tinsel-alpha-free is gone from the OpenCode Zen model list: last present in our 2026-12-08T09:32Z daily catalogue read; the 2026-12-09 daily free-catalogue check (09:31Z) first reported it gone and our same-day 2026-12-09T16:14Z re-read confirmed the absence; closed per the one-day rule for catalogue removals (ADR-022) and the crouton/ernie precedent (first daily-report gone plus a same-day re-read); no official removal or free-to-paid statement was found (this is absence of evidence, not proof none exists); ends.announced null"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "method": "catalogue"
   },
   "volume": {
@@ -8010,5 +8013,177 @@
    "basis": "Go free model, allowance is per subscription; this model not load-tested"
   },
   "note": "Go entry: name \"SubQ Savant 1.4 Free\", canonical_id subquadratic/subq-savant-1.4, release_date 2026-12-06, last_updated 2026-12-06, cost text input/cache-read/output 0/0/0, owned_by opencode, open_weights false (our 2026-12-08T03:22Z read, 36 models). OpenCode Go docs state only \"SubQ Savant 1.4 Free: Free for a limited time\" and give no per-model data-training statement, so data_policy is not_checked on this channel; the OpenCode Zen free arm of the same model is may_train, but that determination is not carried across channels. Catalogue read only, no call was made."
+ },
+ {
+  "id": "muse-ember-1.1-or",
+  "model": "muse-ember-1.1",
+  "channel": "OpenRouter",
+  "type": "router",
+  "model_id": "meta/muse-ember-1.1:free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-09",
+   "note": "first seen in the 2026-12-09 daily free-catalogue check; the OpenRouter models API created timestamp is 2026-12-08T14:53:55Z"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "not_checked",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-09",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "OpenRouter rate limit for a :free listing is not published; this model not load-tested"
+  },
+  "note": "OpenRouter entry: name \"Meta: Muse Ember 1.1 (free)\", pricing prompt/completion 0, canonical_slug meta/muse-ember-1.1-20261208 (dated slug, so a snapshot per ADR-037), context 1,048,576, max_completion_tokens 524,288, created 2026-12-08T14:53:55Z, expiration_date null, is_open_weight false, reasoning mandatory with effort up to max (our 2026-12-09T16:14Z read, 475 models). The public models API entry carries no data-policy field, so retention and training are not checked on this channel."
+ },
+ {
+  "id": "muse-ember-1.1-kilo",
+  "model": "muse-ember-1.1",
+  "channel": "Kilo Code",
+  "type": "agent_tool",
+  "model_id": "meta/muse-ember-1.1:free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://api.kilo.ai/api/gateway/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-09",
+   "note": "first seen in the 2026-12-09 daily free-catalogue check; the gateway created timestamp is 2026-12-08T14:53:55Z"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "may_train",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-09",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Kilo gateway free listing; this model not load-tested"
+  },
+  "note": "Kilo gateway entry: name \"Meta: Muse Ember 1.1 (free)\", pricing prompt/completion 0, isFree true, mayTrainOnYourPrompts true, context 1,048,576, max_completion_tokens 524,288, created 2026-12-08T14:53:55Z, expiration_date null, inference_provider_ids [\"google-vertex\", \"meta\"] (our 2026-12-09T16:14Z read, 476 models). mayTrainOnYourPrompts is true, so prompts may be used for training."
+ },
+ {
+  "id": "muse-ember-1.1-vercel",
+  "model": "muse-ember-1.1",
+  "channel": "Vercel AI Gateway",
+  "type": "router",
+  "model_id": "meta/muse-ember-1.1",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://ai-gateway.vercel.sh/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-09",
+   "note": "first seen in the 2026-12-09 daily free-catalogue check; the Vercel entry gives released 2026-12-08"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "zero_retention",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-09",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Vercel AI Gateway free model; this model not load-tested"
+  },
+  "note": "Vercel entry: name \"Muse Ember 1.1\", owned_by meta, released 2026-12-08, pricing input/output 0 (the web_search tool is priced 2.5 per search), context_window and max_tokens 1,048,576 (our 2026-12-09T16:14Z read, 532 models). The entry reports zdr \"all\" and no_training \"all\" (zero data retention across the gateway and no use for training), so this lane is zero_retention; tags include vision and file-input. The created timestamp 2025-08-21 is the gateway's shared seed value, not the model's build date."
+ },
+ {
+  "id": "muse-ember-1.1-free-zen",
+  "model": "muse-ember-1.1",
+  "channel": "OpenCode Zen",
+  "type": "agent_tool",
+  "model_id": "opencode/muse-ember-1.1-free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://opencode.ai/zen/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-09",
+   "note": "first seen in the 2026-12-09 daily free-catalogue check; the Zen entry gives release_date 2026-12-08"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none",
+   "note": "Officially described as free for a limited time; no end date published"
+  },
+  "data_policy": "may_train",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-09",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Zen free model, per-IP daily limit; this model not load-tested"
+  },
+  "note": "Zen entry: name \"Muse Ember 1.1 Free\", canonical_id meta/muse-ember-1.1, release_date 2026-12-08, cost text input/cache-read/output 0/0/0, owned_by opencode, open_weights false, 1,048,576 context (our 2026-12-09T16:14Z read, 116 models). Description: \"Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time\". OpenCode docs: \"Muse Ember 1.1 Free is free on OpenCode for a limited time. It's only available in certain regions and has its own daily request limit.\" The Privacy section states \"Muse Ember 1.1 Free: Not used for model training. Data is retained for 30 days.\", so prompts are logged and retained for 30 days but not used to train; the coarse data_policy bucket is may_train because the data is logged."
+ },
+ {
+  "id": "muse-ember-1.1-free-go",
+  "model": "muse-ember-1.1",
+  "channel": "OpenCode Go",
+  "type": "agent_tool",
+  "model_id": "opencode-go/muse-ember-1.1-free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://opencode.ai/zen/go/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-09",
+   "note": "first seen in the 2026-12-09 daily free-catalogue check; the Go entry gives release_date 2026-12-09"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none",
+   "note": "Officially described as free for a limited time; no end date published"
+  },
+  "data_policy": "may_train",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-09",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Go free model, allowance is per subscription; this model not load-tested"
+  },
+  "note": "Go entry: name \"Muse Ember 1.1 Free\", canonical_id meta/muse-ember-1.1, release_date 2026-12-09, cost text input/cache-read/output 0/0/0, owned_by opencode, open_weights false, go.training false, go.zdr false, go.limited_regions true, go.monthly_usage null (our 2026-12-09T16:14Z read, 37 models). The Go description is the same \"free for a limited time\" text as the Zen entry. The catalogue flags say training false (prompts are not used to train) and zdr false (data is not zero-retention, i.e. it is retained); OpenCode Go docs carry no Muse Ember 1.1 Free line, so the determination rests on the catalogue flags; the coarse bucket is may_train because data is retained although not trained."
  }
 ]
