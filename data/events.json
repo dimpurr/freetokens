@@ -4735,5 +4735,104 @@
       "label": "SenseNova Token Plan docs and landing page",
       "url": "https://platform.sensenova.cn/docs"
     }
+  },
+  {
+    "date": "2026-12-03",
+    "lanes": [
+      "flint-v1.1-or"
+    ],
+    "kind": "listed",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    },
+    "text": "recursive/flint-v1.1:free (Recursive: Flint 1.1 (free)) is listed at pricing prompt/completion 0 in the OpenRouter models API, with the created timestamp 2026-12-02T21:54:25Z: our 2026-12-03T09:30Z re-read recorded this :free arm as the one carrying the Flint listing after recursive/flint-v1.0:free went missing (the flint-or ended event of that date names it by id), and it is still 0/0 at our 2026-12-10T09:39:17Z and 09:45:08Z reads (474 models) and on the model page's own endpoints (pricing 0, is_free true, 09:42:38Z); the lane is opened at the 2026-12-10 check, which is the daily report that carried it to us as a new free model; we have not called it"
+  },
+  {
+    "date": "2026-12-03",
+    "lanes": [
+      "flint-v1.1-vercel"
+    ],
+    "kind": "listed",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    },
+    "text": "recursive/flint-v1.1 (Flint v1.1) is listed at input/output 0 in the Vercel AI Gateway model list, with released 2026-12-02 and zdr and no_training both \"none\": our 2026-12-03T09:30Z re-read recorded it as the arm carrying the Flint listing after recursive/flint-v1.0 went missing (the flint-vercel ended event of that date says so), and it is still 0/0 at our 2026-12-10T09:39:17Z and 09:45:08Z reads (535 models); Vercel describes it as \"an updated release of Recursive's open-weight mixture-of-experts model for agentic coding, with 40 billion total parameters and 2.5 billion active per token\"; the lane is opened at the 2026-12-10 check, which is the daily report that carried it to us as a new free model; we have not called it"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "flint-v1.1-kilo"
+    ],
+    "kind": "listed",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    },
+    "text": "recursive/flint-v1.1:free is listed at $0 in the Kilo gateway model list at the 2026-12-10 daily check (475 models at our 09:39:17Z and 09:45:08Z reads): isFree true, pricing prompt/completion 0, mayTrainOnYourPrompts true, created 2026-12-02T21:54:25Z, expiration_date null; no recursive/flint-v1.0 id of any kind is left in the list; we have not called it"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "flint-v1.1-zen"
+    ],
+    "kind": "listed",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    },
+    "text": "opencode/flint-v1.1-free is listed at cost 0/0 in the OpenCode Zen model list at the 2026-12-10 daily check (116 models at our 09:39:17Z and 09:45:08Z reads): name \"Flint 1.1 Free\", family flint-free, expiration_date null, context and output limit 262,144, release_date 2026-12-09, described as \"Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time\"; it is the Zen successor of opencode/flint-40b-free, which is absent from the same list; we have not called it"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "xing4.1-preview-siliconflow"
+    ],
+    "kind": "listed",
+    "source": {
+      "label": "SiliconFlow pricing / models",
+      "url": "https://siliconflow.cn/pricing"
+    },
+    "text": "XingChenAGI/Xing4.1-Preview (Xing4.1-Preview) is listed at price 0 in the SiliconFlow model plaza at the 2026-12-10 daily check (85 records at our 09:39:17Z and 09:45:08Z reads, the page bodies byte-identical between them) and the rendered pricing table carries the same id marked 免费 (49 ids, 14 free), so directory and price table agree; the record gives pricing prompt 0 / completion 0 per M Tokens, contextLen 1,048,576, RPM 500 / TPM 2,000,000 and the label \"New | 限时免费\"; we have not called it"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "flint-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-10",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    },
+    "text": "opencode/flint-40b-free is gone from the OpenCode Zen model list: the 2026-12-10 daily check (09:01Z) first reported it gone and our same-day 09:39:17Z and 09:45:08Z reads of the same 116-model list confirm the absence under the published cost 0/0 test; no earlier absence is recorded in our files, which is evidence absence and not proof it stayed listed; the entry carrying Flint on Zen now is opencode/flint-v1.1-free at cost 0/0 with release_date 2026-12-09 and family flint-free, so this is a same-window version rollover on one channel, not a free-to-paid conversion; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "particle-1-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-10",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    },
+    "text": "particle-ai/particle-1:free is gone from the OpenRouter models API: the 2026-12-10 daily check (09:01Z) first reported it gone and our same-day 09:39:17Z and 09:45:08Z reads (474 models, the particle entry byte-identical between them) found no :free id for particle; the paid particle-ai/particle-1 stays listed at 0.00000007 prompt / 0.0000005 completion and its own endpoints page reads is_free false (our 09:42:39Z read), so the free arm was retired in favour of the paid one; no earlier absence is recorded in our files, which is evidence absence and not proof it stayed listed; closed per the one-day rule for catalogue removals (ADR-022); a return to $0 would be reported again as a re-open candidate (the gemma-4-31b-it-kilo precedent); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
+  },
+  {
+    "date": "2026-12-10",
+    "lanes": [
+      "particle-1-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-10",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    },
+    "text": "particle-ai/particle-1:free is gone from the Kilo gateway model list: the 2026-12-10 daily check (09:01Z) first reported it gone and our same-day 09:39:17Z and 09:45:08Z reads (475 models) found no :free id for particle under the gateway's own isFree plus price 0 test; the paid particle-ai/particle-1 entry stays listed with isFree false at 0.00000007 / 0.0000005 (mayTrainOnYourPrompts false today, true at our 2026-11-21 read) beside a second paid entry particle/particle-1 at 0.00000025 / 0.000001; Kilo's /models web page is client-rendered and ignores its own ?q= search, so there is no readable price page to cross-check and the judgement rests on the gateway list, corroborated by OpenRouter reporting the same free arm withdrawn the same day; closed per the one-day rule for catalogue removals (ADR-022); a return to $0 would be reported again as a re-open candidate (the gemma-4-31b-it-kilo precedent); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   }
 ]

@@ -711,7 +711,7 @@
     "maker": "recursive",
     "context": "262K",
     "image_input": "no",
-    "notes": "Released 2026-10-21 as Recursive's open-weight (Apache 2.0) MoE for coding agents: 39.8B total, about 2.5B active per token, 262,144-token documented context, text in and text out, knowledge cutoff June 2026 (model card huggingface.co/RecursiveSI/flint). The two free IDs are this one model: OpenRouter's recursive/flint-v1.0:free reports 262,144 context and text→text on the models API (2026-10-22), and OpenCode Zen lists it as opencode/flint-40b-free, where 40B is the card's rounded designation for 40B-A2.5B."
+    "notes": "Released 2026-10-21 as Recursive's open-weight (Apache 2.0) MoE for coding agents: 39.8B total, about 2.5B active per token, 262,144-token documented context, text in and text out, knowledge cutoff June 2026 (model card huggingface.co/RecursiveSI/flint). The two free IDs are this one model: OpenRouter's recursive/flint-v1.0:free reports 262,144 context and text→text on the models API (2026-10-22), and OpenCode Zen lists it as opencode/flint-40b-free, where 40B is the card's rounded designation for 40B-A2.5B. The v1.1 release is the same model: OpenRouter's canonical_slug recursive/flint-v1.1-20261202 was created 2026-12-02T21:54:25Z, the Vercel entry gives released 2026-12-02 and describes Flint v1.1 as \"an updated release of Recursive's open-weight mixture-of-experts model for agentic coding, with 40 billion total parameters and 2.5 billion active per token\", and OpenCode's opencode/flint-v1.1-free entry (release_date 2026-12-09, family flint-free) calls it \"Recursive's mixture-of-experts coding model\"; the v1.0 ids are absent from all four catalogues at our 2026-12-10 reads, so the two versions are never side by side on one channel and stay a single entry (ADR-037)."
   },
   {
     "id": "iceman-contributor",
@@ -1104,5 +1104,13 @@
     "context": "1M",
     "image_input": "yes",
     "notes": "Meta's multimodal reasoning and execution model, successor to Muse Ember 1.0. Listed free at $0 on 2026-12-09 across five channels: meta/muse-ember-1.1:free on OpenRouter and the Kilo gateway, meta/muse-ember-1.1 on the Vercel AI Gateway, and opencode/muse-ember-1.1-free and opencode-go/muse-ember-1.1-free on OpenCode Zen and OpenCode Go (the Zen and Go entries carry canonical_id meta/muse-ember-1.1). 1,048,576-token context; the catalogue modalities list text plus image, and file/PDF input on the gateway, Zen and Go entries. Data policy differs by channel: OpenRouter not checked (the public API entry carries no policy field), Kilo may_train (mayTrainOnYourPrompts true), Vercel zero_retention (zdr and no_training both all), and OpenCode Zen and Go retained-but-not-trained (data logged for 30 days, not trained on), bucketed may_train."
+  },
+  {
+    "id": "xing4.1-preview",
+    "name": "Xing4.1 Preview",
+    "maker": "xingchen",
+    "context": "1M",
+    "image_input": "no",
+    "notes": "XingChen AGI's MoE model for coding and long-horizon agent work: 285B total parameters with 17B active per call, 1,048,576-token context, text in and text out, tool calling and JSON mode, no image input; the SiliconFlow plaza record names the manufacturer 天翼 AI (ChinaTelecom) and the filing name 星辰语义大模型 (our 2026-12-10T09:39:17Z and 09:45:08Z reads). Listed at price 0 on the SiliconFlow model plaza and marked 免费 in the rendered pricing table (49 ids, 14 free) at both reads, with the catalogue label \"New | 限时免费\" (new, limited-time free) and publishTime 2026-11-26T16:00:00Z. It is the channel successor to Xing 4.0 29B, whose free SiliconFlow arm ended 2026-12-09; no Xing4.0-29B record is left in the plaza."
   }
 ]

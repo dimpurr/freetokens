@@ -4847,9 +4847,9 @@
    "confidence": "none"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-10-30",
+   "date": "2026-12-10",
    "method": "catalogue"
   },
   "volume": {
@@ -7282,9 +7282,9 @@
    "confidence": "none"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-21",
+   "date": "2026-12-10",
    "method": "catalogue"
   },
   "volume": {
@@ -7316,9 +7316,9 @@
    "confidence": "none"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-21",
+   "date": "2026-12-10",
    "method": "catalogue"
   },
   "note": "Kilo gateway free arm (isFree true, prompt 0 / completion 0, mayTrainOnYourPrompts true, expiration_date null); 1,048,576 context, 131,072 max completion per the gateway entry (read 2026-11-21). The same id is free on OpenRouter."
@@ -8186,5 +8186,177 @@
    "basis": "Go free model, allowance is per subscription; this model not load-tested"
   },
   "note": "Go entry: name \"Muse Ember 1.1 Free\", canonical_id meta/muse-ember-1.1, release_date 2026-12-09, cost text input/cache-read/output 0/0/0, owned_by opencode, open_weights false, go.training false, go.zdr false, go.limited_regions true, go.monthly_usage null (our 2026-12-09T16:14Z read, 37 models). The Go description is the same \"free for a limited time\" text as the Zen entry. The catalogue flags say training false (prompts are not used to train) and zdr false (data is not zero-retention, i.e. it is retained); OpenCode Go docs carry no Muse Ember 1.1 Free line, so the determination rests on the catalogue flags; the coarse bucket is may_train because data is retained although not trained."
+ },
+ {
+  "id": "flint-v1.1-or",
+  "model": "flint",
+  "channel": "OpenRouter",
+  "type": "router",
+  "model_id": "recursive/flint-v1.1:free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "official",
+   "per_day": 50,
+   "note": "1000/day once 10+ credits have been bought",
+   "source": "https://openrouter.ai/pricing"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-03",
+   "note": "our 2026-12-03 and 2026-12-06 re-reads of this API already recorded the id as the free arm carrying the Flint listing after recursive/flint-v1.0:free went missing (the flint-or ended event of 2026-12-03 names it); the models API created timestamp is 2026-12-02T21:54:25Z; the 2026-12-10 daily check is the report that reached us with it as a new free model"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "not_checked",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-10",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "taste",
+   "basis": "50 requests a day without credits (stated)"
+  },
+  "note": "OpenRouter entry: name \"Recursive: Flint 1.1 (free)\", pricing prompt/completion 0, canonical_slug recursive/flint-v1.1-20261202 (dated slug, so a snapshot per ADR-037), context 262,144, max_completion_tokens 235,929, created 2026-12-02T21:54:25Z, expiration_date null, text output only (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 474 models both times, the entry byte-identical between them); the model page's own endpoints carry pricing 0 and is_free true (09:42:38Z read). The public entry has no data-policy field, so retention and training are not checked on this channel. OpenRouter also lists ~recursive/flint-latest:free at 0/0 with the same context and max completion; its page says \"This model always redirects to the latest model in the Flint family\", so it is a routing alias of this id and is not opened as a second lane. Same model as the ended flint-or v1.0 arm, the Vercel and Kilo v1.1 arms and the Zen flint-v1.1-free entry."
+ },
+ {
+  "id": "flint-v1.1-vercel",
+  "model": "flint",
+  "channel": "Vercel AI Gateway",
+  "type": "router",
+  "model_id": "recursive/flint-v1.1",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "note": "lower per-model rate limits on the free tier",
+   "source": "https://ai-gateway.vercel.sh/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-03",
+   "note": "our 2026-12-03 and 2026-12-06 re-reads of this list already recorded the id at $0 as the arm carrying the Flint listing after recursive/flint-v1.0 went missing (the flint-vercel ended event of 2026-12-03 says so); the entry gives released 2026-12-02; the 2026-12-10 daily check is the report that reached us with it as a new free model"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "unstated",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-10",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Vercel AI Gateway free model; this model not load-tested"
+  },
+  "note": "Vercel entry: name \"Flint v1.1\", owned_by recursive, type language, pricing input/output 0, released 2026-12-02, zdr \"none\" and no_training \"none\" (the provider states no data policy), so this lane stays unstated (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 535 models both times). Vercel's own description reads \"Flint v1.1 is an updated release of Recursive's open-weight mixture-of-experts model for agentic coding, with 40 billion total parameters and 2.5 billion active per token\", i.e. the same model as the ended flint-vercel v1.0 arm; recursive/flint-v1.0 is absent from the list at both reads. The ?freeTier=true parameter returns the same 535-entry body as the plain endpoint (our 09:42:37Z read), so the $0 token price, not the free-tier flag, is what this lane rests on."
+ },
+ {
+  "id": "flint-v1.1-kilo",
+  "model": "flint",
+  "channel": "Kilo Code",
+  "type": "agent_tool",
+  "model_id": "recursive/flint-v1.1:free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://api.kilo.ai/api/gateway/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-10",
+   "note": "first seen in the 2026-12-10 daily free-catalogue check; the gateway created timestamp is 2026-12-02T21:54:25Z, the same value OpenRouter gives for this id, so the free listing predates its first report to us"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none"
+  },
+  "data_policy": "may_train",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-10",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "Kilo gateway free listing; this model not load-tested"
+  },
+  "note": "Kilo gateway entry: name \"Recursive: Flint 1.1 (free)\", isFree true, pricing prompt/completion 0, mayTrainOnYourPrompts true, created 2026-12-02T21:54:25Z, expiration_date null (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 475 models both times), so prompts may be used for training. No recursive/flint-v1.0 id of any kind is left in the list; the paid recursive/flint-v1.1 entry (no :free suffix) stays listed with isFree false while its pricing fields all read 0, so the free arm is identified by isFree true together with the :free suffix and not by the price line alone (also at our 09:54:16Z read). Same model as the OpenRouter flint-v1.1-or lane and the Zen flint-v1.1-free entry."
+ },
+ {
+  "id": "flint-v1.1-zen",
+  "model": "flint",
+  "channel": "OpenCode Zen",
+  "type": "agent_tool",
+  "model_id": "opencode/flint-v1.1-free",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "unpublished",
+   "source": "https://opencode.ai/zen/v1/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-10",
+   "note": "first seen in the 2026-12-10 daily free-catalogue check; the Zen entry gives release_date and last_updated 2026-12-09"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none",
+   "note": "Officially described as free for a limited time; no end date published"
+  },
+  "data_policy": "not_checked",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-10",
+   "method": "catalogue"
+  },
+  "volume": {
+   "tier": "daily",
+   "basis": "channel rule: Zen's free allowance is per IP per day; this model not load-tested"
+  },
+  "note": "Zen entry: name \"Flint 1.1 Free\", family flint-free, canonical_id absent, cost text input/cache-read/output 0/0/0, expiration_date null, limit context 262,144 and output 262,144, open_weights false, modalities text in and text out, tools and reasoning supported, release_date and last_updated 2026-12-09 (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 116 models both times, 12 of them cost 0/0). The description reads \"Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time\", and the entry carries no training or retention flag, so the data policy is not checked on this channel. This is the Zen successor of the ended flint-zen lane (opencode/flint-40b-free, absent from the same list), and the same model as the OpenRouter flint-v1.1-or lane."
+ },
+ {
+  "id": "xing4.1-preview-siliconflow",
+  "model": "xing4.1-preview",
+  "channel": "SiliconFlow",
+  "type": "router",
+  "model_id": "XingChenAGI/Xing4.1-Preview",
+  "free_condition": null,
+  "meter": "per_model",
+  "limits_stated": {
+   "basis": "official",
+   "note": "500 req/min and 2M tokens/min at every level",
+   "source": "https://siliconflow.cn/models"
+  },
+  "limits_observed": null,
+  "started": {
+   "date": "2026-12-10",
+   "note": "first seen in the 2026-12-10 daily free-catalogue check; the plaza record gives publishTime 2026-11-26T16:00:00Z (2026-11-27 in Beijing time)"
+  },
+  "ends": {
+   "announced": null,
+   "expected": null,
+   "confidence": "none",
+   "note": "Officially described as free for a limited time; no end date published"
+  },
+  "data_policy": "zero_retention",
+  "status": "listed",
+  "checked": {
+   "date": "2026-12-10",
+   "method": "catalogue"
+  },
+  "note": "SiliconFlow model plaza record (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 85 records both times, the page bodies byte-identical between them): price \"0\" with pricing prompt 0 / completion 0 per M Tokens in ¥, subType chat, type text, vlm false, contextLen 1,048,576, functionCallSupport and jsonModeSupport true, status normal, deprecatedTime empty, onlyByChargeBalance false, modelInfo RPM 500 and TPM 2,000,000 at levels 0-5, operationLabel [\"New | 限时免费\"] (new, limited-time free), publishTime 2026-11-26T16:00:00Z. The rendered pricing table carries the same id and marks it 免费 (49 ids, 14 of them free at both reads), so directory and price table agree and this is not a weak-evidence line. Successor to Xing 4.0 29B on this channel: XingChenAGI/Xing4.0-29B is absent from both the plaza and the pricing table at these reads (that lane ended 2026-12-09), while the pricing page's FAQ copy still names Xing4.0-29B among its free-model examples. Data policy follows the channel's standing determination: §3 of SiliconFlow's privacy policy states the platform has no obligation to store Interaction Data and processes it only on the user's instructions (docs.siliconflow.com/en/legals/privacy-policy, our 2026-12-10 read); the plaza record itself carries no policy field."
  }
 ]
