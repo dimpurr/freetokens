@@ -31,6 +31,7 @@ LINE = re.compile(r'(\S+) \S+ \S+ \[(\d+/\w+/\d+):[^\]]+\] "(\S+) (\S+)[^"]*" (\
 # paths only freetokens serves: used to pick our lines out of kafu's shared log (before 2026-10-08 the site had no log of its own)
 SITE_PATH = re.compile(r"^/zh(\?|$)|^/(zh/)?(models/|channels/|makers|offers|lanes|timeline|methodology|blog|about|assets/(data|common)\.js|assets/hi\.txt|feed\.xml|og\.png|llms\.txt)")  # /zh: Chinese pages (ADR-010)
 BEACON = "/assets/hi.txt"  # the count request (build.py BEACON_SNIPPET)
+POOLED_IP_VIEWS = 8  # a beaconed IP with >= this many page views in one day is a fetch pool, not a person: 2026-12-03 logged 41 IPs sharing one Chrome UA, 9-18 pages each, 375 beaconed views that never reached PostHog, which halved the coverage line (POSTHOG-1209)
 BOT = re.compile(r"(?i)bot|crawl|spider|slurp|preview|facebookexternal|curl|python|wget|go-http|headless|playwright|httpx|axios|"
                  r"node-fetch|scrapy|ahrefs|semrush|petal|bytespider|gpt|claude|perplexity|anthropic|cohere|google-|feedfetcher|"
                  r"lighthouse|monitor|freetokens-")
@@ -161,10 +162,13 @@ def parse_logs(files):
                     d["referrers"][re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", ref)] += 1
     out = {}
     for k, d in sorted(days.items()):
-        hv = sum(n for ip, n in d["view_ips"].items() if ip in d["humans"])
-        fhv = {f: sum(n for (ff, ip), n in d["famviews"].items() if ff == f and ip in d["humans"]) for f in ("chrome", "firefox", "edge", "mobile")}
+        pooled = {ip for ip, n in d["view_ips"].items() if n >= POOLED_IP_VIEWS and ip in d["humans"]}
+        hv = sum(n for ip, n in d["view_ips"].items() if ip in d["humans"] and ip not in pooled)
+        pv = sum(n for ip, n in d["view_ips"].items() if ip in pooled)
+        fhv = {f: sum(n for (ff, ip), n in d["famviews"].items() if ff == f and ip in d["humans"] and ip not in pooled) for f in ("chrome", "firefox", "edge", "mobile")}
         out[k] = {"views": d["views"], "visitors": len(d["visitors"]), "browsers": len(d["browsers"]),
-                  "humans": len(d["humans"]), "human_views": hv, "fam_human_views": fhv, "unverified_views": d["views"] - hv, "beacons": d["beacons"],
+                  "humans": len(d["humans"]), "human_views": hv, "fam_human_views": fhv, "pooled_views": pv, "pooled_ips": len(pooled),
+                  "unverified_views": d["views"] - hv - pv, "beacons": d["beacons"],
                   "feed_subscribers": d["feed_subs"], "unknown_bots": d["unknown_ua"].most_common(10),
                   "top_pages": d["pages"].most_common(8), "referrers": d["referrers"].most_common(8),
                   "llm_bots": dict(d["llm_bots"]), "search_bots": dict(d["search_bots"]), "other_bots": d["other_bots"],
@@ -428,7 +432,8 @@ def report(kind, log_files, watch_path):
                 unk.update(dict(days[d]["unknown_bots"]))
                 for r, n in days[d]["feed_subscribers"].items(): subs[r] = max(n, subs.get(r, 0))
             lines.append(f"Visitors (7 d): {tot('human_views')} page views by humans · {tot('unverified_views')} unverified · "
-                         f"daily humans {', '.join(str(days[d]['humans']) for d in last)} · {tot('visitors')} IPs")
+                         f"daily humans {', '.join(str(days[d]['humans']) for d in last)} · {tot('visitors')} IPs"
+                         + (f" · {tot('pooled_views')} fetch-pool views from {max((days[d]['pooled_ips'] for d in last), default=0)} pool IP(s)/day excluded from the coverage denominator" if tot("pooled_views") else ""))
             lines.append("Top pages: " + ", ".join(f"{p} {n}" for p, n in pages.most_common(6)))
             lines.append("Referrers: " + (", ".join(f"{r} {n}" for r, n in refs.most_common(6)) or "none recorded"))
             lines.append("AI crawlers: " + (", ".join(f"{b} {n}" for b, n in llm.most_common()) or "none") +
@@ -455,8 +460,11 @@ def report(kind, log_files, watch_path):
                     phf[f] += n
                 fhv = {f: sum(days[d]["fam_human_views"][f] for d in last) for f in ("chrome", "firefox", "edge", "mobile")}
                 pc = lambda a, b: f"{a / b:.0%}" if b else "n/a"
-                lines.append(f"PostHog coverage (7 d): {ev.get('$pageview', 0)}/{tot('human_views')} = {pc(ev.get('$pageview', 0), tot('human_views'))} · " +
-                             " · ".join(f"{f} {pc(phf[f], fhv[f])} ({phf[f]}/{fhv[f]})" for f in ("chrome", "firefox", "edge", "mobile")))
+                hv7 = tot("human_views")
+                big = max((days[d]["human_views"] for d in last), default=0)  # one day must not silently carry the week (POSTHOG-1209: 2026-12-03 was 53%)
+                skew = f" · ⚠️ {max(last, key=lambda d: days[d]['human_views'])} is {big / hv7:.0%} of the week" if hv7 and big / hv7 > 0.4 else ""
+                lines.append(f"PostHog coverage (7 d): {ev.get('$pageview', 0)}/{hv7} = {pc(ev.get('$pageview', 0), hv7)} · " +
+                             " · ".join(f"{f} {pc(phf[f], fhv[f])} ({phf[f]}/{fhv[f]})" for f in ("chrome", "firefox", "edge", "mobile")) + skew)
         g = gsc()
         if g.get("error"):
             lines.append("Google Search: unavailable (" + g["error"] + ")")
