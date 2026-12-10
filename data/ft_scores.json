@@ -631,6 +631,16 @@
      "used": true,
      "implied": 21.4,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (OpenRouter production routing)",
+     "benchmark": "openrouter_gpqa_diamond",
+     "value": 69.4,
+     "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "no_refs"
     }
    ]
   },
@@ -2747,6 +2757,16 @@
      "used": true,
      "implied": 2.0,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (OpenRouter production routing)",
+     "benchmark": "openrouter_gpqa_diamond",
+     "value": 82.7,
+     "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "no_refs"
     }
    ]
   },
@@ -3863,6 +3883,18 @@
      "implied": 0.0,
      "method": "fit",
      "clipped": true
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 35.4798,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
     }
    ]
   },
@@ -3914,6 +3946,18 @@
      "used": true,
      "implied": 9.7,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 56.7551,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
     }
    ]
   },
@@ -5815,6 +5859,18 @@
      "used": true,
      "implied": 24.4,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 86.3636,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
     }
    ]
   },
@@ -5956,6 +6012,18 @@
      "used": true,
      "implied": 12.2,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 78.9773,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
     }
    ]
   },
@@ -6041,6 +6109,30 @@
      "implied": 0.0,
      "method": "fit",
      "clipped": true
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 47.4432,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
+    },
+    {
+     "name": "MATH Level 5 (Epoch AI)",
+     "benchmark": "epoch_math_level_5",
+     "value": 41.5974,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 5,
+     "r": 0.479
     }
    ]
   },
@@ -6417,6 +6509,28 @@
      "used": true,
      "implied": 13.8,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 60.7955,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
+    },
+    {
+     "name": "GPQA Diamond (OpenRouter production routing)",
+     "benchmark": "openrouter_gpqa_diamond",
+     "value": 66.6,
+     "url": "https://openrouter.ai/benchmarks/gpqa-diamond",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "no_refs"
     }
    ]
   },
