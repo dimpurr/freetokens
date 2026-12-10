@@ -171,10 +171,14 @@ def num(v):
 # each catalogue: channel name as in lanes.json -> (ids that are free now, how our model_id is written)
 def openrouter():
     d = json.loads(get("https://openrouter.ai/api/v1/models"))["data"]
+    # a `~` id (e.g. ~recursive/flint-latest:free) is an OpenRouter routing alias: a pointer to a family's newest
+    # model, not an independent $0 supply, and the concrete lane is reported on its own id. Like the openrouter/
+    # routing pseudo-models it must stay out of the free inventory, or main() re-reports it 🆕 every day
+    # (WATCHALIAS-1210; the alias is never tracked nor IGNORE'd, so it would recur daily from 2026-12-11).
     return {m["id"]: m.get("name", m["id"]) for m in d
             if zero(m.get("pricing", {}).get("prompt"), m.get("pricing", {}).get("completion"))
             and "text" in (m.get("architecture", {}).get("output_modalities") or ["text"])
-            and not m["id"].startswith("openrouter/")}
+            and not m["id"].startswith(("openrouter/", "~"))}
 
 
 def opencode(url, prefix):

@@ -44,6 +44,13 @@ def model(mid, inp, outp):
             "cost": {"text": {"input": {"price": inp}, "output": {"price": outp}}}}
 
 
+def or_model(mid, name=None, prompt="0", completion="0", modalities=("text",)):
+    """One OpenRouter /api/v1/models entry: a $0 text model unless priced or shaped otherwise."""
+    return {"id": mid, "name": name or mid,
+            "pricing": {"prompt": prompt, "completion": completion},
+            "architecture": {"output_modalities": list(modalities)}}
+
+
 def test_opencode_free_is_a_published_price_not_an_id_suffix():
     # item 1, WATCH-FIX-1209: the read kept only ids ending in "-free", so OpenCode Go's `beam-contributor`
     # (published 0/0 under a plain id) was missing and our listed lane beam-contributor-go was reported
@@ -70,6 +77,27 @@ def test_opencode_complains_when_the_catalogue_stops_publishing_prices():
         assert "price" in str(e).lower(), str(e)
     else:
         raise AssertionError("a catalogue that publishes no prices must raise, not return an empty free list")
+
+
+def test_openrouter_drops_the_tilde_routing_alias_that_would_re_report_every_day():
+    # WATCHALIAS-1210 (VERIFY-1210 §1.5/§5.2): OpenRouter ships `~`-prefixed routing aliases such as
+    # `~recursive/flint-latest:free` — a pointer to a family's newest model, not an independent $0 supply.
+    # openrouter() kept it, so main()'s 🆕 judgement saw a free id that is never tracked nor IGNORE'd and would
+    # re-report it 🆕 every day from 2026-12-11. A routing alias is meta, exactly like the `openrouter/` ids
+    # openrouter() already drops, so it must never enter the free inventory that feeds the 🆕 judgement.
+    # Red against e4ee0d688 (the alias was kept); green after openrouter() drops the `~` prefix.
+    body = json.dumps({"data": [
+        or_model("~recursive/flint-latest:free", "Flint Latest (free)"),   # the routing alias: must be dropped
+        or_model("recursive/flint-v1.1:free", "Flint v1.1 (free)"),        # the concrete $0 lane (VERIFY-1210 new #2): kept
+        or_model("deepseek/deepseek-v4:free", "DeepSeek V4 (free)"),       # an ordinary free id: must not be misfired
+        or_model("openrouter/auto"),                                       # routing pseudo-model: already excluded
+        or_model("openai/gpt-4o-mini", prompt="0.15", completion="0.6"),   # billed: not free
+        or_model("google/lyria-3-pro-preview", modalities=("audio",)),     # not a text model
+    ]})
+    with fake_http({"openrouter.ai/api/v1/models": body}):
+        free = watch.openrouter()
+    assert "~recursive/flint-latest:free" not in free, sorted(free)     # the alias must not reach the 🆕 judgement
+    assert set(free) == {"recursive/flint-v1.1:free", "deepseek/deepseek-v4:free"}, sorted(free)
 
 
 def test_a_closed_lane_that_came_back_at_zero_is_reported():
