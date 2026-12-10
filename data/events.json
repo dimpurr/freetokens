@@ -976,7 +976,8 @@
     "text": "Qoder international: Qwen3.8-Flash free for all personal users (billing 0.1× → 0.0×), first until Sep 30, then extended from Oct 1 with the end to be announced",
     "source": {
       "label": "Qoder event page",
-      "url": "https://docs.qoder.com/zh/events/flashoffer"
+      "url": "https://docs.qoder.com/zh/events/offpeakrate",
+      "note": "the original flashoffer announcement page (/events/flashoffer) now returns 404 (read 2026-12-10T09:37Z); /events/offpeakrate is Qoder's current event page for this model"
     }
   },
   {
@@ -1051,7 +1052,8 @@
     "text": "Official event page read 2026-11-11T04:52Z: “Qwen3.8-Flash 限时免费于 2026 年 11 月 6 日 24:00（即 11 月 7 日 00:00）结束”. The page says its times are Singapore time (UTC+8), so the free window closed at 2026-11-06T16:00Z. From 2026-11-07 00:00 SGT this page and /events/offpeakrate bill the model 0.04× off-peak (22:00-08:00) and 0.1× in standard hours, and the model-selector multiplier table still shows 0.1×; none of the pages read states a 0.0× rate for this model after that date. Our own 16-of-16 agent-run pass of 2026-10-06 was not repeated, so this closing rests on the provider's announcement (ADR-022 §4), not on a call",
     "source": {
       "label": "Qoder event page",
-      "url": "https://docs.qoder.com/zh/events/flashoffer"
+      "url": "https://docs.qoder.com/zh/events/offpeakrate",
+      "note": "the quoted line was read from the original flashoffer announcement page (/events/flashoffer), which now returns 404 (read 2026-12-10T09:37Z); /events/offpeakrate states the same end date and the same rates (0.1x standard, 0.04x off-peak)"
     }
   },
   {

@@ -412,10 +412,10 @@
    "kind": "account",
    "usd": null,
    "period": null,
-   "note": "Qoder international, personal accounts (free tier included, zero credits OK); Teams and Enterprise excluded"
+   "note": "Qoder international, personal accounts (free tier included, zero credits OK); Teams and Enterprise excluded; the original flashoffer announcement page (/events/flashoffer) now returns 404, the rates are on the current offpeakrate page"
   },
   "source": {
-   "url": "https://docs.qoder.com/zh/events/flashoffer",
+   "url": "https://docs.qoder.com/zh/events/offpeakrate",
    "label": "Qoder event page"
   },
   "checked": "2026-10-06",
@@ -424,13 +424,13 @@
    "protocols": [],
    "rules": [],
    "source": {
-    "url": "https://docs.qoder.com/zh/events/flashoffer",
+    "url": "https://docs.qoder.com/zh/events/offpeakrate",
     "label": "Qoder event page"
    }
   },
   "links": {
    "site": "https://qoder.com",
-   "models": "https://docs.qoder.com/zh/events/flashoffer"
+   "models": "https://docs.qoder.com/zh/events/offpeakrate"
   },
   "free_condition": "Qoder international personal account, inside Qoder (IDE / CLI): billing multiplier 0.0× during the promotion, no credits used"
  },
