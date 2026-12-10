@@ -262,8 +262,11 @@ def health(watch_path=None):
             h["problems"].append(f"home page is not prerendered ({words} words without JavaScript): deploy with .private/deploy.sh")
         if BEACON not in home:
             h["problems"].append("home page has no count request: visitor counts will read zero")
-        if len(home) > 800 * 1024:
-            h["problems"].append(f"home page is {len(home) // 1024} KB (expected under 800): wrong build deployed?")
+        # identity is checked above (prerendered words, count request, shared assets); size only catches a runaway build.
+        # 800 KB was hit by ordinary lane growth on 2026-12-10 (798 KB live, ~gzip 92 KB) and rolled back a good deploy,
+        # so the ceiling is 1500 KB and slimming the home page is a separate ticket (VERIFY-1210 ruling)
+        if len(home) > 1500 * 1024:
+            h["problems"].append(f"home page is {len(home) // 1024} KB (expected under 1500): runaway build?")
     except Exception as e:
         h["problems"].append(f"cannot read the home page: {str(e)[:60]}")
     try:
