@@ -4684,5 +4684,54 @@
       "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
       "url": "https://opencode.ai/zen/v1/models"
     }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "jev-1.13-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/jev-1.13-free is back in the OpenCode Zen model list at cost 0/0 (expiration_date null, limit context 64000; release_date and last_updated still 2026-09-15, model-build values, not the relisting date) at our 2026-12-09T21:35:19Z read (116 models, 12 published at 0/0); the id was last present at our 2026-10-29 read (82 models) and was removed at the 2026-10-30 daily check (78 models, zero Jeeves); the WATCH-FIX-1209 probe run at our 2026-12-09T17:32Z reported it as that day's re-open candidate; re-opened per the gemma-4-31b-it-kilo precedent (same id back at $0, so ended becomes listed with a listed event and a note); the channel's free condition is unchanged (free models answer inside the OpenCode app, the raw API refuses them); catalogue read only, no call was made",
+    "source": {
+      "label": "own check of opencode.ai/zen/v1/models",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "xing4.0-29b-siliconflow"
+    ],
+    "kind": "ended",
+    "text": "XingChenAGI/Xing4.0-29B is gone from the SiliconFlow model plaza: last present in our 2026-11-26 daily free-catalogue snapshot, after which the SiliconFlow page-shape failure stopped the daily parse from 2026-11-27 through 2026-12-08 (13-day streak), so the absence was first observed at our fixed-shape probe read on 2026-12-09T17:23Z (85 plaza entries, no Xing4.0-29B) and confirmed by our own same-day reads at 21:35Z and 21:40Z, the first absence corroborated by two same-day re-reads; the rendered pricing table (49 ids) also has no Xing4.0-29B, and the pricing page's only three occurrences of the name are FAQ copy listing free-model examples (17:23Z and 21:40Z reads), which contradicts the catalogue and is recorded in the lane note; the same-family XingChenAGI/Xing4.1-Preview is plaza-listed at price 0 — a same-window lane-switch observation, not a same-ID conversion; no official removal statement was found (this is absence of evidence, not proof none exists); closed per the one-day rule for catalogue removals (ADR-022); ends.announced null; no call was made against this id",
+    "source": {
+      "label": "SiliconFlow pricing / models",
+      "url": "https://siliconflow.cn/pricing"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "hy3-codebuddy"
+    ],
+    "kind": "ended",
+    "end_date": "2026-10-31",
+    "text": "CodeBuddy/WorkBuddy CN 的 Hy3 限时免费 is closed at its announced end 2026-10-31 (official 2026-09-30 notice carried by IT之家 2026-10-02, the lane's recorded source): at our 2026-12-09 re-reads the WorkBuddy docs model-configuration page (page build 2026-12-09 19:15 Beijing; rendered reads at 21:37Z and 21:40:13Z) lists Hy4 and Hy4 flash and has no Hy3 row in the built-in model table, and codebuddy.cn/pricing (21:39:02Z) now banners 「Hy4 preview 邀您免费体验！…限免两周」 with no Hy3 free offer; the WorkBuddy pricing docs and changelog pages carry no Hy3 extension and a web sweep found no official extension past 2026-10-31 (this is absence of evidence, not proof none exists, but the announced date passed 39 days ago and every official page checked agrees); the CN client itself was not and cannot be auto-tested (channel rule no_automation, account with Dim); listing-only closure",
+    "source": {
+      "label": "WorkBuddy docs model table + codebuddy.cn pricing (own reads 2026-12-09)",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model"
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "lanes": [
+      "kimi-k3-sensenova"
+    ],
+    "kind": "limit_changed",
+    "text": "SenseNova Token Plan 积分 notice in the official docs (our 2026-12-09T21:38:07Z read): during the free public beta the general credit pool caps were raised from 60,000 points per rolling 5 hours and 600,000 per rolling week to 120,000 per rolling 5 hours and 1,200,000 per rolling week, announced to apply from 2026-10-27 (our 2026-10-28 api-call check still recorded the old 60,000/600,000 caps); the Flash-Lite dedicated pool keeps 60,000/5h and 600,000/week, and the Flash-Lite consumption rebate activity ended 2026-10-27; the Token Plan landing page (21:37:53Z read) still sells the beta at ¥0/month (公测期完全免费开放) and the docs model overview still lists kimi-k3; page read only, no API call was made",
+    "source": {
+      "label": "SenseNova Token Plan docs and landing page",
+      "url": "https://platform.sensenova.cn/docs"
+    }
   }
 ]
