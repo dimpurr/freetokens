@@ -156,7 +156,7 @@ def parse_logs(files):
                 d["humans"].add(ip); d["beacons"] += 1; continue
             if p.startswith("/assets/data.js"):  # old proxy for "ran the JavaScript"; kept one week next to humans for comparison
                 d["browsers"].add(ip); continue
-            if status.startswith("2") and not p.startswith("/assets") and p not in ("/favicon.svg", "/robots.txt"):
+            if status.startswith("2") and not p.startswith("/assets") and not p.startswith("/ph/") and p not in ("/favicon.svg", "/robots.txt"):
                 d["views"] += 1; d["visitors"].add(ip); d["pages"][p] += 1; d["view_ips"][ip] += 1; d["famviews"][(fam(ua), ip)] += 1
                 if ref not in ("", "-") and not own_ref and "freetoken.fyi" not in ref:  # typo-squat scanner ref denoised (2026-10-20)
                     d["referrers"][re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", ref)] += 1
