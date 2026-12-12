@@ -3551,7 +3551,8 @@
   "volume": {
    "tier": "daily",
    "basis": "1,000 requests a day, 30 a minute (stated)"
-  }
+  },
+  "note": "Own-key caveat, judged 2026-12-10: the project's GROQ_API_KEY measures as the billed tier (x-ratelimit-limit-requests 500000, x-ratelimit-limit-tokens 250000, no -day rate-limit headers), so probe calls on it are billed rather than $0 and do not represent the free-plan experience; completion calls on this key are stopped as of that date. The public free plan and the limits stated in this record are the outside fact and stay tracked; the lane is kept listed."
  },
  {
   "id": "qwen3.8-27b-ovh",
