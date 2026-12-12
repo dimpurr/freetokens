@@ -37,6 +37,7 @@ BOT = re.compile(r"(?i)bot|crawl|spider|slurp|preview|facebookexternal|curl|pyth
                  r"lighthouse|monitor|freetokens-")
 GENERIC_BOT = re.compile(r"(?i)seek|discovery|fetcher|reader|\+https?://|^(?!Mozilla/)")  # a link in the UA or a non-browser UA: some bot or tool we have no name for
 WP_PROBE = re.compile(r"^/(wp-|wordpress|xmlrpc\.php)")  # scanner noise: WP probe paths, excluded from unknown_ua denoise (2026-10-20)
+GOOGLE_REF_HOST = re.compile(r"(?i)^(?:www\.|m\.)?google\.[a-z]{2,}(?:\.[a-z]{2,})?$")  # a Google search referrer host (google.com, www.google.co.uk, …); news.google and look-alikes stay out on purpose
 try:  # community list (tools/crawler-patterns.json, MIT): catches declared crawlers our short list misses
     CRAWLERS = re.compile("|".join(json.loads((Path(__file__).resolve().parent / "crawler-patterns.json").read_text())["patterns"]))
 except Exception:
@@ -109,11 +110,20 @@ def fam(ua):
     return "other"
 
 
+def is_google_referrer(ref):
+    """True when the request's (self-reported) Referer is a Google search host. A referrer is typed by the
+    browser and can be forged, so this is a clue about where a request claims to have come from, not a Google
+    search click (that is what the Search Console API reports)."""
+    h = re.match(r"https?://(?:[^/?#]*@)?([^/?#:]+)", ref)
+    return bool(h and GOOGLE_REF_HOST.match(h.group(1).lower()))
+
+
 def parse_logs(files):
     ignore = {x.strip() for x in os.environ.get("FT_OBSERVE_IGNORE_IPS", "").split(",") if x.strip()}
     days = defaultdict(lambda: {"views": 0, "visitors": set(), "browsers": set(), "humans": set(), "beacons": 0, "view_ips": Counter(), "unknown_ua": Counter(), "feed_subs": {}, "pages": Counter(), "referrers": Counter(),
                                 "llm_bots": Counter(), "search_bots": Counter(), "other_bots": 0, "feed": 0, "llms_txt": 0,
-                                 "ai_user_pages": Counter(), "ai_user_bots": Counter(), "ai_landings": Counter(), "famviews": Counter()})
+                                 "ai_user_pages": Counter(), "ai_user_bots": Counter(), "ai_landings": Counter(), "famviews": Counter(),
+                                 "google_ref_ip": Counter()})  # Google-referring page views per IP, so the day's beacon set can split verified/unverified
     USER_FETCH = ("ChatGPT-User", "Perplexity-User", "Claude-User", "MistralAI-User", "OpenCode-User")  # an assistant reading a page for a person, live
     for f in files:
         own_log = "freetokens" in Path(f).name  # site-specific log: every line is ours; shared log: our paths only
@@ -158,6 +168,7 @@ def parse_logs(files):
                 d["browsers"].add(ip); continue
             if status.startswith("2") and not p.startswith("/assets") and not p.startswith("/ph/") and p not in ("/favicon.svg", "/robots.txt"):
                 d["views"] += 1; d["visitors"].add(ip); d["pages"][p] += 1; d["view_ips"][ip] += 1; d["famviews"][(fam(ua), ip)] += 1
+                if is_google_referrer(ref): d["google_ref_ip"][ip] += 1  # same-IP-same-day beacon split is done in the output pass below
                 if ref not in ("", "-") and not own_ref and "freetoken.fyi" not in ref:  # typo-squat scanner ref denoised (2026-10-20)
                     d["referrers"][re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", ref)] += 1
     out = {}
@@ -166,9 +177,13 @@ def parse_logs(files):
         hv = sum(n for ip, n in d["view_ips"].items() if ip in d["humans"] and ip not in pooled)
         pv = sum(n for ip, n in d["view_ips"].items() if ip in pooled)
         fhv = {f: sum(n for (ff, ip), n in d["famviews"].items() if ff == f and ip in d["humans"] and ip not in pooled) for f in ("chrome", "firefox", "edge", "mobile")}
+        grf = sum(d["google_ref_ip"].values())  # all page views whose referrer was Google (a browser-supplied string, not a search click)
+        grfv = sum(n for ip, n in d["google_ref_ip"].items() if ip in d["humans"] and ip not in pooled)  # beacon-verified, same POOLED_IP_VIEWS call as human_views
+        grfp = sum(n for ip, n in d["google_ref_ip"].items() if ip in pooled)  # dropped as fetch-pool: pooled IP is not a person even with a Google referrer
         out[k] = {"views": d["views"], "visitors": len(d["visitors"]), "browsers": len(d["browsers"]),
                   "humans": len(d["humans"]), "human_views": hv, "fam_human_views": fhv, "pooled_views": pv, "pooled_ips": len(pooled),
                   "unverified_views": d["views"] - hv - pv, "beacons": d["beacons"],
+                  "google_ref_views": grf, "google_ref_verified": grfv, "google_ref_pooled": grfp, "google_ref_unverified": grf - grfv - grfp,
                   "feed_subscribers": d["feed_subs"], "unknown_bots": d["unknown_ua"].most_common(10),
                   "top_pages": d["pages"].most_common(8), "referrers": d["referrers"].most_common(8),
                   "llm_bots": dict(d["llm_bots"]), "search_bots": dict(d["search_bots"]), "other_bots": d["other_bots"],
@@ -449,16 +464,35 @@ def report(kind, log_files, watch_path):
             lines.append("Visitors who came from an AI answer: " + (", ".join(f"{p} {n}" for p, n in ail.most_common(6)) or "none"))
         ph = posthog()
         ev = {} if ph.get("error") else dict((e, n) for e, n in ph["events"])
-        if ph.get("error"):
-            lines.append("In-page events: unavailable (" + ph["error"] + ")")
+        g = gsc()
+        # Three "where readers come from" sources, kept apart on purpose: each measures a different thing over its own
+        # window and they must not be added together. Return visitors are deliberately NOT estimated from IPs (PostHog
+        # is memory-only, one NAT is one IP, one person spans several networks — OBSERVE.md §6).
+        lines.append("Where readers come from — three sources, three windows (read apart, never summed; return visitors are not estimated from IPs):")
+        if log_files:
+            grf = sum(days[d]["google_ref_verified"] for d in last)
+            gru = sum(days[d]["google_ref_unverified"] for d in last)
+            grp = sum(days[d].get("google_ref_pooled", 0) for d in last)
+            lines.append(f"  ① nginx Google-referring page views · {last[0][5:]}–{last[-1][5:]} (log window): {grf} beacon-verified · {gru} unverified"
+                         " — a browser-supplied referrer, NOT a Google search click; 'verified' = that IP also sent the count request the same day (a log correlation, not a person-level match)")
+            lines.append(f"     Google-referring views dropped as fetch-pool (same POOLED_IP_VIEWS call as human_views): {grp}")
+        if g.get("error"):
+            lines.append("  ② Google Search Console: unavailable (" + g["error"] + ")")
         else:
-            lines.append(f"In-page (PostHog, 7 d): {ev.get('$pageview', 0)} page views · {ev.get('outbound_click', 0)} outbound clicks"
+            lines.append(f"  ② Google Search Console · {g['start'][5:]}–{g['end'][5:]} (reported window, ~2-day lag): "
+                         f"{g['clicks']} clicks · {g['impressions']} impressions · avg position {g['position'] or '—'}"
+                         + (" · queries: " + ", ".join(f"{k} {c}/{i}" for k, c, i in g["queries"][:6]) if g["queries"] else " · queries hidden (too few)")
+                         + (" · pages: " + ", ".join(f"{k} {i}" for k, c, i in g["pages"][:5]) if g["pages"] else ""))
+        if ph.get("error"):
+            lines.append("  ③ In-page (PostHog EU): unavailable (" + ph["error"] + ")")
+        else:
+            lines.append(f"  ③ In-page (PostHog EU) · last 7 days rolling: {ev.get('$pageview', 0)} page views · {ev.get('outbound_click', 0)} outbound clicks"
                          + (" → " + ", ".join(f"{h} {n}" for h, n in ph["outbound"]) if ph["outbound"] else "")
                          + " · features: " + (", ".join(f"{e} {n}" for e, n in ph["events"] if not e.startswith("$") and e != "outbound_click") or "none"))
             if log_files:  # PostHog coverage = PH $pageview ÷ log human_views; families split both sides (mobile first)
                 phf = Counter()
-                for b, t, n in ph.get("browser", []):
-                    bl = (b or "").lower()
+                for br, t, n in ph.get("browser", []):
+                    bl = (br or "").lower()
                     f = "mobile" if t == "Mobile" else ("firefox" if "firefox" in bl or "fxios" in bl else ("edge" if "edge" in bl or bl.startswith("edg") else ("chrome" if "chrome" in bl or "chromium" in bl else "other")))
                     phf[f] += n
                 fhv = {f: sum(days[d]["fam_human_views"][f] for d in last) for f in ("chrome", "firefox", "edge", "mobile")}
@@ -466,15 +500,8 @@ def report(kind, log_files, watch_path):
                 hv7 = tot("human_views")
                 big = max((days[d]["human_views"] for d in last), default=0)  # one day must not silently carry the week (POSTHOG-1209: 2026-12-03 was 53%)
                 skew = f" · ⚠️ {max(last, key=lambda d: days[d]['human_views'])} is {big / hv7:.0%} of the week" if hv7 and big / hv7 > 0.4 else ""
-                lines.append(f"PostHog coverage (7 d): {ev.get('$pageview', 0)}/{hv7} = {pc(ev.get('$pageview', 0), hv7)} · " +
+                lines.append(f"     PostHog coverage · {last[0][5:]}–{last[-1][5:]} (log window): {ev.get('$pageview', 0)}/{hv7} = {pc(ev.get('$pageview', 0), hv7)} · " +
                              " · ".join(f"{f} {pc(phf[f], fhv[f])} ({phf[f]}/{fhv[f]})" for f in ("chrome", "firefox", "edge", "mobile")) + skew)
-        g = gsc()
-        if g.get("error"):
-            lines.append("Google Search: unavailable (" + g["error"] + ")")
-        else:
-            lines.append(f"Google Search {g['start'][5:]}–{g['end'][5:]}: {g['clicks']} clicks · {g['impressions']} impressions · avg position {g['position'] or '—'}"
-                         + (" · queries: " + ", ".join(f"{k} {c}/{i}" for k, c, i in g["queries"][:6]) if g["queries"] else " · queries hidden (too few)")
-                         + (" · pages: " + ", ".join(f"{k} {i}" for k, c, i in g["pages"][:5]) if g["pages"] else ""))
         cur = {"week": dt.date.today().isoformat(),
                "ai_answer_clicks": tot("ai_landing_hits") if log_files else None,
                "ai_assistant_reads": sum(days[d]["ai_user_bots"].get(bot, 0) for d in last for bot in AI_READERS) if log_files else None,
