@@ -6402,9 +6402,9 @@
    "confidence": "none"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-08",
+   "date": "2026-12-12",
    "method": "catalogue"
   },
   "note": "Kilo gateway entry: name \"Google: Gemma 4 31B (free)\", pricing prompt/completion 0, isFree true, mayTrainOnYourPrompts true, expiration_date null (our 2026-12-08T09:47:57Z read, 470 models). The gateway created timestamp 2026-04-02T16:48:06Z is the model build value, not the free-listing start. History: the free id google/gemma-4-31b-it:free was first seen at the 2026-11-03 daily check and removed at the 2026-11-04 daily check; it is absent from every 2026-11-26 to 2026-12-07 daily snapshot and is present again at the 2026-12-08 check, so the current free listing re-appeared by 2026-12-08; the paid base google/gemma-4-31b-it stays listed (isFree false). This lane was closed at the 2026-11-04 check and re-opened at the 2026-12-08 check when the id returned at $0."
@@ -6740,9 +6740,9 @@
    "confidence": "none"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-07",
+   "date": "2026-12-12",
    "method": "catalogue"
   },
   "volume": {

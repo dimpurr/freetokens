@@ -4834,5 +4834,31 @@
       "url": "https://api.kilo.ai/api/gateway/models"
     },
     "text": "particle-ai/particle-1:free is gone from the Kilo gateway model list: the 2026-12-10 daily check (09:01Z) first reported it gone and our same-day 09:39:17Z and 09:45:08Z reads (475 models) found no :free id for particle under the gateway's own isFree plus price 0 test; the paid particle-ai/particle-1 entry stays listed with isFree false at 0.00000007 / 0.0000005 (mayTrainOnYourPrompts false today, true at our 2026-11-21 read) beside a second paid entry particle/particle-1 at 0.00000025 / 0.000001; Kilo's /models web page is client-rendered and ignores its own ?q= search, so there is no readable price page to cross-check and the judgement rests on the gateway list, corroborated by OpenRouter reporting the same free arm withdrawn the same day; closed per the one-day rule for catalogue removals (ADR-022); a return to $0 would be reported again as a re-open candidate (the gemma-4-31b-it-kilo precedent); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
+  },
+  {
+    "date": "2026-12-12",
+    "lanes": [
+      "gemma-4-31b-it-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-12",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    },
+    "text": "google/gemma-4-31b-it:free is gone from the Kilo gateway model list: the 2026-12-12 daily check (09:00Z) first reported it gone and our same-day 09:31:08Z, 09:36:10Z and 09:41:12Z reads of the 465-model gateway list found no :free id for google/gemma-4-31b-it under the gateway's own isFree plus price 0 test; the paid base google/gemma-4-31b-it and its :tee variant stay listed with isFree false at 0.00000012 / 0.00000037; Kilo's /models web page is client-rendered and ignores its own ?q= search, so there is no readable price page to cross-check and the judgement rests on the gateway list; this lane has a return-at-$0 history (removed at the 2026-11-04 check after first appearing 2026-11-03, absent 2026-11-26 through 2026-12-07, present again at 2026-12-08), so the recheck was strict - three reads at least five minutes apart, all absent, and the paid base being present is not read as the free arm returning; no earlier Kilo absence is recorded between the 2026-12-08 re-open and this check, which is evidence absence and not proof it stayed listed; a return to $0 would be reported again as a re-open candidate through the reopen_candidates channel this lane itself set on 2026-12-08 (the gemma-4-31b-it-kilo precedent) and would not be written straight to listed; recorded, not inferred, across channels: OpenRouter still lists google/gemma-4-31b-it:free at prompt 0 / completion 0 the same day (our 09:32:12Z and 09:36:10Z reads), which does not change this per-channel Kilo judgement and the OpenRouter arm gemma-4-31b-it-or is left untouched; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
+  },
+  {
+    "date": "2026-12-12",
+    "lanes": [
+      "lfm3-1.7b-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-12",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    },
+    "text": "liquid/lfm-3-1.7b:free is gone from the Kilo gateway model list: the 2026-12-12 daily check (09:00Z) first reported it gone and our same-day 09:31:08Z, 09:36:10Z and 09:41:12Z reads of the 465-model gateway list found no :free id for liquid/lfm-3-1.7b under the gateway's own isFree plus price 0 test; the paid base liquid/lfm-3-1.7b stays listed with isFree false at 0.00000008 / 0.0000002; Kilo's /models web page is client-rendered and ignores its own ?q= search, so there is no readable price page to cross-check and the judgement rests on the gateway list; no earlier absence is recorded in our files, which is evidence absence and not proof it stayed listed; a return to $0 would be reported again as a re-open candidate (the gemma-4-31b-it-kilo precedent); recorded, not inferred, across channels: OpenRouter still lists liquid/lfm-3-1.7b:free at prompt 0 / completion 0 the same day (our 09:32:12Z and 09:36:10Z reads), which does not change this per-channel Kilo judgement and the OpenRouter arm lfm3-1.7b-or is left untouched; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   }
 ]
