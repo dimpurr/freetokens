@@ -543,7 +543,7 @@
     "maker": "moonshot",
     "context": "1M",
     "image_input": "yes",
-    "notes": "Per the AIHubMix catalogue: the coding-kimi-k3-free model page lists Text / Vision / Video input (2026-10-20)."
+    "notes": "Per the AIHubMix catalogue: the coding-kimi-k3-free model page lists Text / Vision / Video input (2026-10-20). Self-test probe deferred, judged 2026-12-10: the identity under this name is recorded at name level only. The AIHubMix card names Moonshot AI as developer and states release date 2026-07-16, but carries no weight, checkpoint or same-model statement, and AIHubMix resells other providers' quota, so no probe is run under this name until a first-party source confirms the weights. No self-test result is recorded, so the score shown rests on the sources listed with it."
   },
   {
     "id": "glm-5.3",
@@ -703,7 +703,7 @@
     "maker": "reflection",
     "context": "1M",
     "image_input": "no",
-    "notes": "Released 2026-10-16. 501B/23B-active MoE, Apache 2.0 open weights (HF reflection/Beam-1.0-501B-A23B); text-only with a 1M context per the card, OpenRouter and Vercel."
+    "notes": "Released 2026-10-16. 501B/23B-active MoE, Apache 2.0 open weights (HF reflection/Beam-1.0-501B-A23B); text-only with a 1M context per the card, OpenRouter and Vercel. Self-test probe excluded, judged 2026-12-10: the free Beam routes in the inventory are the three beam-contributor lanes, whose stated terms trade access for permission to train on prompts and completions (data_policy may_train; Go and Vercel read 2026-12-02, Kilo 2026-12-06), and benchmark items are not put through a route that may keep them for training. No self-test result is recorded for this model, so the score shown rests on the sources listed with it. Revisit if a $0 route without training rights appears."
   },
   {
     "id": "flint",
