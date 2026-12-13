@@ -166,6 +166,23 @@ def validate(lanes, events, models):
         dates = [str(s.get("date")) for s in sn]
         if dates != sorted(dates):
             errs.append(f"{w}: snapshots must be in date order, the current one last")
+    for m in models:  # SELFTESTFLD-1213: optional per-model self-test status (machine-readable twin of the note)
+        st = m.get("selftest")
+        if st is None:
+            continue
+        w = f"models[{m['id']}].selftest"
+        if not isinstance(st, dict):
+            errs.append(f"{w}: must be an object with status, judged and reason")
+            continue
+        for f in ("status", "judged", "reason"):
+            if f not in st:
+                errs.append(f"{w}: missing field {f!r}")
+        if "status" in st and st["status"] not in VOCAB["selftest_status"]:
+            errs.append(f"{w}: status {st['status']!r} is not in vocab selftest_status ({', '.join(VOCAB['selftest_status'])})")
+        if "judged" in st and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(st["judged"])):
+            errs.append(f"{w}: judged must be a date YYYY-MM-DD")
+        if "reason" in st and not str(st["reason"]).strip():
+            errs.append(f"{w}: reason must say why no self-test result is recorded")
     for l in lanes:
         if l.get("serves") is not None and l["serves"] not in snaps.get(l["model"], set()):
             errs.append(f"lanes[{l['id']}]: serves {l['serves']!r} is not a snapshot of {l['model']}")

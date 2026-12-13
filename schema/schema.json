@@ -152,6 +152,32 @@
     }
    }
   },
+  "selftest_status": {
+   "excluded": {
+    "label": "self-test excluded",
+    "help": "No self-test is run for this model by a standing decision (e.g. every free route may train on prompts, so benchmark items must not be sent through one)",
+    "zh": {
+     "label": "自测排除",
+     "help": "按既定判定不跑自测（如所有免费线路都可能用于训练，基准题不能投送）"
+    }
+   },
+   "deferred": {
+    "label": "self-test deferred",
+    "help": "No self-test yet, awaiting a condition (e.g. a first-party source confirming the identity behind the name)",
+    "zh": {
+     "label": "自测暂缓",
+     "help": "暂无自测，等待某个条件（如第一方来源确认名字背后的身份）"
+    }
+   },
+   "done": {
+    "label": "self-test done",
+    "help": "A self-test probe was run; its result feeds FT Intelligence",
+    "zh": {
+     "label": "自测完成",
+     "help": "已跑自测探针，结果计入 FT Intelligence"
+    }
+   }
+  },
   "data_policy": {
    "zero_retention": {
     "label": "zero retention, no training",
@@ -877,6 +903,9 @@
    ],
    "vocab_fields": {
     "image_input": "image_input"
+   },
+   "field_docs": {
+    "selftest": "SELFTESTFLD-1213: optional, model-level. Machine-readable status of the self-test probe for this model, the machine-readable twin of the 'self-test ... judged <date>' clause the public notes carry. Object {status in vocab 'selftest_status', judged YYYY-MM-DD, reason non-empty string}, validated by build.py (a hand-coded optional block, like snapshots/volume/pool: NOT in required, NOT in vocab_fields, so a model without it is still valid). status 'excluded' = deliberately not run; 'deferred' = not run yet, awaiting a condition; 'done' = probe run. reason/judged record why no self-test result exists, so a patrol scanner can read the exclusion without parsing prose."
    }
   },
   "channels": {
