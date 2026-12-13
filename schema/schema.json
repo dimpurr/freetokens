@@ -847,7 +847,8 @@
      "meter": "meter"
     },
      "field_docs": {
-      "pool": "ADR-033: present only when meter='pooled'. Object describing the shared quota pool: {offer=<offer_id>, cap={amount>0, unit in vocab 'unit', per in vocab 'per'}, note=<risk/limit notes>}."
+      "pool": "ADR-033: present only when meter='pooled'. Object describing the shared quota pool: {offer=<offer_id>, cap={amount>0, unit in vocab 'unit', per in vocab 'per'}, note=<risk/limit notes>}.",
+      "ends.approximate": "Derived at build, not stored in data/*.json: boolean injected by build.py (translate_dataset) into the zh dataset, true when ends.note or an ended event's text matches /approx|upper bound/i; the en dataset carries no such field. templates/common.js reads it — falling back to the same regex on the note when absent — to render an approximate end as 不晚于 / ended by instead of an exact date."
      },
     "unknown_words": [
     "unstated",
