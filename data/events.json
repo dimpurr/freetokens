@@ -4860,5 +4860,18 @@
       "url": "https://api.kilo.ai/api/gateway/models"
     },
     "text": "liquid/lfm-3-1.7b:free is gone from the Kilo gateway model list: the 2026-12-12 daily check (09:00Z) first reported it gone and our same-day 09:31:08Z, 09:36:10Z and 09:41:12Z reads of the 465-model gateway list found no :free id for liquid/lfm-3-1.7b under the gateway's own isFree plus price 0 test; the paid base liquid/lfm-3-1.7b stays listed with isFree false at 0.00000008 / 0.0000002; Kilo's /models web page is client-rendered and ignores its own ?q= search, so there is no readable price page to cross-check and the judgement rests on the gateway list; no earlier absence is recorded in our files, which is evidence absence and not proof it stayed listed; a return to $0 would be reported again as a re-open candidate (the gemma-4-31b-it-kilo precedent); recorded, not inferred, across channels: OpenRouter still lists liquid/lfm-3-1.7b:free at prompt 0 / completion 0 the same day (our 09:32:12Z and 09:36:10Z reads), which does not change this per-channel Kilo judgement and the OpenRouter arm lfm3-1.7b-or is left untouched; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
+  },
+  {
+    "date": "2026-12-13",
+    "lanes": [
+      "seaglass-alpha-free-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-13",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    },
+    "text": "opencode/seaglass-alpha-free (seaglass-alpha) is gone from the OpenCode Zen model list: the 2026-12-13 daily check (09:00Z) first reported it gone and our same-day 09:34:27Z, 09:39:40Z and 09:45:00Z reads of the 118-model Zen catalogue at /v1/models each found no seaglass-alpha-free entry at all, so the id is absent from the catalogue and not merely repriced; the Zen free test is cost.text.input.price and cost.text.output.price both present and 0, and Zen publishes cost rather than a created timestamp, so presence is read off the entry itself; release_date was last read 2026-11-26 and cannot move while the entry is absent; Zen exposes no second data source, so this judgement rests on the /v1/models list alone (disclosed); the lane was first listed at the 2026-11-26 daily check and its last positive confirmation in our committed files is the 2026-12-02T12:56Z read (108 models, cost 0/0), and no re-appearance or absence after that is recorded in the repo because the daily watch overwrites latest.json each run and is not committed, so any 2026-11-29-onward absence reports are not a citable committed chain and, per ADR-022, we rest the closure on three reads at least five minutes apart, all absent, rather than on that chain (a clean catalogue removal is the evidence class point 4 of ADR-022 allows for ended; the two-reads-plus-change-IP guard is for rate-limit ambiguity and does not apply to a directory removal); a return to $0 would be reported again as a re-open candidate through reopen_candidates and would not be written straight to listed; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   }
 ]
