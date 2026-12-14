@@ -4,7 +4,8 @@
     python3 tools/watch.py [--out=DIR] [--heartbeat]
 
 Prints a short report only when something changed (new $0 models, or tracked lanes missing from a catalogue);
-prints nothing otherwise, unless --heartbeat. Writes DIR/latest.json (default ~/scratch/DimResearchS/freetokens-watch).
+prints nothing otherwise, unless --heartbeat. Writes DIR/latest.json and one file per run
+DIR/history/<checked YYYY-MM-DDTHHMM>.json, kept HISTORY_KEEP_DAYS days (default DIR = ~/scratch/DimResearchS/freetokens-watch).
 A free model whose ID ends in a date and resembles a tracked ID is marked for manual confirmation (a snapshot of that model, or a separate one; ADR-037).
 A model that is not on freetokens yet has no FT Intelligence score, so a new free model is listed without one (ADR-036:
 no Artificial Analysis calls and no page scraping here). The weekly self-check (--heartbeat) lists tracked lanes whose FTI
@@ -468,6 +469,47 @@ def page_changes(out):
     return lines
 
 
+HISTORY_KEEP_DAYS = 90  # WATCHHIST-1214 item 2: how far back the run history reaches
+HISTORY_STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{4}")  # WATCHHIST2-1214 ②: a name we wrote is digits, hyphens and a T
+
+
+def history_stamp(checked):
+    """The history file stem for a `checked` time: `2026-12-14T09:01+00:00` -> `2026-12-14T0901` (WATCHHIST2-1214 ②)
+    - the date and the minute, joined from the digits, no colon and no timezone offset. None when it is not that shape."""
+    m = HISTORY_STAMP.match(str(checked)[:16].replace(":", ""))
+    return m.group(0) if m else None
+
+
+def save_history(out, latest):
+    """WATCHHIST-1214: keep every run's snapshot as DIR/history/<checked date and minute>.json, beside latest.json.
+
+    latest.json is overwritten by the next run and lives outside the repo, so after a run that got something wrong
+    there was nothing left to read back (the VERIFY-1213 case). The name is the snapshot's own `checked` time to the
+    minute, so every run leaves its own file and the day's first read survives its last run - cpl 6f600cf8 ruled this
+    over the first cut's "one file per day, last run wins". Two runs inside one minute are one read of one catalogue
+    and share a name. Pruning keeps HISTORY_KEEP_DAYS days, judged by the first ten characters of the file name (the
+    YYYY-MM-DD date) and counted back from the snapshot being written rather than from the machine clock, so the rule
+    is testable; a name whose first ten characters are not a calendar date was not written by us and is left alone.
+    Like latest.json the folder is outside the repo: nothing here is committed."""
+    hist = out / "history"
+    hist.mkdir(parents=True, exist_ok=True)
+    stamp = history_stamp(latest.get("checked", ""))
+    try:
+        first = dt.date.fromisoformat(stamp[:10])
+    except (TypeError, ValueError):  # a snapshot with no readable checked time still has to land somewhere
+        stamp = history_stamp(dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"))
+        first = dt.date.fromisoformat(stamp[:10])
+    (hist / f"{stamp}.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1))
+    cutoff = first - dt.timedelta(days=HISTORY_KEEP_DAYS)
+    for f in hist.glob("*.json"):
+        try:
+            d = dt.date.fromisoformat(f.name[:10])  # the name's date, whatever follows the 10th character
+        except ValueError:
+            continue
+        if d < cutoff:
+            f.unlink()
+
+
 def main():
     out = Path(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--out=")), "~/scratch/DimResearchS/freetokens-watch")).expanduser()
     out.mkdir(parents=True, exist_ok=True)
@@ -538,6 +580,7 @@ def main():
     latest = {"checked": now, "back": back, "new": new, "gone": gone, "errors": errors,
               "skipped": skipped, "baseline": [e for _, _, ents in baseline_lines for e in ents]}
     (out / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1))
+    save_history(out, latest)  # WATCHHIST-1214: this run's snapshot survives the next run's overwrite of latest.json
     lines = page_changes(out) + [f"🔁 back in a free catalogue: {x['model_id']} · {x['channel']} (lane {x['lane']}, ended)"
                                  f" → re-open candidate: the same id is $0 again ⇒ ended→listed + a listed event + a note"
                                  f" (gemma-4-31b-it-kilo, 2026-12-08)" + (f" · {x['note']}" if x.get("note") else "")

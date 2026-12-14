@@ -1,12 +1,16 @@
 """WATCH-FIX-1209 tests for tools/watch.py: the $0 judgement on OpenCode, the re-opened (ended) lane alert,
-the page watch, and the SiliconFlow catalogue reader. Stdlib only, exit 0 = pass, no network and no API key
-(every fetch is answered by a fake get(); the Qoder 404 is replayed as a canned HTTPError).
+the page watch, the SiliconFlow catalogue reader, and the run history of WATCHHIST-1214 / WATCHHIST2-1214.
+Stdlib only, exit 0 = pass, no network and no API key (every fetch is answered by a fake get(), an empty
+CATALOGUES, or is a canned HTTPError such as the Qoder 404).
 
 Run: python3 tests/test_watch.py
 
 Each test names the bug it holds shut, with the day it was seen (dev-test SOP §1.6: a fix test must have been
-red on the old code first — these four were red against 069e01949 on 2026-12-09).
+red on the old code first — the four WATCH-FIX-1209 tests were red against 069e01949 on 2026-12-09, the three
+history tests against 8d15ce7d1 on 2026-12-14, and the same three against the WATCHHIST-1214 code on 2026-12-14
+after cpl 6f600cf8 ruled that every run is kept.
 """
+import datetime as dt
 import json
 import sys
 import tempfile
@@ -175,6 +179,83 @@ def test_siliconflow_reads_the_list_out_of_the_page_payload():
     assert sorted(watch.SF_CONFLICTS) == [("zai-org/GLM-5.3-Flash", "0.80")], watch.SF_CONFLICTS
     assert watch.SF_WEAK == {"Qwen/Qwen3.5-4B"}, watch.SF_WEAK
     assert watch.sf_model_list(page)[0]["modelName"] == "Qwen/Qwen3.5-4B"
+
+
+def snap(checked, **kw):
+    """One watch snapshot, shaped the way main() writes latest.json (history keeps the same body)."""
+    d = {"checked": checked, "back": [], "new": [], "gone": [], "errors": [], "skipped": [], "baseline": []}
+    d.update(kw)
+    return d
+
+
+@contextmanager
+def no_catalogues():
+    """Run main() over an empty CATALOGUES: every write path still runs, no network and no key."""
+    real, watch.CATALOGUES = watch.CATALOGUES, {}
+    try:
+        yield
+    finally:
+        watch.CATALOGUES = real
+
+
+def name_of(checked):
+    """The history file name a `checked` time writes: the YYYY-MM-DDTHH:MM prefix with the colon dropped,
+    so `2026-12-14T09:01+00:00` -> `2026-12-14T0901.json` (WATCHHIST2-1214 ②). Written here independently of
+    save_history so the tests state the rule instead of trusting the implementation."""
+    return checked[:16].replace(":", "") + ".json"
+
+
+def test_a_run_leaves_its_snapshot_in_history_beside_latest():
+    # WATCHHIST-1214 item 1: main() overwrote latest.json on every run, and that file is not in the repo, so the
+    # earlier read of a day could not be recovered after a bad run (VERIFY-1213). The run now also writes
+    # history/<checked date and minute>.json in the same directory, with the same body as latest.json.
+    with tempfile.TemporaryDirectory() as td, no_catalogues():
+        out, argv = Path(td), watch.sys.argv
+        try:
+            watch.sys.argv = ["watch.py", f"--out={out}"]
+            watch.main()
+        finally:
+            watch.sys.argv = argv
+        latest = json.loads((out / "latest.json").read_text())
+        want = name_of(latest["checked"])  # named for the snapshot's own checked time, minute precision
+        assert sorted(f.name for f in (out / "history").glob("*.json")) == [want], sorted((out / "history").glob("*"))
+        assert json.loads((out / "history" / want).read_text()) == latest
+
+
+def test_history_keeps_two_runs_of_the_same_day_as_two_files():
+    # WATCHHIST2-1214 ② (cpl 6f600cf8 overruled "one file per day"): every run is kept, so two runs on one checked
+    # day leave two files, each holding its own read; a run on another checked day adds its own file as before.
+    day = "2026-12-14"
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td)
+        first, second = snap(day + "T02:00+00:00", new=[{"channel": "OpenRouter", "model_id": "a", "name": "a"}]), snap(day + "T09:30+00:00")
+        watch.save_history(out, first)
+        watch.save_history(out, second)
+        assert sorted(f.name for f in (out / "history").glob("*.json")) == [name_of(first["checked"]), name_of(second["checked"])], sorted((out / "history").glob("*"))
+        # the morning read survives the afternoon run: that is the whole point of the ruling
+        assert json.loads((out / "history" / name_of(first["checked"])).read_text()) == first
+        assert json.loads((out / "history" / name_of(second["checked"])).read_text()) == second
+        watch.save_history(out, snap("2026-12-15T00:10+00:00"))
+        assert sorted(f.name for f in (out / "history").glob("*.json")) == ["2026-12-14T0200.json", "2026-12-14T0930.json", "2026-12-15T0010.json"], sorted((out / "history").glob("*"))
+
+
+def test_history_deletes_a_91_day_old_snapshot_and_keeps_a_90_day_one():
+    # WATCHHIST-1214 item 2 (retention 90 days), re-named by WATCHHIST2-1214 ②: the run prunes what fell out of the
+    # window, judged by the first 10 characters of the file name (its YYYY-MM-DD date). The window is counted back
+    # from the snapshot's own checked day, so the test does not depend on the machine's clock. A name whose first 10
+    # characters are not a calendar date - a foreign file, or a malformed timestamp - is not ours to delete.
+    ref = dt.date(2026, 12, 14)
+    old, edge = (ref - dt.timedelta(days=91)).isoformat(), (ref - dt.timedelta(days=90)).isoformat()
+    with tempfile.TemporaryDirectory() as td:
+        out, hist = Path(td), Path(td) / "history"
+        hist.mkdir(parents=True)
+        (hist / f"{old}T0730.json").write_text('{"old": 1}')
+        (hist / f"{edge}T2359.json").write_text('{"edge": 1}')
+        (hist / "2025-02-30T0800.json").write_text('{"no": "such date"}')  # 30 February: first 10 are not a date
+        (hist / "notes.json").write_text('{"not": "a snapshot"}')
+        watch.save_history(out, snap(ref.isoformat() + "T02:00+00:00"))
+        kept = sorted(f.name for f in hist.glob("*.json"))
+        assert kept == sorted([f"{edge}T2359.json", "2025-02-30T0800.json", f"{ref.isoformat()}T0200.json", "notes.json"]), kept
 
 
 def main():
