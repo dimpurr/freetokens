@@ -4874,4 +4874,41 @@
     },
     "text": "opencode/seaglass-alpha-free (seaglass-alpha) is gone from the OpenCode Zen model list: the 2026-12-13 daily check (09:00Z) first reported it gone and our same-day 09:34:27Z, 09:39:40Z and 09:45:00Z reads of the 118-model Zen catalogue at /v1/models each found no seaglass-alpha-free entry at all, so the id is absent from the catalogue and not merely repriced; the Zen free test is cost.text.input.price and cost.text.output.price both present and 0, and Zen publishes cost rather than a created timestamp, so presence is read off the entry itself; release_date was last read 2026-11-26 and cannot move while the entry is absent; Zen exposes no second data source, so this judgement rests on the /v1/models list alone (disclosed); the lane was first listed at the 2026-11-26 daily check and its last positive confirmation in our committed files is the 2026-12-02T12:56Z read (108 models, cost 0/0), and no re-appearance or absence after that is recorded in the repo because the daily watch overwrites latest.json each run and is not committed, so any 2026-11-29-onward absence reports are not a citable committed chain and, per ADR-022, we rest the closure on three reads at least five minutes apart, all absent, rather than on that chain (a clean catalogue removal is the evidence class point 4 of ADR-022 allows for ended; the two-reads-plus-change-IP guard is for rate-limit ambiguity and does not apply to a directory removal); a return to $0 would be reported again as a re-open candidate through reopen_candidates and would not be written straight to listed; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   }
+,
+{
+  "date": "2026-12-15",
+  "lanes": [
+    "solar-mini-4-5-kilo"
+  ],
+  "kind": "listed",
+  "source": {
+    "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+    "url": "https://api.kilo.ai/api/gateway/models"
+  },
+  "text": "upstage/solar-mini-4-5-free is listed at $0 in the Kilo gateway model list: the 2026-12-15 daily check reported it as a new free id and our 2026-12-16T09:32:27Z and 09:37:40Z reads of the 469-model list (the response body byte-identical between them) still carry it with isFree true and pricing prompt/completion 0; name \"Upstage: Solar Mini 4.5 (free)\", mayTrainOnYourPrompts true, context_length 524288, max_completion_tokens 131072, text output only, and no expiration_date field on the entry; the paid upstage/solar-mini-4-5 is in the same list at isFree false with prompt 0.000000100000 / completion 0.000000400000 and no upstage/solar-mini-4 id of any kind is left; OpenRouter gives only the paid arm, so this is the only free listing seen and nothing is read across channels; we have not called it"
+},
+{
+  "date": "2026-12-15",
+  "lanes": [
+    "glm-5.3-or"
+  ],
+  "kind": "listed",
+  "source": {
+    "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+    "url": "https://openrouter.ai/api/v1/models"
+  },
+  "text": "z-ai/glm-5.3:free is listed at $0 in the OpenRouter models API: the 2026-12-15 daily check reported it as a new free id and our 2026-12-16T09:32:27Z and 09:37:40Z reads of the 473-model list (the response body byte-identical between them) still carry it at prompt/completion 0; name \"Z.ai: GLM 5.3 (free)\", canonical_slug z-ai/glm-5.3-20260816, context 1,048,576, max_completion_tokens 943718, text output only, expiration_date null, and no data-policy field on the public entry; eight paid z-ai/glm-5.3 ids sit beside it at prices above zero; the same id is at $0 on the Kilo gateway as the separate lane glm-5.3-kilo, recorded per channel and not read as cross-channel proof; we have not called it"
+},
+{
+  "date": "2026-12-15",
+  "lanes": [
+    "glm-5.3-kilo"
+  ],
+  "kind": "listed",
+  "source": {
+    "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+    "url": "https://api.kilo.ai/api/gateway/models"
+  },
+  "text": "z-ai/glm-5.3:free is listed at $0 in the Kilo gateway model list: the 2026-12-15 daily check reported it as a new free id and our 2026-12-16T09:32:27Z and 09:37:40Z reads of the 469-model list (the response body byte-identical between them) still carry it with isFree true and pricing prompt/completion 0; name \"Z.ai: GLM 5.3 (free)\", mayTrainOnYourPrompts true, context_length 1048576, max_completion_tokens 943718, text output only, created 1787086655, expiration_date null; seven other z-ai/glm-5.3 ids are in the same list at prices above zero, including the Kilo-only -fast sibling; the same id is at $0 on OpenRouter as the separate lane glm-5.3-or, recorded per channel and not read as cross-channel proof; we have not called it"
+}
 ]

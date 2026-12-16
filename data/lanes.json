@@ -8360,4 +8360,107 @@
   },
   "note": "SiliconFlow model plaza record (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 85 records both times, the page bodies byte-identical between them): price \"0\" with pricing prompt 0 / completion 0 per M Tokens in ¥, subType chat, type text, vlm false, contextLen 1,048,576, functionCallSupport and jsonModeSupport true, status normal, deprecatedTime empty, onlyByChargeBalance false, modelInfo RPM 500 and TPM 2,000,000 at levels 0-5, operationLabel [\"New | 限时免费\"] (new, limited-time free), publishTime 2026-11-26T16:00:00Z. The rendered pricing table carries the same id and marks it 免费 (49 ids, 14 of them free at both reads), so directory and price table agree and this is not a weak-evidence line. Successor to Xing 4.0 29B on this channel: XingChenAGI/Xing4.0-29B is absent from both the plaza and the pricing table at these reads (that lane ended 2026-12-09), while the pricing page's FAQ copy still names Xing4.0-29B among its free-model examples. Data policy follows the channel's standing determination: §3 of SiliconFlow's privacy policy states the platform has no obligation to store Interaction Data and processes it only on the user's instructions (docs.siliconflow.com/en/legals/privacy-policy, our 2026-12-10 read); the plaza record itself carries no policy field."
  }
+,
+{
+ "id": "solar-mini-4-5-kilo",
+ "model": "solar-mini-4-5",
+ "channel": "Kilo Code",
+ "type": "agent_tool",
+ "model_id": "upstage/solar-mini-4-5-free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://api.kilo.ai/api/gateway/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-15",
+  "note": "first seen in the 2026-12-15 daily free-catalogue check; the gateway created field on this entry reads 1756238927, which is 2025-08-26T20:08:47Z, so it is a catalogue field and not the date this free listing appeared; our 2026-12-14T09:33:09Z, 09:39:23Z and 09:45:11Z reads of the same list carry no upstage/solar-mini-4-5 id of any kind"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "may_train",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "Kilo gateway free listing; this model not load-tested"
+ },
+ "note": "Kilo gateway entry: name \"Upstage: Solar Mini 4.5 (free)\", isFree true, pricing prompt and completion \"0\" (the request, image, web_search, internal_reasoning and both cache lines in the same pricing object also read \"0\"), context_length 524288, max_completion_tokens 131072, text in and text out, mayTrainOnYourPrompts true, canonical_slug equal to the id, inference_provider_ids [\"upstage\"], supported_parameters max_tokens, temperature, tools, reasoning and include_reasoning, and no expiration_date field on the entry at all (our 2026-12-16T09:32:27Z and 09:37:40Z reads, 469 models both times, the response body byte-identical between them). The paid upstage/solar-mini-4-5 sits beside it in the same list with isFree false at prompt 0.000000100000 / completion 0.000000400000, so the free arm is identified by isFree true together with the -free id and not by the price line alone. OpenRouter carries no :free arm for this model at our 09:37:40Z read, only the paid upstage/solar-mini-4-5 at prompt 0.00000003 / completion 0.00000012, so this is the only free arm seen; recorded per channel, not read across channels. Neither list carries an upstage/solar-mini-4 id of any kind at these reads: the relation to the earlier Solar Mini 4 (model solar-mini-4) is recorded and not judged, and no claim or score is shared between the two entries. We have not called it."
+},
+{
+ "id": "glm-5.3-or",
+ "model": "glm-5.3",
+ "channel": "OpenRouter",
+ "type": "router",
+ "model_id": "z-ai/glm-5.3:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://openrouter.ai/api/v1/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-15",
+  "note": "first seen in the 2026-12-15 daily free-catalogue check; the models API created timestamp is 1787086655, which is 2026-08-18T20:57:35Z, and the canonical_slug z-ai/glm-5.3-20260816 carries 2026-08-16 in the slug; both are entry fields, and our 2026-12-14T09:33:09Z, 09:39:23Z and 09:45:11Z reads of this API carry no :free id for z-ai/glm-5.3"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "not_checked",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "OpenRouter rate limit for a :free listing is not published; this model not load-tested"
+ },
+ "note": "OpenRouter entry: name \"Z.ai: GLM 5.3 (free)\", pricing prompt/completion 0, context 1,048,576, max_completion_tokens 943718, text in and text out, canonical_slug z-ai/glm-5.3-20260816 (a dated slug, so a snapshot per ADR-037; the model keeps one entry in data/models.json, which carries no snapshots field because only this one dated snapshot is known), hugging_face_id zai-org/GLM-5.3, is_open_weight true, expiration_date null, knowledge_cutoff null, reasoning mandatory with default effort max, endpoints /v1/chat/completions, /v1/completions, /v1/messages and /v1/responses (our 2026-12-16T09:32:27Z and 09:37:40Z reads, 473 models both times, the response body byte-identical between them). The public entry has no data-policy field, so retention and training are not checked on this channel. Eight paid z-ai/glm-5.3 ids sit beside this $0 arm in the same list, all priced above zero (z-ai/glm-5.3 at 0.0000000697 / 0.0000014, plus :batch, -flash, -flash:batch, -flash:tee, -flashx, -flashx-legal and -prime), so the free arm is identified by the :free suffix with the 0/0 price line. The entry's own benchmarks block publishes Design Arena ELO rows; recorded only, no FT Intelligence evidence is taken from it here because the registry has no benchmark id or calibration line for that measurement (ADR-040). The Kilo gateway lists the same id at $0 as the separate lane glm-5.3-kilo the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "glm-5.3-kilo",
+ "model": "glm-5.3",
+ "channel": "Kilo Code",
+ "type": "agent_tool",
+ "model_id": "z-ai/glm-5.3:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://api.kilo.ai/api/gateway/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-15",
+  "note": "first seen in the 2026-12-15 daily free-catalogue check; the gateway created timestamp is 1787086655, the same value OpenRouter gives for this id, so the catalogue entry is older than this free listing report; our 2026-12-14T09:33:09Z, 09:39:23Z and 09:45:11Z reads of the same list carry no :free id for z-ai/glm-5.3"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "may_train",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "Kilo gateway free listing; this model not load-tested"
+ },
+ "note": "Kilo gateway entry: name \"Z.ai: GLM 5.3 (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 1048576, max_completion_tokens 943718, text in and text out, created 1787086655 (2026-08-18T20:57:35Z), expiration_date null, inference_provider_ids [\"decart\"] as the entry gives it (our 2026-12-16T09:32:27Z and 09:37:40Z reads, 469 models both times, the response body byte-identical between them). Seven other z-ai/glm-5.3 ids are in the same list, all priced above zero (z-ai/glm-5.3 at 0.0000014 / 0.0000044, plus -fast, -flash, -flash:tee, -flashx, -flashx-legal and -prime; the -fast sibling is Kilo's own and is not in the OpenRouter list), so the free arm is identified by isFree true together with the :free suffix and not by the price line alone. OpenRouter lists the same id at $0 as the separate lane glm-5.3-or the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
+}
 ]
