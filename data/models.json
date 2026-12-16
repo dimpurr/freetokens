@@ -721,6 +721,18 @@
     "maker": "recursive",
     "context": "262K",
     "image_input": "no",
+    "snapshots": [
+      {
+        "id": "v1.0",
+        "date": "2026-10-21",
+        "source": "https://huggingface.co/RecursiveSI/flint"
+      },
+      {
+        "id": "v1.1",
+        "date": "2026-12-09",
+        "source": "https://opencode.ai/zen/v1/models"
+      }
+    ],
     "notes": "Released 2026-10-21 as Recursive's open-weight (Apache 2.0) MoE for coding agents: 39.8B total, about 2.5B active per token, 262,144-token documented context, text in and text out, knowledge cutoff June 2026 (model card huggingface.co/RecursiveSI/flint). The two free IDs are this one model: OpenRouter's recursive/flint-v1.0:free reports 262,144 context and text→text on the models API (2026-10-22), and OpenCode Zen lists it as opencode/flint-40b-free, where 40B is the card's rounded designation for 40B-A2.5B. The v1.1 release is the same model: OpenRouter's canonical_slug recursive/flint-v1.1-20261202 was created 2026-12-02T21:54:25Z, the Vercel entry gives released 2026-12-02 and describes Flint v1.1 as \"an updated release of Recursive's open-weight mixture-of-experts model for agentic coding, with 40 billion total parameters and 2.5 billion active per token\", and OpenCode's opencode/flint-v1.1-free entry (release_date 2026-12-09, family flint-free) calls it \"Recursive's mixture-of-experts coding model\"; the v1.0 ids are absent from all four catalogues at our 2026-12-10 reads, so the two versions are never side by side on one channel and stay a single entry (ADR-037)."
   },
   {

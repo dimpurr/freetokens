@@ -633,6 +633,18 @@
      "method": "fit"
     },
     {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 73.2323,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
+    },
+    {
      "name": "GPQA Diamond (OpenRouter production routing)",
      "benchmark": "openrouter_gpqa_diamond",
      "value": 69.4,
@@ -2757,6 +2769,18 @@
      "used": true,
      "implied": 2.0,
      "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 75.7576,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
     },
     {
      "name": "GPQA Diamond (OpenRouter production routing)",
@@ -6947,17 +6971,46 @@
   "flint": {
    "status": "ok",
    "center": 11,
-   "low": 8,
-   "high": 13,
-   "evidence": 2,
-   "independent": 0,
-   "independent_non_aa": 0,
+   "low": 9,
+   "high": 14,
+   "evidence": 3,
+   "independent": 1,
+   "independent_non_aa": 1,
    "exact": false,
-   "vendor_only": true,
+   "vendor_only": false,
    "disagree": false,
+   "clipped": true,
    "method": "peer",
    "spread": 4,
    "sources": [
+    {
+     "name": "Mystery Game Puzzles (Epoch AI)",
+     "benchmark": "epoch_mystery_game_puzzles",
+     "value": 9.0,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "snapshot": "v1.0",
+     "r": 0.884,
+     "n": 51,
+     "used": true,
+     "implied": 11.7,
+     "method": "fit"
+    },
+    {
+     "name": "OTIS Mock AIME 2024-2025 (Epoch AI)",
+     "benchmark": "epoch_otis_mock_aime_2024_2025",
+     "value": 82.5,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "snapshot": "v1.0",
+     "r": 0.602,
+     "n": 71,
+     "used": true,
+     "implied": 21.6,
+     "method": "fit"
+    },
     {
      "name": "SWE-bench Verified",
      "benchmark": "swe_bench_verified",
@@ -6974,6 +7027,21 @@
      "method": "peer"
     },
     {
+     "name": "SimpleQA Verified (Epoch AI)",
+     "benchmark": "epoch_simpleqa_verified",
+     "value": 6.9,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "snapshot": "v1.0",
+     "r": 0.709,
+     "n": 50,
+     "used": true,
+     "implied": 0.0,
+     "method": "fit",
+     "clipped": true
+    },
+    {
      "name": "Terminal-Bench 2.1",
      "benchmark": "terminal_bench_2_1",
      "value": 54.9,
@@ -6988,6 +7056,19 @@
      "method": "peer"
     },
     {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 73.9899,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "snapshot": "v1.0",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
+    },
+    {
      "name": "swe bench pro v2",
      "benchmark": "swe_bench_pro_v2",
      "value": 89.7,
@@ -6996,6 +7077,20 @@
      "source_kind": "vendor",
      "used": false,
      "why": "no_refs"
+    }
+   ],
+   "snapshot": "v1.1",
+   "unattributed": 3,
+   "history": [
+    {
+     "id": "v1.0",
+     "date": "2026-10-21",
+     "center": 11
+    },
+    {
+     "id": "v1.1",
+     "date": "2026-12-09",
+     "center": 11
     }
    ]
   },
@@ -7524,10 +7619,123 @@
    "sources": []
   },
   "muse-ember-1.1": {
-   "status": "none",
-   "evidence": 0,
-   "independent": 0,
-   "sources": []
+   "status": "ok",
+   "center": 31,
+   "low": 28,
+   "high": 33,
+   "evidence": 1,
+   "independent": 1,
+   "independent_non_aa": 1,
+   "exact": false,
+   "vendor_only": false,
+   "disagree": false,
+   "method": "fit",
+   "spread": 0,
+   "sources": [
+    {
+     "name": "Chess Puzzles (Epoch AI)",
+     "benchmark": "epoch_chess_puzzles",
+     "value": 47.0,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.786,
+     "n": 49,
+     "used": true,
+     "implied": 33.0,
+     "method": "fit"
+    },
+    {
+     "name": "FrontierMath-Tier-4-v2-Private (Epoch AI)",
+     "benchmark": "epoch_frontiermath_tier_4_v2",
+     "value": 65.8537,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.875,
+     "n": 45,
+     "used": true,
+     "implied": 37.6,
+     "method": "fit"
+    },
+    {
+     "name": "FrontierMath-Tiers-1-3-v2-Private (Epoch AI)",
+     "benchmark": "epoch_frontiermath_tiers_1_3_v2",
+     "value": 80.0,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.866,
+     "n": 51,
+     "used": true,
+     "implied": 37.0,
+     "method": "fit"
+    },
+    {
+     "name": "Furniture Assembly (Epoch AI)",
+     "benchmark": "epoch_furniture_assembly",
+     "value": 52.5,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.893,
+     "n": 31,
+     "used": true,
+     "implied": 37.9,
+     "method": "fit"
+    },
+    {
+     "name": "Mystery Game Puzzles (Epoch AI)",
+     "benchmark": "epoch_mystery_game_puzzles",
+     "value": 33.0,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.884,
+     "n": 51,
+     "used": true,
+     "implied": 26.2,
+     "method": "fit"
+    },
+    {
+     "name": "OTIS Mock AIME 2024-2025 (Epoch AI)",
+     "benchmark": "epoch_otis_mock_aime_2024_2025",
+     "value": 99.7222,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.602,
+     "n": 71,
+     "used": true,
+     "implied": 29.3,
+     "method": "fit"
+    },
+    {
+     "name": "SimpleQA Verified (Epoch AI)",
+     "benchmark": "epoch_simpleqa_verified",
+     "value": 29.6,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "r": 0.709,
+     "n": 50,
+     "used": true,
+     "implied": 14.3,
+     "method": "fit"
+    },
+    {
+     "name": "GPQA Diamond (Epoch AI)",
+     "benchmark": "epoch_gpqa_diamond",
+     "value": 92.298,
+     "url": "https://epoch.ai/benchmarks",
+     "type": "third_party",
+     "source_kind": "independent",
+     "used": false,
+     "why": "low_r",
+     "n": 68,
+     "r": 0.541
+    }
+   ]
   },
   "xing4.1-preview": {
    "status": "none",
