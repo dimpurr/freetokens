@@ -305,5 +305,10 @@
   "id": "subquadratic",
   "name": "Subquadratic",
   "note": "Catalogue namespace subquadratic/ on OpenCode Zen (canonical_id subquadratic/subq-savant-1.4), the Kilo gateway and the Vercel AI Gateway for the SubQ Savant 1.4 model (our 2026-12-06 reads). No maker site was verified this round."
+ },
+ {
+  "id": "quiverai",
+  "name": "QuiverAI",
+  "note": "Catalogue namespace quiverai/ on the Vercel AI Gateway free ID quiverai/arrow-2.5 and the Kilo gateway paid ID of the same name (our 2026-12-16 reads); the entry self-describes the model as a preview SVG generation model from QuiverAI. No maker site was verified this round."
  }
 ]

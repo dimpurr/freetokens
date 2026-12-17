@@ -3393,12 +3393,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "coding-kimi-k3-free is gone from the AIHubMix model list: last present in our 2026-10-31 catalogue read, the 2026-12-16 daily free-catalogue check (09:01Z) first reported it gone and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads of the 630-model list (38 -free ids, none of them this one) each found no coding-kimi-k3-free id, and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads confirm the absence; the vendor's public model page carries the retired notice \"This model has been retired. Requests return 404 model_retired.\" and its machine-readable llms.txt states that this id is no longer a live integration target (both HTTP 200, byte-identical across the reads), so this is an official retirement (ADR-022 evidence class 4) rather than a bare catalogue absence; the paid coding-kimi-k3 and coding-kimi-k3.1-pro ids remain in the list (this list carries no price field, registered only); the retirement-overview page counts the retirement but its specific date is client-rendered and was not read (left for a follow-up); closed per the one-day rule (ADR-022); no announced end date is recorded in the lane's own record (ends.announced null)"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-10-31",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -7933,12 +7934,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "reflection/beam-contributor is gone from the Kilo gateway model list: last present in our 2026-12-14 catalogue read, its first absence in a daily report was the 2026-12-15 check (VERIFY-1215 note: the id left the Kilo list between 09:00Z and 09:35Z with four byte-identical bodies), the 2026-12-16 daily free-catalogue check (09:01Z) then reported it gone again and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads of the 469-model list each found no reflection/beam-contributor id at all (no entry to price, isFree unstated), and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads confirm the absence; the paid family arm reflection/beam-1.0-501b-a23b stays listed at isFree false (0.125 / 0.4 per 1M) and the Vercel and Go beam-contributor arms are still $0 at these reads, so the Kilo free arm left without the model leaving the inventory; the BEAMSELF-1212 self-test exclusion on the beam model record is unaffected; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -8036,12 +8038,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the :free listing meta/muse-ember-1.1:free is gone from the OpenRouter models API: last present in our 2026-12-15 catalogue read, the 2026-12-16 daily free-catalogue check (09:01Z) first reported it gone and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads of the 473-model list (the response body byte-identical between them) each found no meta/muse-ember-1.1:free id at all, and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads confirm the absence; the paid meta/muse-ember-1.1 stays listed in the same list at prompt 0.00000007 / completion 0.00000035 (0.07 / 0.35 per 1M), so the free arm was retired in favour of the paid one rather than the model leaving the catalogue; first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -8070,12 +8073,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the :free listing meta/muse-ember-1.1:free is gone from the Kilo gateway model list: last present in our 2026-12-15 catalogue read, the 2026-12-16 daily free-catalogue check (09:01Z) first reported it gone and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads of the 469-model list each found no meta/muse-ember-1.1:free id, and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads confirm the absence; the paid meta/muse-ember-1.1 stays listed in the same list at isFree false with the same 0.07 / 0.35 per 1M price, so the free arm was retired in favour of the paid one rather than the model leaving the catalogue; first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -8104,12 +8108,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free tier this lane tracked has ended: the meta/muse-ember-1.1 id is still listed in the Vercel AI Gateway model list but is no longer $0 — it was priced input/output 0 when this lane was added (our 2026-12-09 read), and the 2026-12-16 daily free-catalogue check (09:01Z) plus VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads of the 543-model list and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads all price it input 0.00000007 / output 0.00000035 (0.07 / 0.35 per 1M), so the free arm was converted to paid; closed per the one-day rule for catalogue removals (ADR-022) with the price change dated to 2026-12-16, the same shape as subq-savant-1.4-vercel on 2026-12-14; no meta/muse-ember-1.1:free id exists on this channel; no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "zero_retention",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -8174,12 +8179,12 @@
    "announced": null,
    "expected": null,
    "confidence": "none",
-   "note": "Officially described as free for a limited time; no end date published"
+   "note": "Officially described as free for a limited time; no end date published; the free id opencode-go/muse-ember-1.1-free is gone from the OpenCode Go model list: last present in our 2026-12-15 catalogue read, the 2026-12-16 daily free-catalogue check (09:01Z) first reported it gone and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads each found no muse-ember-1.1-free id, and this ticket's 2026-12-16T21:36:58Z and 21:42:32Z re-reads confirm the absence; in the same window the Go list gained a paid plain id opencode-go/muse-ember-1.1 at cost 0.07 / 0.35 per 1M with release_date 2026-12-16, a paid replacement observed in the same window and not an announced rename (the catalogue carries no rename or price-change notice); the OpenCode Zen arm opencode/muse-ember-1.1-free is still listed at $0 at these reads, so no cross-channel claim is made and that lane is untouched; first absence corroborated the same day; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "method": "catalogue"
   },
   "volume": {
@@ -8462,5 +8467,107 @@
   "basis": "Kilo gateway free listing; this model not load-tested"
  },
  "note": "Kilo gateway entry: name \"Z.ai: GLM 5.3 (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 1048576, max_completion_tokens 943718, text in and text out, created 1787086655 (2026-08-18T20:57:35Z), expiration_date null, inference_provider_ids [\"decart\"] as the entry gives it (our 2026-12-16T09:32:27Z and 09:37:40Z reads, 469 models both times, the response body byte-identical between them). Seven other z-ai/glm-5.3 ids are in the same list, all priced above zero (z-ai/glm-5.3 at 0.0000014 / 0.0000044, plus -fast, -flash, -flash:tee, -flashx, -flashx-legal and -prime; the -fast sibling is Kilo's own and is not in the OpenRouter list), so the free arm is identified by isFree true together with the :free suffix and not by the price line alone. OpenRouter lists the same id at $0 as the separate lane glm-5.3-or the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "arrow-2.5-vercel",
+ "model": "arrow-2.5",
+ "channel": "Vercel AI Gateway",
+ "type": "router",
+ "model_id": "quiverai/arrow-2.5",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://ai-gateway.vercel.sh/v1/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-16",
+  "note": "first seen in the 2026-12-16 daily free-catalogue check (09:01Z); the Vercel entry gives released 2026-12-15, the day before this first daily report; our 2026-12-16T21:36:58Z and 21:42:32Z reads still carry it at pricing input/output 0"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "unstated",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "Vercel AI Gateway free model; this model not load-tested"
+ },
+ "note": "Vercel entry: name \"Arrow 2.5\", owned_by quiverai, type language, pricing input/output \"0\"/\"0\", context_window 131072, max_tokens 65536, modalities input [text, image] / output [text], tags tool-use, vision, implicit-caching and reasoning, released 2026-12-15 (the entry's created 2025-08-21 is the gateway's shared seed value, not the model's build date) (our 2026-12-16T21:36:58Z and 21:42:32Z reads, 543 models both times, the response body byte-identical between them; the 2026-12-16 daily free-catalogue check (09:01Z) first reported it new and VERIFY-1216's same-day 09:34:14Z, 09:39:16Z and 09:44:39Z reads carried it at the same $0). The entry reports zdr \"none\" and no_training \"none\", so no zero-retention and no no-training commitment is made here and the data policy is recorded as unstated. Description: \"Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, image or SVG input.\" This is the only free listing: the same quiverai/arrow-2.5 id sits in the Kilo gateway list at isFree false (registered, not a free lane), and the Vercel family arrow-2, arrow-2-telos and arrow-2.5-telos are priced above zero (registered only); Vercel gives no :free-style sibling for this model. We have not called it."
+},
+{
+ "id": "toolcall-fast-or",
+ "model": "toolcall-fast",
+ "channel": "OpenRouter",
+ "type": "router",
+ "model_id": "scaledown/toolcall-fast:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://openrouter.ai/api/v1/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-16",
+  "note": "first seen in the 2026-12-16 daily free-catalogue check (09:01Z); the models API created timestamp is 1797356898, which is 2026-12-15T17:48:18Z (after the 2026-12-15 daily check), so today is its first daily report; our 2026-12-16T21:36:58Z and 21:42:32Z reads still carry it at prompt/completion 0"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "not_checked",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "OpenRouter rate limit for a :free listing is not published; this model not load-tested"
+ },
+ "note": "OpenRouter entry: name \"ScaleDown: Toolcall Fast (free)\", pricing prompt/completion 0, canonical_slug scaledown/toolcall-fast-20261215 (a dated slug, so a snapshot per ADR-037; the model keeps one entry in data/models.json, which carries no snapshots field because only this one dated snapshot is known), context_length 100000, max_completion_tokens 90000, text in and text out, hugging_face_id null, is_open_weight false, expiration_date null, endpoints /v1/chat/completions, /v1/completions, /v1/messages and /v1/responses (our 2026-12-16T21:36:58Z and 21:42:32Z reads, 473 models both times, the response body byte-identical between them). Description: \"Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency\", so it is a distinct id from the tracked scaledown/toolcall:free (lane scaledown-or), not a rename of it. The public entry has no data-policy field, so retention and training are not checked on this channel. The same id is at $0 on the Kilo gateway as the separate lane toolcall-fast-kilo, recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "toolcall-fast-kilo",
+ "model": "toolcall-fast",
+ "channel": "Kilo Code",
+ "type": "agent_tool",
+ "model_id": "scaledown/toolcall-fast:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://api.kilo.ai/api/gateway/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-16",
+  "note": "first seen in the 2026-12-16 daily free-catalogue check (09:01Z); the gateway created timestamp is 1797356898, which is 2026-12-15T17:48:18Z (after the 2026-12-15 daily check); our 2026-12-16T21:36:58Z and 21:42:32Z reads still carry it with isFree true and prompt/completion 0"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "may_train",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-16",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "Kilo gateway free listing; this model not load-tested"
+ },
+ "note": "Kilo gateway entry: name \"ScaleDown: Toolcall Fast (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 100000, max_completion_tokens 90000, text in and text out, created 2026-12-15T17:48:18Z, expiration_date null, inference_provider_ids [\"scaledown\"] (our 2026-12-16T21:36:58Z and 21:42:32Z reads; the two Kilo bodies differ only in fields unrelated to this id and the 10 free ids are identical between them). Kilo also lists the base scaledown/toolcall in the same list at prompt/completion 0 but isFree false, so the isFree rule does not collect it and it is registered only, and the tracked scaledown/toolcall:free is the separate lane scaledown-kilo; the -fast id is a distinct entry, not a rename of either. OpenRouter lists the same id at $0 as the separate lane toolcall-fast-or, recorded per channel and not asserted to be the same endpoint. We have not called it."
 }
 ]

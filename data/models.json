@@ -1144,4 +1144,22 @@
   "image_input": "no",
   "notes": "Upstage's Solar Mini 4.5: listed at $0 as upstage/solar-mini-4-5-free on the Kilo gateway (the free arm, lane solar-mini-4-5-kilo) and paid as upstage/solar-mini-4-5 on the Kilo gateway and on OpenRouter; OpenRouter gives no :free id for it at our 2026-12-16T09:37:40Z read. The Kilo free entry self-describes it as \"Solar Mini 4.5 is Upstage's compact mixture-of-experts language model (34B total, 3B active parameters) with a 524K context window, provided free of charge by Upstage\", with context_length 524288, max_completion_tokens 131072, text in and text out and inference_provider_ids [\"upstage\"] (2026-12-16 reads). Kept a separate entry from solar-mini-4 (Solar Mini 4): the two names are different catalogue ids, neither list carries an upstage/solar-mini-4 id at our 2026-12-16 reads, and no claim or FT Intelligence evidence is shared between the two entries."
 }
+,
+{
+  "id": "toolcall-fast",
+  "name": "Toolcall Fast",
+  "maker": "scaledown",
+  "context": "100K",
+  "image_input": "no",
+  "notes": "ScaleDown Toolcall-Fast, the low-latency arm of the Toolcall Constrained Decoding Model family: the entry self-describes it as \"the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency\", 100,000-token context, 90,000 max completion tokens, text in and text out, tool-choice constrained. Listed free at $0 as scaledown/toolcall-fast:free on OpenRouter (canonical_slug scaledown/toolcall-fast-20261215, created 2026-12-15T17:48:18Z) and on the Kilo gateway (created the same moment) as lanes toolcall-fast-or and toolcall-fast-kilo (our 2026-12-16 reads). Kept a separate entry from toolcall (scaledown/toolcall, 1M context): the two are different catalogue ids and the -fast id is not a rename of the base; the Kilo scaledown/toolcall (0/0 but isFree false) and the tracked scaledown/toolcall:free are registered but are not this entry."
+}
+,
+{
+  "id": "arrow-2.5",
+  "name": "Arrow 2.5",
+  "maker": "quiverai",
+  "context": "128K",
+  "image_input": "yes",
+  "notes": "QuiverAI Arrow 2.5, a preview SVG generation model: the entry self-describes it as one that \"generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, image or SVG input\", so it accepts text and image input and returns text (the SVG). Listed free at $0 as quiverai/arrow-2.5 on the Vercel AI Gateway (type language, pricing input/output 0, released 2026-12-15) as lane arrow-2.5-vercel (our 2026-12-16 reads). The same id is on the Kilo gateway at isFree false (paid, registered only, not a free lane); the Vercel family arrow-2, arrow-2-telos and arrow-2.5-telos are priced above zero (registered only). No public FT Intelligence benchmark is recorded for this name."
+}
 ]
