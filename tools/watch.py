@@ -65,6 +65,9 @@ IGNORE = {
     ("Kilo Code", "nvidia/nemotron-3.5-content-safety:free"): "safety classifier, not a chat model",
     ("OpenRouter", "google/lyria-3-pro-preview"): "music model",
     ("OpenRouter", "google/lyria-3-clip-preview"): "music model",
+    # the family rule is the reason, kept here so the next lyria is one line, not one investigation: these
+    # carry text in output_modalities, so openrouter()'s "text in output" guard cannot drop them (WATCHFIX2-1216 A)
+    ("OpenRouter", "google/lyria-4"): "music model",
     ("Vercel AI Gateway", "inclusionai/ling-3.1-flash"): "same $0 model as the tracked -free id",
     ("Vercel AI Gateway", "reflection/beam"): "no Vercel free lane (standard id billed; -free id untested, needs one call to qualify per ADR-022) — re-report suppressed, ask Dim",
 }
@@ -273,6 +276,32 @@ def sf_model_list(html):
     return [x for x in best if isinstance(x, dict) and x.get("modelName")]
 
 
+def sf_price_table(html):
+    """SiliconFlow's rendered pricing table (authoritative for SiliconFlow) as (price_table, row_text):
+    price_table maps model_id -> True (a 免费 cell) | False (a ¥ price) | None (neither marker); row_text keeps
+    each row's own text so the conflict line can quote the actual ¥ figures.
+
+    Two page shapes are read (WATCHFIX2-1216 B, VERIFY-1216 §3). The 2026-12-16 build writes each row's id in a
+    `class="PricingSection_identifier__<hash>"` div, and the `md:hidden">id</div>` regex the cross-check had used
+    matched 0 rows on it: price_table stayed empty, every directory-$0 model fell to weak evidence and the
+    directory-vs-table conflict gate ran silently (GLM-5.3-Flash was reported 🔁 back on the plaza's $0 while its
+    row says ¥ 0.80 / ¥ 2.80 / ¥ 0.23). The class-name suffix is a CSS-module build hash that changes on every
+    rebuild, so the marker is matched by prefix; each row runs from its id to the next, so a following 免费 cell
+    can no longer bleed into the paid row above it (the old fixed 1500-char window let it). The older `md:hidden`
+    build is still accepted, so a page rollback keeps reading."""
+    ids = [(m.group(1).strip(), m.start(), m.end()) for m in
+           re.finditer(r'class="PricingSection_identifier__[^"]*"[^>]*>([^<]+)<', html)]
+    if not ids:  # pre-2026-12-16 build
+        ids = [(m.group(1).strip(), m.start(), m.end()) for m in re.finditer(r'md:hidden">([^<]+)</div>', html)]
+    price_table, rows = {}, {}
+    for i, (mid, _s, end) in enumerate(ids):
+        stop = ids[i + 1][1] if i + 1 < len(ids) else min(end + 1500, len(html))
+        seg = html[end:stop]
+        rows[mid] = seg
+        price_table[mid] = True if "免费" in seg else (False if "¥" in seg else None)
+    return price_table, rows
+
+
 def siliconflow():
     # free = model-level price "0" (¥/M tokens) on the China model plaza; v1/models is 401 without a key and no chco key exists
     global SF_CONFLICTS, SF_WEAK
@@ -283,18 +312,13 @@ def siliconflow():
     # (the model plaza's price field is only a lead). A model present there with a non-free price is NOT free;
     # a model absent from it keeps the directory judgement but is marked as weak evidence.
     price_table = {}  # model_id (org/model) -> True if free, False if paid, None if unknown
-    pricing_html = ""
+    price_rows = {}
     try:
-        pricing_html = get("https://siliconflow.cn/pricing")
-        for m in re.finditer(r'md:hidden">([^<]+)</div>', pricing_html):
-            mid = m.group(1).strip()
-            seg = pricing_html[m.start():m.start() + 1500]
-            if '免费' in seg:
-                price_table[mid] = True
-            elif '¥' in seg:
-                price_table[mid] = False
-            else:
-                price_table[mid] = None
+        price_table, price_rows = sf_price_table(get("https://siliconflow.cn/pricing"))
+        if not price_table:
+            # the shape the reader knows was present but matched nothing: say so, or this fails silent again (§3)
+            print("ℹ️ SiliconFlow pricing table parsed 0 rows (page shape changed again?): cross-check is off "
+                  "this run and every directory-$0 model is weak evidence (VERIFY-1216 §3)")
     except Exception as e:
         print(f"ℹ️ SiliconFlow pricing table unreadable ({str(e)[:60]}); falling back to directory-only (weak evidence)")
         price_table = {}
@@ -308,8 +332,7 @@ def siliconflow():
         display = m.get("DisplayName") or mid_val
         if mid_val in price_table:
             if price_table[mid_val] is False:
-                seg = pricing_html[pricing_html.find(mid_val):pricing_html.find(mid_val) + 1500] if mid_val in pricing_html else ''
-                prices = re.findall(r'¥\s*([0-9.]+)', seg)
+                prices = re.findall(r'¥\s*([0-9.]+)', price_rows.get(mid_val, ""))
                 price_str = '/'.join(prices[:3]) if prices else 'paid (non-free)'
                 SF_CONFLICTS.append((mid_val, price_str))
                 print(f"⚠️ conflict · SiliconFlow · {mid_val}: directory price 0, pricing table {price_str}")

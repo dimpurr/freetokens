@@ -104,6 +104,29 @@ def test_openrouter_drops_the_tilde_routing_alias_that_would_re_report_every_day
     assert set(free) == {"recursive/flint-v1.1:free", "deepseek/deepseek-v4:free"}, sorted(free)
 
 
+def test_a_music_model_that_is_free_on_openrouter_never_reaches_the_new_list():
+    # WATCHFIX2-1216 A (cpl 6af3f685, on VERIFY-1216 §2 new②): OpenRouter listed google/lyria-4 at $0 on
+    # 2026-12-16, a music-generation model of the lyria-3 family whose two older ids are IGNORE'd as "music
+    # model". Its architecture.output_modalities is ["text","audio"] - it carries text - so openrouter()'s
+    # existing "text in output" guard can never drop it: it passed that guard into the 🆕 list. The ruling
+    # silences it the documented way, one IGNORE line. Red against cd34ffe42: lyria-4 reached latest.json new.
+    body = json.dumps({"data": [
+        or_model("google/lyria-4", "Google: Lyria 4", modalities=("text", "audio")),  # the shipped shape
+        or_model("deepseek/deepseek-v4:free", "DeepSeek V4 (free)"),  # control: an ordinary $0 text model
+    ]})
+    with tempfile.TemporaryDirectory() as td, fake_http({"openrouter.ai/api/v1/models": body}):
+        out, argv, cats = Path(td), watch.sys.argv, watch.CATALOGUES
+        try:
+            watch.CATALOGUES = {"OpenRouter": (watch.openrouter, "full")}
+            watch.sys.argv = ["watch.py", f"--out={out}"]
+            watch.main()
+            new = {x["model_id"] for x in json.loads((out / "latest.json").read_text())["new"]}
+        finally:
+            watch.sys.argv, watch.CATALOGUES = argv, cats
+    assert "google/lyria-4" not in new, sorted(new)
+    assert "deepseek/deepseek-v4:free" in new, sorted(new)  # the control proves the run reports; only the music id is silenced
+
+
 def test_a_closed_lane_that_came_back_at_zero_is_reported():
     # item 2, WATCH-FIX-1209: `back` was built from `new`, and `new` skips every tracked model_id, so an ended
     # lane returning to $0 could never be reported. Precedent: gemma-4-31b-it-kilo went ended→listed on
@@ -179,6 +202,42 @@ def test_siliconflow_reads_the_list_out_of_the_page_payload():
     assert sorted(watch.SF_CONFLICTS) == [("zai-org/GLM-5.3-Flash", "0.80")], watch.SF_CONFLICTS
     assert watch.SF_WEAK == {"Qwen/Qwen3.5-4B"}, watch.SF_WEAK
     assert watch.sf_model_list(page)[0]["modelName"] == "Qwen/Qwen3.5-4B"
+
+
+def sf_row_new(mid, prices):
+    """One row of the pricing table as siliconflow.cn's 2026-12-16 build ships it: prices=["0.80",…] renders
+    ¥ cells, prices=[None,None] renders 免费 cells. The class-name hashes (__t6J_9, __eAK3f, __VpNfK) are
+    CSS-module build suffixes that change with every rebuild, so the parser must anchor on the prefix only."""
+    cells = "".join('<div class="PricingSection_cell__eAK3f"><span class="PricingSection_freePrice__eegpe">免费</span></div>'
+                    if p is None else
+                    f'<div class="PricingSection_cell__eAK3f"><span class="PricingSection_priceValue__VpNfK">¥ {p}</span></div>'
+                    for p in prices)
+    return ('<div id="pricing-row-text-1" class="PricingSection_row__fa4eh"><div class="PricingSection_model__butZY">'
+            f'<a href="https://cloud.siliconflow.cn/models?target={mid.replace("/", "%2F")}" title="{mid}">'
+            f'{mid.split("/")[-1]}</a><div class="PricingSection_identifier__t6J_9">{mid}</div></div>{cells}</div>')
+
+
+def test_siliconflow_pricing_table_cross_check_reads_the_new_page_build():
+    # WATCHFIX2-1216 B (VERIFY-1216 §3/§5): the 2026-12-16 page build replaced the `md:hidden">id</div>` rows
+    # with PricingSection_identifier__<hash> divs, the cross-check regex matched 0 rows, price_table stayed
+    # empty, all 11 directory-$0 models fell to weak evidence and the conflict gate ran silent - so
+    # zai-org/GLM-5.3-Flash was reported 🔁 back on the directory's $0 while its pricing-table row says
+    # ¥ 0.80 / ¥ 2.80 / ¥ 0.23. The paid row comes first so a bleed of the next row's 免费 into it also fails.
+    # Red against cd34ffe42: 0 hits (GLM-5.3-Flash stays free, SF_CONFLICTS empty, everything weak).
+    rows = [sf_row("zai-org/GLM-5.3-Flash", "0"),   # directory 0, pricing table ¥: the conflict under test
+            sf_row("tencent/Hunyuan-MT-7B", "0"),    # directory 0, pricing table 免费: free, not weak
+            sf_row("Qwen/Qwen3.5-4B", "0")]          # directory 0, absent from the table: keeps weak
+    payload = '5:["$",{"data":' + json.dumps(rows, ensure_ascii=False) + "}"
+    page = '<html><body><script>self.__next_f.push([1,' + json.dumps(payload) + '])</script></body></html>'
+    pricing = ("<html><body>"
+               + sf_row_new("zai-org/GLM-5.3-Flash", ["0.80", "2.80", "0.23"])
+               + sf_row_new("tencent/Hunyuan-MT-7B", [None, None])
+               + "</body></html>")
+    with fake_http({"siliconflow.cn/models": page, "siliconflow.cn/pricing": pricing}):
+        free = watch.siliconflow()
+    assert "zai-org/GLM-5.3-Flash" not in free, sorted(free)
+    assert watch.SF_CONFLICTS == [("zai-org/GLM-5.3-Flash", "0.80/2.80/0.23")], watch.SF_CONFLICTS
+    assert "tencent/Hunyuan-MT-7B" in free and watch.SF_WEAK == {"Qwen/Qwen3.5-4B"}, (sorted(free), watch.SF_WEAK)
 
 
 def snap(checked, **kw):
