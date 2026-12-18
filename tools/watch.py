@@ -212,11 +212,14 @@ def vercel():
 
 def kilo():
     # free = the gateway's own isFree flag plus prompt/completion price 0 (checked 2026-10-27); router pseudo-models dropped
+    # a `~` id (e.g. ~recursive/flint-latest:free) is Kilo's routing alias for a family's newest model, the same meta entry
+    # openrouter() has excluded since WATCHALIAS-1210: its concrete lane is reported on its own id, so an alias that reaches
+    # the free inventory is re-reported 🆕 every day (KILOALIAS-1218, on VERIFY-1218 §4; no `~` id is ever tracked).
     d = json.loads(get("https://api.kilo.ai/api/gateway/models"))["data"]
     return {m["id"]: m.get("name", m["id"]) for m in d
             if m.get("isFree") and nzero(m.get("pricing", {}).get("prompt"), m.get("pricing", {}).get("completion"))
             and "text" in (m.get("architecture", {}).get("output_modalities") or ["text"])
-            and not m["id"].startswith(("kilo-auto/", "openrouter/"))}  # router pseudo-models are routing meta, not models
+            and not m["id"].startswith(("kilo-auto/", "openrouter/", "~"))}  # routing meta, not models
 
 
 def rsc_payload(html):

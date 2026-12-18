@@ -55,6 +55,14 @@ def or_model(mid, name=None, prompt="0", completion="0", modalities=("text",)):
             "architecture": {"output_modalities": list(modalities)}}
 
 
+def kilo_model(mid, name=None, is_free=True, prompt="0.000000000000", completion="0.000000000000", modalities=("text",)):
+    """One Kilo /api/gateway/models entry: a $0 text model unless flagged, priced or shaped otherwise.
+    Kilo writes a free price as the long zero `0.000000000000`, which nzero() reads and string zero() does not."""
+    return {"id": mid, "name": name or mid, "isFree": is_free,
+            "pricing": {"prompt": prompt, "completion": completion},
+            "architecture": {"output_modalities": list(modalities)}}
+
+
 def test_opencode_free_is_a_published_price_not_an_id_suffix():
     # item 1, WATCH-FIX-1209: the read kept only ids ending in "-free", so OpenCode Go's `beam-contributor`
     # (published 0/0 under a plain id) was missing and our listed lane beam-contributor-go was reported
@@ -102,6 +110,32 @@ def test_openrouter_drops_the_tilde_routing_alias_that_would_re_report_every_day
         free = watch.openrouter()
     assert "~recursive/flint-latest:free" not in free, sorted(free)     # the alias must not reach the 🆕 judgement
     assert set(free) == {"recursive/flint-v1.1:free", "deepseek/deepseek-v4:free"}, sorted(free)
+
+
+def test_kilo_drops_the_tilde_routing_alias_that_would_re_report_every_day():
+    # KILOALIAS-1218 (cpl aeb9b534 ruling (a) on VERIFY-1218 §4/§6.1): the Kilo catalogue started shipping
+    # `~`-prefixed routing aliases of its own — 26 of its 471 ids, of which `~recursive/flint-latest:free` and
+    # `~z-ai/glm-latest:free` are isFree and 0/0. kilo() dropped only the `kilo-auto/` and `openrouter/` router
+    # pseudo-models, so both aliases entered the free inventory and main()'s 🆕 judgement re-reports the same two
+    # ids every day from 2026-12-19: each alias points at a lane we already list (`recursive/flint-v1.1:free`,
+    # `z-ai/glm-5.3:free`), and no `~` id has ever been tracked or IGNORE'd — WATCHALIAS-1210's rule, now the
+    # same calibre on both channels. Red against 5d2fc2032 (both aliases were kept); green after kilo().
+    body = json.dumps({"data": [
+        kilo_model("~recursive/flint-latest:free", "Recursive: Flint Latest (free)"),  # the alias: must be dropped
+        kilo_model("~z-ai/glm-latest:free", "Z.ai: GLM Latest (free)"),                # the other $0 alias: dropped
+        kilo_model("~deepseek/deepseek-latest", "DeepSeek Latest", prompt="0.1", completion="0.3"),  # alias, billed
+        kilo_model("recursive/flint-v1.1:free", "Recursive: Flint 1.1 (free)"),        # its target, a listed lane: kept
+        kilo_model("z-ai/glm-5.3:free", "Z.ai: GLM 5.3 (free)"),                       # the other target: kept
+        kilo_model("deepseek/deepseek-v3.2", "DeepSeek V3.2"),                         # an ordinary free id: kept
+        kilo_model("kilo-auto/fast", "Kilo Auto (fast)"),                              # router pseudo-model: excluded
+        kilo_model("openrouter/auto", "OpenRouter Auto"),                              # router pseudo-model: excluded
+        kilo_model("anthropic/claude-sonnet-4.5", "Claude Sonnet 4.5", is_free=False, prompt="3", completion="15"),
+        kilo_model("google/lyria-3-pro-preview", "Lyria 3 Pro", modalities=("audio",)),  # not a text model
+    ]})
+    with fake_http({"api.kilo.ai/api/gateway/models": body}):
+        free = watch.kilo()
+    assert not [k for k in free if k.startswith("~")], sorted(free)   # no routing alias reaches the 🆕 judgement
+    assert set(free) == {"recursive/flint-v1.1:free", "z-ai/glm-5.3:free", "deepseek/deepseek-v3.2"}, sorted(free)
 
 
 def test_a_music_model_that_is_free_on_openrouter_never_reaches_the_new_list():
