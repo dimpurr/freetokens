@@ -8355,12 +8355,12 @@
    "announced": null,
    "expected": null,
    "confidence": "none",
-   "note": "Officially described as free for a limited time; no end date published"
+   "note": "the free tier this lane tracked has ended: XingChenAGI/Xing4.1-Preview is still present in the SiliconFlow model plaza and in its rendered pricing table (our 2026-12-18 re-reads at 21:32:38Z, 21:38:43Z and 21:44:04Z UTC are three reads minutes apart with the plaza record byte-identical, record sha256 6148af6a0c24c650) but is no longer $0 — the plaza price field still reads \"0\" while the authoritative rendered pricing table prices the same id at ¥0.30 input / ¥1.20 output / ¥0.015 cache per M Tokens with no 免费 marker, so the directory-vs-table conflict gate added in WATCHFIX2-1216 drops it from the channel $0 set; the plaza label on the same record has moved from \"New | 限时免费\" (read at 2026-12-10T09:45:08Z when the lane was entered) to \"New | 限时折扣\"; the first read that caught the ¥ price was the 2026-12-16T09:34:14Z check and the first daily report to flag it gone was the 2026-12-18T09:00Z check, corroborated by these three same-day reads; the plaza publishes no change date, so the conversion window is bounded 2026-12-10T09:45:08Z to 2026-12-16T09:34:14Z; no official delisting or free-to-paid notice was found in the public pages read (evidence absent, not confirmed absent); the free arm was converted to paid, so the free lane is closed per the one-day rule for catalogue removals (ADR-022), twin ampersand-v0.1-vercel and same-channel conflict precedent glm-5.3-flash-siliconflow; ends.announced remains null"
   },
   "data_policy": "zero_retention",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-10",
+   "date": "2026-12-18",
    "method": "catalogue"
   },
   "note": "SiliconFlow model plaza record (our 2026-12-10T09:39:17Z and 09:45:08Z reads, 85 records both times, the page bodies byte-identical between them): price \"0\" with pricing prompt 0 / completion 0 per M Tokens in ¥, subType chat, type text, vlm false, contextLen 1,048,576, functionCallSupport and jsonModeSupport true, status normal, deprecatedTime empty, onlyByChargeBalance false, modelInfo RPM 500 and TPM 2,000,000 at levels 0-5, operationLabel [\"New | 限时免费\"] (new, limited-time free), publishTime 2026-11-26T16:00:00Z. The rendered pricing table carries the same id and marks it 免费 (49 ids, 14 of them free at both reads), so directory and price table agree and this is not a weak-evidence line. Successor to Xing 4.0 29B on this channel: XingChenAGI/Xing4.0-29B is absent from both the plaza and the pricing table at these reads (that lane ended 2026-12-09), while the pricing page's FAQ copy still names Xing4.0-29B among its free-model examples. Data policy follows the channel's standing determination: §3 of SiliconFlow's privacy policy states the platform has no obligation to store Interaction Data and processes it only on the user's instructions (docs.siliconflow.com/en/legals/privacy-policy, our 2026-12-10 read); the plaza record itself carries no policy field."

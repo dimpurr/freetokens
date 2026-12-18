@@ -5024,5 +5024,18 @@
     "label": "Daily free-catalogue check of the AIHubMix model list (own tool)",
     "url": "https://api.aihubmix.com/v1/models"
   }
+},
+{
+  "date": "2026-12-18",
+  "lanes": [
+    "xing4.1-preview-siliconflow"
+  ],
+  "kind": "ended",
+  "end_date": "2026-12-18",
+  "text": "XingChenAGI/Xing4.1-Preview is still listed in the SiliconFlow model plaza but is no longer $0: the plaza record still carries price \"0\" at our 2026-12-18T21:32:38Z, 21:38:43Z and 21:44:04Z UTC reads (85 records, the plaza record byte-identical between them, record sha256 6148af6a0c24c650) while the authoritative rendered pricing table carries the same id priced ¥0.30 input / ¥1.20 output / ¥0.015 cache per M Tokens with no 免费 marker (49 rows, 10 free and 39 paid at these reads), so the directory-vs-table conflict gate added in WATCHFIX2-1216 drops it from the channel $0 set; the 2026-12-18T09:00Z daily free-catalogue check then reported it gone (the first daily report to do so) and these three same-day reads minutes apart confirm the same figures; the first read that caught the ¥ price was the 2026-12-16T09:34:14Z check, whose archived pricing page already carried ¥0.30/1.20/0.015, so the free window the 2026-12-10 entry recorded under the label \"New | 限时免费\" has closed and the plaza relabelled the same id \"New | 限时折扣\"; the plaza publishes no change date, so the conversion window is bounded 2026-12-10T09:45:08Z to 2026-12-16T09:34:14Z; no official delisting or free-to-paid announcement was found in the public pages read (evidence absent, not confirmed absent); this is a same-channel free-to-paid conversion of an id that never left the directory, not a catalogue removal and not a rename, so the free lane is closed per the one-day rule for catalogue removals (ADR-022) as an ampersand-type end (twin ampersand-v0.1-vercel; same-channel conflict precedent glm-5.3-flash-siliconflow, whose ended note records the identical plaza-price-0-versus-rendered-table-paid judgement); no announced end date is recorded for this lane (ends.announced null); no call was made against this id",
+  "source": {
+    "label": "SiliconFlow pricing / models",
+    "url": "https://siliconflow.cn/pricing"
+  }
 }
 ]
