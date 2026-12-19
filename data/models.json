@@ -1161,5 +1161,13 @@
   "context": "128K",
   "image_input": "yes",
   "notes": "QuiverAI Arrow 2.5, a preview SVG generation model: the entry self-describes it as one that \"generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, image or SVG input\", so it accepts text and image input and returns text (the SVG). Listed free at $0 as quiverai/arrow-2.5 on the Vercel AI Gateway (type language, pricing input/output 0, released 2026-12-15) as lane arrow-2.5-vercel (our 2026-12-16 reads). The same id is on the Kilo gateway at isFree false (paid, registered only, not a free lane); the Vercel family arrow-2, arrow-2-telos and arrow-2.5-telos are priced above zero (registered only). No public FT Intelligence benchmark is recorded for this name."
+},
+{
+  "id": "intellect-4",
+  "name": "INTELLECT-4",
+  "maker": "prime-intellect",
+  "context": "1M",
+  "image_input": "no",
+  "notes": "INTELLECT-4 is Prime Intellect's 284B-parameter mixture-of-experts model (13B active), post-trained from DeepSeek-V4-Flash-Base and self-described on the catalogue as trained as a recursive language model for long-running agentic work (entry description on both OpenRouter and the Kilo gateway, our 2026-12-19 reads at 16:15:37Z and 16:20:42Z). Listed at $0 as prime-intellect/intellect-4:free on OpenRouter (lane intellect-4-or) and on the Kilo gateway (lane intellect-4-kilo); the paid prime-intellect/intellect-4 arm sits beside it in both lists (OpenRouter prompt 0.0000001 / completion 0.0000004; Kilo isFree false at the same figures), so the free arm is the :free id (and on Kilo isFree true), not the price line alone. The OpenRouter entry gives canonical_slug prime-intellect/intellect-4-20261218 (a dated slug, so a snapshot per ADR-037; one dated snapshot is known, so this model keeps no snapshots field), hugging_face_id PrimeIntellect/INTELLECT-4 and is_open_weight true; context_length 1048576, max_completion_tokens 131072, text in and text out at these reads. No benchmark id or calibration line in data/benchmarks.json covers this name, so no FT Intelligence score is recorded (status none in data/ft_scores.json)."
 }
 ]

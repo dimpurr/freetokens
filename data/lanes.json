@@ -6720,38 +6720,38 @@
   "note": "Liquid AI's 1.7B agent model: 256K context, 8K max completion, text only, tools and structured outputs. OpenRouter's canonical slug liquid/lfm-3-1.7b-20261106 carries a date, so treat it as a snapshot (ADR-037); its page description says prompts and outputs may be retained and used."
  },
  {
-  "id": "lfm3-1.7b-kilo",
-  "model": "lfm3-1.7b",
-  "channel": "Kilo Code",
-  "type": "agent_tool",
-  "model_id": "liquid/lfm-3-1.7b:free",
-  "free_condition": "works without signing in (Kilo Gateway \":free\" model)",
-  "meter": "per_model",
-  "limits_stated": {
-   "basis": "unpublished"
-  },
-  "limits_observed": null,
-  "started": {
-   "date": "2026-11-07",
-   "note": "first seen in the daily free-catalogue check"
-  },
-  "ends": {
-   "announced": null,
-   "expected": null,
-   "confidence": "none"
-  },
-  "data_policy": "may_train",
-  "status": "ended",
-  "checked": {
-   "date": "2026-12-12",
-   "method": "catalogue"
-  },
-  "volume": {
-   "tier": "daily",
-   "basis": "no limit published; the gateway list flags isFree with prompt and completion 0 at the 2026-11-07 check; this model not load-tested"
-  },
-  "note": "Same listing as the OpenRouter arm (Kilo shows the OpenRouter field mayTrainOnYourPrompts true); 256K context, 8K max completion, text only, tools and structured outputs."
+ "id": "lfm3-1.7b-kilo",
+ "model": "lfm3-1.7b",
+ "channel": "Kilo Code",
+ "type": "agent_tool",
+ "model_id": "liquid/lfm-3-1.7b:free",
+ "free_condition": "works without signing in (Kilo Gateway \":free\" model)",
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished"
  },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-11-07",
+  "note": "first seen in the daily free-catalogue check"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "may_train",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-19",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "no limit published; the gateway list flags isFree with prompt and completion 0 at the 2026-11-07 check; this model not load-tested"
+ },
+ "note": "Same listing as the OpenRouter arm (Kilo shows the OpenRouter field mayTrainOnYourPrompts true); 256K context, 8K max completion, text only, tools and structured outputs. History: the free id liquid/lfm-3-1.7b:free was first seen at the 2026-11-07 daily check, removed at the 2026-12-12 daily check (lane ended per the one-day rule) and is present again at $0 at our 2026-12-19 reads at 16:15:37Z and 16:20:42Z (isFree true, prompt/completion 0, 477 models), so this lane re-opened on 2026-12-19 when the id returned at $0; the paid base liquid/lfm-3-1.7b stays listed at isFree false throughout; the OpenRouter arm liquid/lfm-3-1.7b:free (lane lfm3-1.7b-or) was never removed and is left untouched"
+},
  {
   "id": "iceman-zen",
   "model": "iceman",
@@ -8454,12 +8454,13 @@
  "ends": {
   "announced": null,
   "expected": null,
-  "confidence": "none"
+  "confidence": "none",
+  "note": "the free tier this lane tracked has ended: z-ai/glm-5.3:free is no longer in the Kilo gateway model list (our 2026-12-19 reads at 16:15:37Z and 16:20:42Z, 477 models at each, no z-ai/glm-5.3:free id under the gateway's own isFree plus price-0 test, so there is no entry to price and isFree is unstated), while the seven paid z-ai/glm-5.3 ids stay listed in the same list (z-ai/glm-5.3 at 0.0000014 / 0.0000044, plus -fast, -flash, -flash:tee, -flashx, -flashx-legal and -prime; the -fast sibling is Kilo's own), the free arm retiring while the paid base remains, the same shape as glm-5.3-flash-zen; the 2026-12-19T09:00Z daily free-catalogue check first reported it gone and these two reads five minutes apart confirm the absence; no earlier absence is recorded in our files, which is evidence absence and not proof the :free id stayed listed; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded (ends.announced remains null); the OpenRouter arm of the same id (lane glm-5.3-or) is still at $0 at these reads and is left untouched, the judgement being per channel and not read across channels"
  },
  "data_policy": "may_train",
- "status": "listed",
+ "status": "ended",
  "checked": {
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "method": "catalogue"
  },
  "volume": {
@@ -8569,5 +8570,73 @@
   "basis": "Kilo gateway free listing; this model not load-tested"
  },
  "note": "Kilo gateway entry: name \"ScaleDown: Toolcall Fast (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 100000, max_completion_tokens 90000, text in and text out, created 2026-12-15T17:48:18Z, expiration_date null, inference_provider_ids [\"scaledown\"] (our 2026-12-16T21:36:58Z and 21:42:32Z reads; the two Kilo bodies differ only in fields unrelated to this id and the 10 free ids are identical between them). Kilo also lists the base scaledown/toolcall in the same list at prompt/completion 0 but isFree false, so the isFree rule does not collect it and it is registered only, and the tracked scaledown/toolcall:free is the separate lane scaledown-kilo; the -fast id is a distinct entry, not a rename of either. OpenRouter lists the same id at $0 as the separate lane toolcall-fast-or, recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "intellect-4-or",
+ "model": "intellect-4",
+ "channel": "OpenRouter",
+ "type": "router",
+ "model_id": "prime-intellect/intellect-4:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://openrouter.ai/api/v1/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-19",
+  "note": "first seen in the 2026-12-19 daily free-catalogue check; the models API created timestamp is 1797646072, which is 2026-12-18T02:07:52Z, and the canonical_slug prime-intellect/intellect-4-20261218 carries 2026-12-18 in the slug; both are entry fields and the lane is opened on the daily-report first-sighting of the :free id"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "not_checked",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-19",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "OpenRouter rate limit for a :free listing is not published; this model not load-tested"
+ },
+ "note": "OpenRouter entry: name \"Prime Intellect: INTELLECT-4 (free)\", pricing prompt and completion \"0\", context 1,048,576, max_completion_tokens 131072, text in and text out, canonical_slug prime-intellect/intellect-4-20261218 (a dated slug, so a snapshot per ADR-037; the model keeps one entry in data/models.json with no snapshots field because only this one dated snapshot is known), hugging_face_id PrimeIntellect/INTELLECT-4, is_open_weight true, reasoning mandatory with default effort max, endpoints /v1/chat/completions, /v1/completions, /v1/messages and /v1/responses, expiration_date null (our 2026-12-19 reads at 16:15:37Z and 16:20:42Z, 479 models at each, the entry for this id byte-identical between the reads although the whole OpenRouter body carries a per-visitor region probe). The public entry has no data-policy field, so retention and training are not checked on this channel. The paid prime-intellect/intellect-4 sits beside this $0 arm in the same list at prompt 0.0000001 / completion 0.0000004, so the free arm is identified by the :free suffix with the 0/0 price line. The Kilo gateway lists the same id at $0 as the separate lane intellect-4-kilo the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "intellect-4-kilo",
+ "model": "intellect-4",
+ "channel": "Kilo Code",
+ "type": "agent_tool",
+ "model_id": "prime-intellect/intellect-4:free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://api.kilo.ai/api/gateway/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-19",
+  "note": "first seen in the 2026-12-19 daily free-catalogue check; the gateway created timestamp is 1797646072, which is 2026-12-18T02:07:52Z, the same value OpenRouter gives for this id, so the catalogue entry is older than this free-listing report and the seed field is not read as the date the free arm appeared"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none"
+ },
+ "data_policy": "may_train",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-19",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "Kilo gateway free listing; this model not load-tested"
+ },
+ "note": "Kilo gateway entry: name \"Prime Intellect: INTELLECT-4 (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 1048576, max_completion_tokens 131072, text in and text out, created 1797646072, expiration_date null, inference_provider_ids [\"primeintellect\"] (our 2026-12-19 reads at 16:15:37Z and 16:20:42Z, 477 models at each, the response body byte-identical between the reads). The paid prime-intellect/intellect-4 sits beside this $0 arm in the same list at isFree false with prompt 0.0000001 / completion 0.0000004, so the free arm is identified by isFree true together with the :free suffix and not by the price line alone. OpenRouter lists the same id at $0 as the separate lane intellect-4-or the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
 }
 ]
