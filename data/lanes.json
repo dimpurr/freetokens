@@ -8489,12 +8489,13 @@
  "ends": {
   "announced": null,
   "expected": null,
-  "confidence": "none"
+  "confidence": "none",
+  "note": "the free tier this lane tracked has ended: the quiverai/arrow-2.5 id is still listed in the Vercel AI Gateway model list but is no longer $0 — the lane was added on a $0 basis (the 2026-12-16 daily free-catalogue check (09:01Z) and our 2026-12-16T21:36:58Z and 21:42:32Z reads priced it input/output 0), the 2026-12-19T09:00Z daily free-catalogue check first reported it gone, and VERIFY-1219's same-day 09:32:08Z, 09:37:22Z and 09:42:50Z reads plus this ticket's 2026-12-19T21:34:49Z, 21:40:56Z and 21:46:06Z reads of the 549-model list all price it input \"0.000004\" / output \"0.00002\" (input_cache_read \"0.0000004\" / input_cache_write \"0.000005\") with type language, so this single Vercel price field flipped from 0/0 to non-zero while the id stayed in the list and the free arm became paid — a price flip, not a catalogue removal, the id never left the directory; decided as an end by cpl request 6039e8d4 on the same basis as the three prior Vercel single-source price-flip ends subq-savant-1.4-vercel (2026-12-14), ampersand-v0.1-vercel (2026-11-28) and muse-ember-1.1-vercel (2026-12-16), and not on the xing4.1-preview-siliconflow dual-source basis because Vercel publishes no second price source; the total free window from the first daily report at 2026-12-16T09:01Z to the 2026-12-19T09:00Z report that first called it gone is at most 72 hours and the price change is dated to 2026-12-19; the sibling quiverai/arrow-2 carries the same input 0.000004 / output 0.00002 so arrow-2.5 is no longer the family's only free arm; no official free-to-paid notice was found in the public page read (evidence absent, not confirmed absent); closed per the one-day rule for catalogue removals (ADR-022) as a price-flip end, not a rename; no announced end date is recorded for this lane (ends.announced null)"
  },
  "data_policy": "unstated",
- "status": "listed",
+ "status": "ended",
  "checked": {
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "method": "catalogue"
  },
  "volume": {

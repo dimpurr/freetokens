@@ -5086,5 +5086,18 @@
     "url": "https://api.kilo.ai/api/gateway/models"
   },
   "text": "liquid/lfm-3-1.7b:free (lfm3-1.7b) is back in the Kilo gateway model list at prompt/completion 0 with isFree true and mayTrainOnYourPrompts true (expiration_date null) at our 2026-12-19 reads at 16:15:37Z and 16:20:42Z (477 models, the response body byte-identical between them); the free id had been removed at the 2026-12-12 daily check and the 2026-12-19T09:00Z daily check reported it present again, so the current free listing re-appeared by 2026-12-19; the paid base liquid/lfm-3-1.7b stays listed at isFree false (0.00000008 / 0.0000002); the OpenRouter arm liquid/lfm-3-1.7b:free (lane lfm3-1.7b-or) was never removed and is left untouched, the judgement being per channel; catalogue read only, no call was made"
+},
+{
+  "date": "2026-12-19",
+  "lanes": [
+    "arrow-2.5-vercel"
+  ],
+  "kind": "ended",
+  "end_date": "2026-12-19",
+  "source": {
+    "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+    "url": "https://ai-gateway.vercel.sh/v1/models"
+  },
+  "text": "quiverai/arrow-2.5 is still listed in the Vercel AI Gateway model list but is no longer $0: the 2026-12-19T09:00Z daily free-catalogue check (09:00Z) first reported it gone and VERIFY-1219's same-day 09:32:08Z, 09:37:22Z and 09:42:50Z reads plus this ticket's 2026-12-19T21:34:49Z, 21:40:56Z and 21:46:06Z reads of the 549-model list each find the id present but priced input \"0.000004\" / output \"0.00002\" (input_cache_read \"0.0000004\" / input_cache_write \"0.000005\", type language) under the channel's own price-0 test, while it was priced input/output 0 when this lane was added (the 2026-12-16 daily free-catalogue check (09:01Z) and our 2026-12-16T21:36:58Z and 21:42:32Z reads); this single Vercel price field flipped from 0/0 to non-zero with the id never leaving the directory, so this is a free-to-paid price flip and not a catalogue removal or a rename, and the sibling quiverai/arrow-2 carries the same 0.000004 / 0.00002 so arrow-2.5 is no longer the family's only free arm; the total free window from the first daily report 2026-12-16T09:01Z to the 2026-12-19T09:00Z report that first called it gone is at most 72 hours and the price change is dated to 2026-12-19; decided as an end by cpl request 6039e8d4 on the same basis as the three prior Vercel single-source price-flip ends subq-savant-1.4-vercel (2026-12-14), ampersand-v0.1-vercel (2026-11-28) and muse-ember-1.1-vercel (2026-12-16), not on the xing4.1-preview-siliconflow dual-source basis since Vercel publishes no second price source; no official free-to-paid notice was found in the public page read (evidence absent, not confirmed absent); closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
 }
 ]
