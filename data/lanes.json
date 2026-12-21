@@ -7969,12 +7969,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free tier this lane tracked has ended: the subquadratic/subq-savant-1.4 id is still listed in the Vercel AI Gateway model list but is no longer $0 — the lane was added on a $0 basis (the id flipped to input/output 0 on 2026-12-07 and our 2026-12-08T03:22Z, 2026-12-15T09:32:33Z and 2026-12-15T09:37:46Z reads priced it 0/0, and the 2026-12-16 through 2026-12-20 daily free-catalogue checks each carried it in the $0 set), the 2026-12-21T09:00Z daily free-catalogue check first reported it gone, and VERIFY-1221's same-day 09:32:17Z, 09:37:34Z and 09:43:38Z reads of the 549-model list (plus its 09:35:16Z and 09:41:46Z reads, all five response bodies byte-identical) all price it input \"0.00000005\" / output \"0.00000025\" (input_cache_read \"0.000000005\", type language), 0.05 / 0.25 per 1M, against the 0/0 this lane tracked, so this single Vercel price field flipped from 0/0 to non-zero while the id stayed in the list and the free arm became paid — a price flip, not a catalogue removal, the id never left the directory; the human-readable model page read the same morning prices the same id inputCost 0.05 / outputCost 0.25 / cachedInputCost 0.005 per 1M under a discountPricing block over its own list price (inputListCostTiers 0.10 / outputListCostTiers 0.50 per 1M), which is the pre-free 0.10/0.50 this lane's started note records, so the paid arm now runs at a discount rather than at the restored old price, and that page carries no free-to-paid notice (evidence absent, not confirmed absent); this is the second absence of this id since the free listing began — the 2026-12-14 daily check reported it gone at the pre-free 0.10/0.50 and it returned to $0 on 2026-12-15 (APPLY-1215) — and this time ADR-022's repeated check came back negative again, so the price change is dated to 2026-12-21 with the last daily $0 evidence at the 2026-12-20T09:00Z check; decided as an end on the basis cpl request 6039e8d4 set for the arrow-2.5-vercel price-flip shape, the same basis as muse-ember-1.1-vercel (2026-12-16) and ampersand-v0.1-vercel (2026-11-28) and this lane's own 2026-12-14 paid reads, since Vercel publishes no second price source and the dual-source xing4.1-preview-siliconflow basis does not apply; the same id on the Kilo gateway stays listed at prompt/completion \"0.00000005\" / \"0.00000025\" with isFree false and the id is absent from OpenRouter (registered only, no cross-channel assertion); if this id returns to $0 the reopen-candidate channel applies (gemma-4-31b-it-kilo); closed per the one-day rule for catalogue removals (ADR-022) as a price-flip end, not a rename; no announced end date is recorded for this lane (ends.announced null)"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-15",
+   "date": "2026-12-21",
    "method": "catalogue"
   },
   "volume": {
