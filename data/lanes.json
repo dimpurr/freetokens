@@ -8524,12 +8524,13 @@
  "ends": {
   "announced": null,
   "expected": null,
-  "confidence": "none"
+  "confidence": "none",
+  "note": "scaledown/toolcall-fast:free is gone from the OpenRouter models API: the 2026-12-23 daily free-catalogue check (09:00Z) first reported it gone and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z (488 models, the response body byte-identical between the 09:41:46Z and 09:47:07Z reads) each found no scaledown/toolcall-fast id at all, free or paid, so there is no entry left to price; the distinct id scaledown/toolcall:free stays listed at prompt/completion 0 as the separate lane scaledown-or, so this is the -fast arm being removed and not a rename of that base; it is a removal, not a price flip (the id has no price field to flip), unlike the arrow-2.5-vercel price-flip precedent; the id had been listed since the 2026-12-16 check (about seven days), so this is well past the transient-flip grace a freshly listed lane gets and is judged, not registered; closed per the one-day rule for catalogue removals (ADR-022); the model stays in the inventory and the Kilo arm of the same id is closed on its own lane, the judgement being per channel and not read as cross-channel proof; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
  },
  "data_policy": "not_checked",
- "status": "listed",
+ "status": "ended",
  "checked": {
-  "date": "2026-12-16",
+  "date": "2026-12-23",
   "method": "catalogue"
  },
  "volume": {
@@ -8558,12 +8559,13 @@
  "ends": {
   "announced": null,
   "expected": null,
-  "confidence": "none"
+  "confidence": "none",
+  "note": "scaledown/toolcall-fast:free is gone from the Kilo gateway model list: the 2026-12-23 daily free-catalogue check (09:00Z) first reported it gone and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z (478 models, the response body byte-identical across all three reads) each found no scaledown/toolcall-fast id at all, free or paid, so there is no entry left to price; the distinct id scaledown/toolcall:free stays listed at prompt/completion 0 with isFree true as the separate lane scaledown-kilo and the base scaledown/toolcall stays listed with isFree false, so this is the -fast arm being removed and not a rename of either; it is a removal, not a price flip (the id has no price field to flip), unlike the arrow-2.5-vercel price-flip precedent; the id had been listed since the 2026-12-16 check (about seven days), so this is well past the transient-flip grace a freshly listed lane gets and is judged, not registered; closed per the one-day rule for catalogue removals (ADR-022); the model stays in the inventory and the OpenRouter arm of the same id is closed on its own lane, the judgement being per channel and not read as cross-channel proof; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
  },
  "data_policy": "may_train",
- "status": "listed",
+ "status": "ended",
  "checked": {
-  "date": "2026-12-16",
+  "date": "2026-12-23",
   "method": "catalogue"
  },
  "volume": {

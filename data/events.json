@@ -5124,5 +5124,31 @@
     "url": "https://api.kilo.ai/api/gateway/models"
   },
   "text": "reflection/beam-contributor (beam) is back in the Kilo gateway model list at prompt/completion 0 with isFree true and mayTrainOnYourPrompts true at our 2026-12-22 reads at 09:31:27Z, 09:37:01Z and 09:43:01Z (480 models, the response body byte-identical between the 09:37:01Z and 09:43:01Z reads); the free id had been removed by the 2026-12-15 and 2026-12-16 daily checks and the lane ended on 2026-12-16 per the one-day rule (ADR-022), so the current free listing re-appeared by 2026-12-22; the paid family arm reflection/beam-1.0-501b-a23b stays listed at isFree false (0.125 / 0.4 per 1M) and the Vercel and Go beam-contributor arms are left untouched, the judgement being per channel; the BEAMSELF-1212 self-test exclusion on the beam model record is unaffected; catalogue read only, no call was made"
-}
+},
+  {
+    "date": "2026-12-23",
+    "lanes": [
+      "toolcall-fast-or"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-23",
+    "text": "scaledown/toolcall-fast:free (toolcall-fast) is gone from the OpenRouter models API: the 2026-12-23 daily free-catalogue check (09:00Z) first reported it gone and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z (488 models, the response body byte-identical between the 09:41:46Z and 09:47:07Z reads) each found no scaledown/toolcall-fast id at all, free or paid; the distinct scaledown/toolcall:free stays listed at prompt/completion 0 as the separate lane scaledown-or, so the -fast arm was removed rather than renamed or repriced; the id had been listed at $0 since the 2026-12-16 check, so the free window ran about seven days; closed per the one-day rule for catalogue removals (ADR-022), the judgement is per channel and the Kilo arm of the same id is closed on its own lane, and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "lanes": [
+      "toolcall-fast-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-23",
+    "text": "scaledown/toolcall-fast:free (toolcall-fast) is gone from the Kilo gateway model list: the 2026-12-23 daily free-catalogue check (09:00Z) first reported it gone and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z (478 models, the response body byte-identical across all three reads) each found no scaledown/toolcall-fast id at all, free or paid; the distinct scaledown/toolcall:free stays listed at prompt/completion 0 with isFree true as the separate lane scaledown-kilo and the base scaledown/toolcall stays listed with isFree false, so the -fast arm was removed rather than renamed or repriced; the id had been listed at $0 since the 2026-12-16 check, so the free window ran about seven days; closed per the one-day rule for catalogue removals (ADR-022), the judgement is per channel and the OpenRouter arm of the same id is closed on its own lane, and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
+  }
 ]
