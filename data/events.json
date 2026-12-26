@@ -5150,5 +5150,55 @@
       "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
       "url": "https://api.kilo.ai/api/gateway/models"
     }
+  },
+{
+  "date": "2026-12-25",
+  "lanes": [
+    "particle-1-or"
+  ],
+  "kind": "listed",
+  "source": {
+    "label": "Daily free-catalogue check of the OpenRouter models API (own tool)",
+    "url": "https://openrouter.ai/api/v1/models"
+  },
+  "text": "particle-ai/particle-1:free (Particle AI: Particle-1 (free)) is back in the OpenRouter models API at prompt/completion 0 at our 2026-12-25 reads at 21:31:52Z and 21:36:58Z (490 models, the response body byte-identical between the reads); the 2026-12-23 daily check reported it back at $0 (VERIFY-1223 same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z, 488 models, the response body byte-identical between the 09:41:46Z and 09:47:07Z reads); the free id had been reported gone by the 2026-12-10 daily check and the lane closed on 2026-12-10 per the one-day rule (ADR-022), and it first appeared at the 2026-11-21 daily check; the paid particle-ai/particle-1 stays listed at prompt 0.00000007 / completion 0.0000005; the Kilo arm of the same id is judged on its own lane and no assertion is made across channels; catalogue read only, no call was made"
+},
+{
+  "date": "2026-12-25",
+  "lanes": [
+    "particle-1-kilo"
+  ],
+  "kind": "listed",
+  "source": {
+    "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+    "url": "https://api.kilo.ai/api/gateway/models"
+  },
+  "text": "particle-ai/particle-1:free (Particle AI: Particle-1 (free)) is back in the Kilo gateway model list at prompt/completion 0 with isFree true and mayTrainOnYourPrompts true at our 2026-12-25 reads at 21:31:52Z and 21:36:58Z (480 models, the id entry byte-identical between the reads); the 2026-12-23 daily check reported it back at $0 (VERIFY-1223 same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z, 478 models, the response body byte-identical across the three reads); the free id had been reported gone by the 2026-12-10 daily check and the lane closed on 2026-12-10 per the one-day rule (ADR-022), and it first appeared at the 2026-11-21 daily check; the paid entries particle-ai/particle-1 (isFree false) and particle/particle-1 (isFree false, 0.00000007 / 0.0000005) stay listed and are not this lane; the OpenRouter arm of the same id is judged on its own lane and no assertion is made across channels; catalogue read only, no call was made"
+  },
+  {
+    "date": "2026-12-24",
+    "lanes": [
+      "subq-savant-1.4-free-zen"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-24",
+    "text": "opencode/subq-savant-1.4-free (subq-savant-1.4) is gone from the OpenCode Zen model list: the 2026-12-24 daily free-catalogue check (09:00Z) first reported it gone, the 2026-12-25 daily check (09:00Z) reported it gone again, and our 2026-12-25 reads at 21:31:29Z, 21:37:06Z and 21:42:16Z (145 models, the response bodies differing only in the created timestamp generated at read time) each found no subq entry at all, free or paid; the list carries no paid sibling or successor subq id, so the free arm was removed rather than renamed or repriced; the id had been listed at $0 since the 2026-12-05 check, so the free window ran about 19 days; closed per the one-day rule for catalogue removals (ADR-022), the judgement is per channel and the OpenCode Go arm of the same id is closed on its own lane, and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "lanes": [
+      "subq-savant-1.4-free-go"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-24",
+    "text": "opencode-go/subq-savant-1.4-free (subq-savant-1.4) is gone from the OpenCode Go model list: the 2026-12-24 daily free-catalogue check (09:00Z) first reported it gone, the 2026-12-25 daily check (09:00Z) reported it gone again, and our 2026-12-25 reads at 21:31:31Z, 21:37:06Z and 21:42:16Z (42 models, the response bodies differing only in the created timestamp generated at read time) each found no subq-savant-1.4-free id at all, free or paid; in the same window the Go list carries the paid plain ids opencode-go/subq-savant-1.4 and opencode-go/subq-savant-1.5 at cost input 0.10 / cache read 0.01 / output 0.50 per 1M with release_date 2026-12-22, a paid replacement observed in the same window and not an announced rename (the same shape as muse-ember-1.1-free-go on 2026-12-16); the id had been listed at $0 since the 2026-12-06 check, so the free window ran about 18 days; closed per the one-day rule for catalogue removals (ADR-022), the judgement is per channel and the OpenCode Zen arm of the same id is closed on its own lane, and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
+      "url": "https://opencode.ai/zen/go/v1/models"
+    }
   }
 ]

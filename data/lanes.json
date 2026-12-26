@@ -7284,16 +7284,16 @@
    "confidence": "none"
   },
   "data_policy": "not_checked",
-  "status": "ended",
+  "status": "listed",
   "checked": {
-   "date": "2026-12-10",
+   "date": "2026-12-25",
    "method": "catalogue"
   },
   "volume": {
    "tier": "taste",
    "basis": "50 requests a day without credits (stated)"
   },
-  "note": "OpenRouter entry \"Particle AI: Particle-1 (free)\", canonical slug particle-ai/particle-1-20261027, 1,048,576 context, 131,072 max completion, text and image in, expiration_date null; the public models API entry carries no data-policy field (read 2026-11-21). The same id is listed free on Kilo."
+  "note": "OpenRouter entry \"Particle AI: Particle-1 (free)\", canonical slug particle-ai/particle-1-20261027, 1,048,576 context, 131,072 max completion, text and image in, expiration_date null; the public models API entry carries no data-policy field (read 2026-11-21). History: the free id particle-ai/particle-1:free first appeared at the 2026-11-21 daily check; it flipped back to $0 from the 2026-12-03 check and stayed at $0 through the 2026-12-09 check (the 2026-12-03/04 flip was registered and the earlier ended closing was retracted on 2026-12-06, reverting the lane to listed), was reported gone by the 2026-12-10 daily check and the lane closed on 2026-12-10 per the one-day rule (ADR-022); the 2026-12-23 daily check reported it back at $0 and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z found it at $0 (488 models), and it is still present at prompt/completion 0 at our 2026-12-25 reads at 21:31:52Z and 21:36:58Z (490 models, the response body byte-identical between the reads), so this lane re-opened on 2026-12-25 when the id returned at $0; the paid particle-ai/particle-1 stays listed at prompt 0.00000007 / completion 0.0000005; the Kilo arm of the same id is judged on its own lane and no call was made."
  },
  {
   "id": "particle-1-kilo",
@@ -7318,12 +7318,12 @@
    "confidence": "none"
   },
   "data_policy": "may_train",
-  "status": "ended",
+  "status": "listed",
   "checked": {
-   "date": "2026-12-10",
+   "date": "2026-12-25",
    "method": "catalogue"
   },
-  "note": "Kilo gateway free arm (isFree true, prompt 0 / completion 0, mayTrainOnYourPrompts true, expiration_date null); 1,048,576 context, 131,072 max completion per the gateway entry (read 2026-11-21). The same id is free on OpenRouter."
+  "note": "Kilo gateway free arm (isFree true, prompt 0 / completion 0, mayTrainOnYourPrompts true, expiration_date null), 1,048,576 context, 131,072 max completion. History: first appeared free at the 2026-11-21 check, flipped back to $0 from the 2026-12-03 check through 2026-12-09 (the 2026-12-03/04 flip was registered and the earlier ended closing was retracted on 2026-12-06, reverting the lane to listed), was reported gone and closed on 2026-12-10 per the one-day rule (ADR-022); the 2026-12-23 daily check reported it back at $0 and our same-day reads at 09:36:29Z, 09:41:46Z and 09:47:07Z found it at $0 (478 models, the response body byte-identical across the three reads), and it is still present at isFree true with prompt/completion 0 at our 2026-12-25 reads at 21:31:52Z and 21:36:58Z (480 models, the id entry byte-identical between the reads; the response body differed only in two unrelated z-ai entries), so this lane re-opened on 2026-12-25 when the id returned at $0; the paid entries particle-ai/particle-1 (isFree false) and particle/particle-1 (isFree false, 0.00000007 / 0.0000005) stay listed and are not this lane; the OpenRouter arm of the same id is judged on its own lane and no call was made."
  },
  {
   "id": "hy4-flash-zen",
@@ -7900,12 +7900,12 @@
    "announced": null,
    "expected": null,
    "confidence": "none",
-   "note": "Officially described as free for a limited time; no end date published"
+   "note": "Officially described as free for a limited time; no end date published; the free id opencode/subq-savant-1.4-free is gone from the OpenCode Zen model list: the 2026-12-24 daily free-catalogue check (09:00Z) first reported it gone, the 2026-12-25 daily check (09:00Z) reported it gone again, and our 2026-12-25 reads at 21:31:29Z, 21:37:06Z and 21:42:16Z (145 models, 10 in the $0 set; the response bodies differ only in the per-entry created timestamp generated at read time, all model ids and other fields are identical across the three reads) each found no subq entry at all in the Zen list, free or paid, so there is no entry left to price; this is a catalogue removal, not a price flip (the free id is no longer listed, so there is no price field to flip), unlike the subq-savant-1.4-vercel end of 2026-12-21 on the separate Vercel lane, which was a price flip on the paid base id; no paid sibling or successor subq id appears in the Zen list; the id had been listed since the 2026-12-05 daily check (about 19 days), well past the transient grace a freshly listed lane gets, so it is judged, not registered; closed per the one-day rule for catalogue removals (ADR-022); the OpenCode Go arm of the same id is closed on its own lane, the judgement being per channel and not read as cross-channel proof; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   },
   "data_policy": "may_train",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-06",
+   "date": "2026-12-24",
    "method": "catalogue"
   },
   "volume": {
@@ -8004,12 +8004,12 @@
    "announced": null,
    "expected": null,
    "confidence": "none",
-   "note": "Officially described as free for a limited time; no end date published"
+   "note": "Officially described as free for a limited time; no end date published; the free id opencode-go/subq-savant-1.4-free is gone from the OpenCode Go model list: the 2026-12-24 daily free-catalogue check (09:00Z) first reported it gone, the 2026-12-25 daily check (09:00Z) reported it gone again, and our 2026-12-25 reads at 21:31:31Z, 21:37:06Z and 21:42:16Z (42 models, 2 in the $0 set; the response bodies differ only in the per-entry created timestamp generated at read time, all model ids and other fields are identical across the three reads) each found no subq-savant-1.4-free id at all, free or paid, so there is no entry left to price; in the same window the Go list carries the paid plain ids opencode-go/subq-savant-1.4 and opencode-go/subq-savant-1.5 at cost input 0.10 / cache read 0.01 / output 0.50 per 1M with release_date and last_updated 2026-12-22 (status beta; the created field tracks the read time and is not used), a paid replacement observed in the same window and not an announced rename (the catalogue carries no rename or price-change notice), the same shape as muse-ember-1.1-free-go (2026-12-16); this is a catalogue removal, not a price flip (the free id is no longer listed, so there is no price field to flip), unlike the subq-savant-1.4-vercel end of 2026-12-21 on the separate Vercel lane, which was a price flip on the paid base id; the id had been listed since the 2026-12-06 daily check (about 18 days), well past the transient grace a freshly listed lane gets, so it is judged, not registered; closed per the one-day rule for catalogue removals (ADR-022); the OpenCode Zen arm of the same id is closed on its own lane, the judgement being per channel and not read as cross-channel proof; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-08",
+   "date": "2026-12-24",
    "method": "catalogue"
   },
   "volume": {
