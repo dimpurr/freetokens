@@ -46,7 +46,7 @@ No cookies, no session replay, no autocapture. PostHog runs with memory-only per
 | `copy_model_id` | the copy button next to a model ID | `model_id` |
 | `est_open` | opening an EST evidence panel | page, section |
 
-The runner scripts that hold host names and own IPs are private: `.private/observe-fetch.sh` (fetches 8 days of logs from kafu) and the Hermes wrapper `~/.hermes/scripts/freetokens-observe.sh`.
+The runner scripts that hold host names and own IPs are private: `.private/observe-fetch.sh` (fetches up to 60 days of logs from kafu and keeps monthly archives locally under `OUTDIR/YYYY-MM/`) and the Hermes wrapper `~/.hermes/scripts/freetokens-observe.sh`.
 
 ## §3 Definitions
 
@@ -72,7 +72,7 @@ The runner scripts that hold host names and own IPs are private: `.private/obser
 ## §5 Query recipes
 
 ```bash
-# last 8 days of logs, then this week's numbers
+# up to 60 days of logs (plus local monthly archives), then this week's numbers
 .private/observe-fetch.sh ~/scratch/DimResearchS/freetokens-observe
 FT_OBSERVE_IGNORE_IPS=… python3 tools/observe.py logs ~/scratch/DimResearchS/freetokens-observe/{shared,freetokens}.log
 

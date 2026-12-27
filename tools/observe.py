@@ -506,7 +506,11 @@ def report(kind, log_files, watch_path):
                "ai_answer_clicks": tot("ai_landing_hits") if log_files else None,
                "ai_assistant_reads": sum(days[d]["ai_user_bots"].get(bot, 0) for d in last for bot in AI_READERS) if log_files else None,
                "outbound_clicks": ev.get("outbound_click") if ev else None,
-               "google_clicks": g.get("clicks"), "google_impressions": g.get("impressions")}
+               "google_clicks": g.get("clicks"), "google_impressions": g.get("impressions"),
+               # coverage denominator kept with the snapshot (POSTHOG-1209 §P4): same 7-day window and tot() calibre as the coverage line
+               "human_views": tot("human_views") if log_files else None,
+               "fam_human_views": {f: sum(days[d]["fam_human_views"][f] for d in last) for f in ("chrome", "firefox", "edge", "mobile")} if log_files else None,
+               "pooled_views": tot("pooled_views") if log_files else None}
         wd = week_dir(log_files)  # last week is the previous run's own snapshot: logs rotate after 14 days, PostHog and Search Console answer only for a rolling 7 days
         olds = sorted(p for p in wd.glob("*.json") if len(p.stem) == 10 and p.stem != cur["week"]) if wd.is_dir() else []
         prev = json.loads(olds[-1].read_text()) if olds and (dt.date.fromisoformat(olds[-1].stem) - dt.date.today()).days >= -20 else {}
