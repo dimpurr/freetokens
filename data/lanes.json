@@ -3432,12 +3432,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "dots-3-note-preview-free is gone from the AIHubMix model list: last confirmed present in our 2026-10-31 catalogue check, the 2026-12-28 daily free-catalogue check (09:01Z) first reported it gone (no earlier gone report in the retained daily history of 2026-12-15 to 2026-12-27) and our same-day reads at 09:31:42Z, 09:33:23Z and 09:35:06Z of the 622-model list (38 -free ids, none of them this one; the response body byte-identical across the three reads) each found no dots-3-note-preview-free id and no dots entry at all, free or paid; the list carries no price field, so there is no entry left to price and this is a catalogue removal, not a price flip; the vendor's per-model llms.txt at https://aihubmix.com/model/dots-3-note-preview-free/llms.txt states \"This model has been retired. Requests return 404 model_retired.\" and that this id is no longer a live integration target (HTTP 200 at 2026-12-28T09:32:12Z), so this is an official retirement (ADR-022 evidence class 4) rather than a bare catalogue absence; the id had been listed at $0 since the 2026-10-06 check (first seen 2026-10-06; started.date not recorded), so the free window ran about 83 days; closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   },
   "data_policy": "not_checked",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-10-31",
+   "date": "2026-12-28",
    "method": "catalogue"
   },
   "volume": {

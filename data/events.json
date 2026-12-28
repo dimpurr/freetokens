@@ -5200,5 +5200,18 @@
       "label": "Daily free-catalogue check of the OpenCode Go model list (own tool)",
       "url": "https://opencode.ai/zen/go/v1/models"
     }
+  },
+  {
+    "date": "2026-12-28",
+    "lanes": [
+      "dots-3-note-preview-aihubmix"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-28",
+    "text": "dots-3-note-preview-free is gone from the AIHubMix model list: last confirmed present in our 2026-10-31 catalogue check, the 2026-12-28 daily free-catalogue check (09:01Z) first reported it gone and our same-day reads at 09:31:42Z, 09:33:23Z and 09:35:06Z of the 622-model list (38 -free ids, none of them this one; the response body byte-identical across the three reads) each found no dots-3-note-preview-free id and no dots entry at all, free or paid; the list carries no price field; the vendor's per-model llms.txt states \"This model has been retired. Requests return 404 model_retired.\" and that this id is no longer a live integration target (HTTP 200 at 2026-12-28T09:32:12Z), so this is an official retirement (ADR-022 evidence class 4) rather than a bare catalogue absence; the id had been listed at $0 since the 2026-10-06 check, so the free window ran about 83 days; closed per the one-day rule for catalogue removals (ADR-022), and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the AIHubMix model list (own tool)",
+      "url": "https://api.aihubmix.com/v1/models"
+    }
   }
 ]
