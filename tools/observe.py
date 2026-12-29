@@ -27,7 +27,7 @@ SITE = "https://freetokens.fyi"
 STALE_DAYS = 7  # a live lane not re-checked for this long is due for a re-check (shown on the site too)
 UA = {"User-Agent": "freetokens-observe/1 (+https://freetokens.fyi)"}
 
-LINE = re.compile(r'(\S+) \S+ \S+ \[(\d+/\w+/\d+):[^\]]+\] "(\S+) (\S+)[^"]*" (\d+) \S+ "([^"]*)" "([^"]*)"')
+LINE = re.compile(r'(\S+) \S+ \S+ \[(\d+/\w+/\d+):[^\]]+\] "(\S+) (\S+)[^"]*" (\d+) \S+ "([^"]*)" "([^"]*)"(?: (\S+) (\S+))?')  # optional tail: nginx $http_dnt $http_sec_gpc (missing header -> -)
 # paths only freetokens serves: used to pick our lines out of kafu's shared log (before 2026-10-08 the site had no log of its own)
 SITE_PATH = re.compile(r"^/zh(\?|$)|^/(zh/)?(models/|channels/|makers|offers|lanes|timeline|methodology|blog|about|assets/(data|common)\.js|assets/hi\.txt|feed\.xml|og\.png|llms\.txt)")  # /zh: Chinese pages (ADR-010)
 BEACON = "/assets/hi.txt"  # the count request (build.py BEACON_SNIPPET)
@@ -123,7 +123,7 @@ def parse_logs(files):
     days = defaultdict(lambda: {"views": 0, "visitors": set(), "browsers": set(), "humans": set(), "beacons": 0, "view_ips": Counter(), "unknown_ua": Counter(), "feed_subs": {}, "pages": Counter(), "referrers": Counter(),
                                 "llm_bots": Counter(), "search_bots": Counter(), "other_bots": 0, "feed": 0, "llms_txt": 0,
                                  "ai_user_pages": Counter(), "ai_user_bots": Counter(), "ai_landings": Counter(), "famviews": Counter(),
-                                 "google_ref_ip": Counter()})  # Google-referring page views per IP, so the day's beacon set can split verified/unverified
+                                 "google_ref_ip": Counter(), "dnt_view_ip": Counter()})  # Google-referring page views per IP, so the day's beacon set can split verified/unverified
     USER_FETCH = ("ChatGPT-User", "Perplexity-User", "Claude-User", "MistralAI-User", "OpenCode-User")  # an assistant reading a page for a person, live
     for f in files:
         own_log = "freetokens" in Path(f).name  # site-specific log: every line is ours; shared log: our paths only
@@ -131,7 +131,7 @@ def parse_logs(files):
             m = LINE.match(line)
             if not m:
                 continue
-            ip, day, _, path, status, ref, ua = m.groups()
+            ip, day, _, path, status, ref, ua, dnt, _gpc = m.groups()
             own_ref = "freetokens.fyi" in ref
             if not own_log and not SITE_PATH.match(path) and not own_ref:
                 continue
@@ -168,6 +168,7 @@ def parse_logs(files):
                 d["browsers"].add(ip); continue
             if status.startswith("2") and not p.startswith("/assets") and not p.startswith("/ph/") and p not in ("/favicon.svg", "/robots.txt"):
                 d["views"] += 1; d["visitors"].add(ip); d["pages"][p] += 1; d["view_ips"][ip] += 1; d["famviews"][(fam(ua), ip)] += 1
+                if dnt == "1": d["dnt_view_ip"][ip] += 1
                 if is_google_referrer(ref): d["google_ref_ip"][ip] += 1  # same-IP-same-day beacon split is done in the output pass below
                 if ref not in ("", "-") and not own_ref and "freetoken.fyi" not in ref:  # typo-squat scanner ref denoised (2026-10-20)
                     d["referrers"][re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", ref)] += 1
@@ -176,12 +177,13 @@ def parse_logs(files):
         pooled = {ip for ip, n in d["view_ips"].items() if n >= POOLED_IP_VIEWS and ip in d["humans"]}
         hv = sum(n for ip, n in d["view_ips"].items() if ip in d["humans"] and ip not in pooled)
         pv = sum(n for ip, n in d["view_ips"].items() if ip in pooled)
+        dhv = sum(n for ip, n in d["dnt_view_ip"].items() if ip in d["humans"] and ip not in pooled)  # same human_views caliber
         fhv = {f: sum(n for (ff, ip), n in d["famviews"].items() if ff == f and ip in d["humans"] and ip not in pooled) for f in ("chrome", "firefox", "edge", "mobile")}
         grf = sum(d["google_ref_ip"].values())  # all page views whose referrer was Google (a browser-supplied string, not a search click)
         grfv = sum(n for ip, n in d["google_ref_ip"].items() if ip in d["humans"] and ip not in pooled)  # beacon-verified, same POOLED_IP_VIEWS call as human_views
         grfp = sum(n for ip, n in d["google_ref_ip"].items() if ip in pooled)  # dropped as fetch-pool: pooled IP is not a person even with a Google referrer
         out[k] = {"views": d["views"], "visitors": len(d["visitors"]), "browsers": len(d["browsers"]),
-                  "humans": len(d["humans"]), "human_views": hv, "fam_human_views": fhv, "pooled_views": pv, "pooled_ips": len(pooled),
+                  "humans": len(d["humans"]), "human_views": hv, "dnt_human_views": dhv, "fam_human_views": fhv, "pooled_views": pv, "pooled_ips": len(pooled),
                   "unverified_views": d["views"] - hv - pv, "beacons": d["beacons"],
                   "google_ref_views": grf, "google_ref_verified": grfv, "google_ref_pooled": grfp, "google_ref_unverified": grf - grfv - grfp,
                   "feed_subscribers": d["feed_subs"], "unknown_bots": d["unknown_ua"].most_common(10),
@@ -440,6 +442,7 @@ def report(kind, log_files, watch_path):
             days = parse_logs(log_files)
             last = sorted(days)[-7:]
             tot = lambda k: sum(days[d][k] for d in last)
+            pc = lambda a, b: f"{a / b:.0%}" if b else "n/a"
             pages, refs, llm, srch, aiu, ail = Counter(), Counter(), Counter(), Counter(), Counter(), Counter()
             for d in last:
                 pages.update(dict(days[d]["top_pages"])); refs.update(dict(days[d]["referrers"]))
@@ -496,12 +499,15 @@ def report(kind, log_files, watch_path):
                     f = "mobile" if t == "Mobile" else ("firefox" if "firefox" in bl or "fxios" in bl else ("edge" if "edge" in bl or bl.startswith("edg") else ("chrome" if "chrome" in bl or "chromium" in bl else "other")))
                     phf[f] += n
                 fhv = {f: sum(days[d]["fam_human_views"][f] for d in last) for f in ("chrome", "firefox", "edge", "mobile")}
-                pc = lambda a, b: f"{a / b:.0%}" if b else "n/a"
                 hv7 = tot("human_views")
                 big = max((days[d]["human_views"] for d in last), default=0)  # one day must not silently carry the week (POSTHOG-1209: 2026-12-03 was 53%)
                 skew = f" · ⚠️ {max(last, key=lambda d: days[d]['human_views'])} is {big / hv7:.0%} of the week" if hv7 and big / hv7 > 0.4 else ""
                 lines.append(f"     PostHog coverage · {last[0][5:]}–{last[-1][5:]} (log window): {ev.get('$pageview', 0)}/{hv7} = {pc(ev.get('$pageview', 0), hv7)} · " +
                              " · ".join(f"{f} {pc(phf[f], fhv[f])} ({phf[f]}/{fhv[f]})" for f in ("chrome", "firefox", "edge", "mobile")) + skew)
+        if log_files:  # coverage ceiling: visitors with DNT on are skipped by the front-end and send no event at all
+            dhv7, hv7d = tot("dnt_human_views"), tot("human_views")
+            lines.append(f"dnt human_views: {dhv7} ({(f'{dhv7 / hv7d:.0%}' if hv7d else '—')} of human_views)"
+                         " — ceiling on measurable human traffic: visitors whose browser sends DNT are skipped by the front-end and send no event at all")
         cur = {"week": dt.date.today().isoformat(),
                "ai_answer_clicks": tot("ai_landing_hits") if log_files else None,
                "ai_assistant_reads": sum(days[d]["ai_user_bots"].get(bot, 0) for d in last for bot in AI_READERS) if log_files else None,
@@ -509,6 +515,7 @@ def report(kind, log_files, watch_path):
                "google_clicks": g.get("clicks"), "google_impressions": g.get("impressions"),
                # coverage denominator kept with the snapshot (POSTHOG-1209 §P4): same 7-day window and tot() calibre as the coverage line
                "human_views": tot("human_views") if log_files else None,
+               "dnt_human_views": tot("dnt_human_views") if log_files else None,
                "fam_human_views": {f: sum(days[d]["fam_human_views"][f] for d in last) for f in ("chrome", "firefox", "edge", "mobile")} if log_files else None,
                "pooled_views": tot("pooled_views") if log_files else None}
         wd = week_dir(log_files)  # last week is the previous run's own snapshot: logs rotate after 14 days, PostHog and Search Console answer only for a rolling 7 days
