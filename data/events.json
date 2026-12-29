@@ -5213,5 +5213,18 @@
       "label": "Daily free-catalogue check of the AIHubMix model list (own tool)",
       "url": "https://api.aihubmix.com/v1/models"
     }
+  },
+  {
+    "date": "2026-12-29",
+    "lanes": [
+      "nemotron-3-ultra-kilo"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-29",
+    "text": "nvidia/nemotron-3-ultra-550b-a55b:free is gone from the Kilo gateway model list: the 2026-12-29 daily free-catalogue check (09:01Z) first reported it gone (no earlier gone report in the retained daily history of 2026-12-15 to 2026-12-28) and our same-day reads at 09:34:34Z, 09:36:05Z and 09:37:36Z of the 482-model list (11 ids under the gateway's own isFree plus prompt/completion price-0 test, none of them this one) each found no nvidia/nemotron-3-ultra-550b-a55b:free id and no nemotron-3-ultra :free variant; the paid base id nvidia/nemotron-3-ultra-550b-a55b stays listed with isFree false at prompt 0.0000006 / completion 0.0000024 per token (registered only), so this is a catalogue removal, not a price flip; the id had been listed at $0 since its 2026-06-04 catalogue record, so the free window ran about 208 days; closed per the one-day rule for catalogue removals (ADR-022), and no call was made against this id",
+    "source": {
+      "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
+      "url": "https://api.kilo.ai/api/gateway/models"
+    }
   }
 ]

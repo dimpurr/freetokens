@@ -560,12 +560,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "nvidia/nemotron-3-ultra-550b-a55b:free is gone from the Kilo gateway model list: the 2026-12-29 daily free-catalogue check (09:01Z) first reported it gone (no earlier gone report in the retained daily history of 2026-12-15 to 2026-12-28, so it was still in the free set at the 2026-12-28T09:01Z check and the removal window is at most 24 hours) and our same-day reads at 09:34:34Z, 09:36:05Z and 09:37:36Z of the 482-model list (11 ids under the gateway's own isFree plus prompt/completion price-0 test, none of them this one; the response bodies are byte-identical between the first two reads and the third differs only in one unrelated tencent/hy4.1-flash inference_provider_ids entry) each found no nvidia/nemotron-3-ultra-550b-a55b:free id and no nemotron-3-ultra :free variant at all; the paid base id nvidia/nemotron-3-ultra-550b-a55b stays listed with isFree false at prompt 0.0000006 / completion 0.0000024 / input_cache_read 0.00000012 per token (registered only, no cross-entry assertion), so this is a catalogue removal of the :free arm and not a price flip (the free id is no longer listed, so there is no price field to flip); the id had been listed at $0 since its 2026-06-04 catalogue record (started.date 2026-06-04), so the free window ran about 208 days; closed per the one-day rule for catalogue removals (ADR-022); the other free nemotron ids in the Kilo list belong to separate lanes and are untouched, the judgement being per channel and per id; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   },
   "data_policy": "may_train",
-  "status": "live",
+  "status": "ended",
   "checked": {
-   "date": "2026-11-10",
+   "date": "2026-12-29",
    "method": "catalogue"
   },
   "volume": {
