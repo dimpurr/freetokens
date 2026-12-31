@@ -7727,12 +7727,13 @@
   "ends": {
    "announced": null,
    "expected": null,
-   "confidence": "none"
+   "confidence": "none",
+   "note": "the free tier this lane tracked has ended: the scaledown/toolcall id is still listed in the Vercel AI Gateway model list but is no longer $0 — the lane was added on a $0 basis (the 2026-12-02 daily free-catalogue check; started.date 2026-12-02 and checked 2026-12-02, when pricing was input/output 0), the 2026-12-31T09:01Z daily free-catalogue check first reported it gone (no earlier gone report in the retained daily history of 2026-12-15 to 2026-12-30), and our same-day reads at 09:32:30Z, 09:34:10Z and 09:35:47Z of the 572-model list (the response body byte-identical across all three reads, 4 ids under the channel's type-language plus exact-zero price test, none of them this one) each find the id present with type \"language\" but priced input \"0.00000005\" / output \"0\" under the channel's own price-0 test, while it was priced input/output 0 when this lane was added; this single Vercel price field flipped from 0/0 to input 0.00000005 / output 0 with the id never leaving the directory, so this is a free-to-paid price flip and not a catalogue removal or a rename; decided as an end by cpl request 6039e8d4 on the same Vercel single-source price-flip basis as arrow-2.5-vercel (2026-12-19), not on the xing4.1-preview-siliconflow dual-source basis because Vercel publishes no second price source; the free window from the 2026-12-02 checked record to the 2026-12-31 daily report is about 29 days; no official free-to-paid notice was found in the public page read (evidence absent, not confirmed absent); closed per the one-day rule for catalogue removals (ADR-022) as a price-flip end, not a rename; no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   },
   "data_policy": "unstated",
-  "status": "listed",
+  "status": "ended",
   "checked": {
-   "date": "2026-12-02",
+   "date": "2026-12-31",
    "method": "catalogue"
   },
   "volume": {
@@ -8643,5 +8644,40 @@
   "basis": "Kilo gateway free listing; this model not load-tested"
  },
  "note": "Kilo gateway entry: name \"Prime Intellect: INTELLECT-4 (free)\", isFree true, pricing prompt and completion \"0\", mayTrainOnYourPrompts true, context_length 1048576, max_completion_tokens 131072, text in and text out, created 1797646072, expiration_date null, inference_provider_ids [\"primeintellect\"] (our 2026-12-19 reads at 16:15:37Z and 16:20:42Z, 477 models at each, the response body byte-identical between the reads). The paid prime-intellect/intellect-4 sits beside this $0 arm in the same list at isFree false with prompt 0.0000001 / completion 0.0000004, so the free arm is identified by isFree true together with the :free suffix and not by the price line alone. OpenRouter lists the same id at $0 as the separate lane intellect-4-or the same day; recorded per channel and not asserted to be the same endpoint. We have not called it."
+},
+{
+ "id": "crux-alpha-free-zen",
+ "model": "crux-alpha-free",
+ "channel": "OpenCode Zen",
+ "type": "agent_tool",
+ "model_id": "opencode/crux-alpha-free",
+ "free_condition": null,
+ "meter": "per_model",
+ "limits_stated": {
+  "basis": "unpublished",
+  "source": "https://opencode.ai/zen/v1/models"
+ },
+ "limits_observed": null,
+ "started": {
+  "date": "2026-12-31",
+  "note": "first seen in the 2026-12-31 daily free-catalogue check; the Zen entry gives release_date and last_updated 2026-12-30"
+ },
+ "ends": {
+  "announced": null,
+  "expected": null,
+  "confidence": "none",
+  "note": "Officially described as free for a limited time; no end date published"
+ },
+ "data_policy": "not_checked",
+ "status": "listed",
+ "checked": {
+  "date": "2026-12-31",
+  "method": "catalogue"
+ },
+ "volume": {
+  "tier": "daily",
+  "basis": "channel rule: Zen's free allowance is per IP per day; this model not load-tested"
+ },
+ "note": "Zen entry: name \"Crux-Alpha Free\", owned_by opencode, type chat, cost text input/cache-read/output 0/0/0, release_date and last_updated 2026-12-30, limit context 1,048,576 and output 131,072, open_weights false, modalities text and image/jpeg, image/png, image/webp, image/gif in and text out, tools and reasoning supported, description \"Stealth reasoning model, free for a limited time\" (our 2026-12-31T09:32:29Z, 09:34:09Z and 09:35:47Z reads, 144 models each time, 11 of them cost input/output 0/0; the entries differ only in the directory's per-read created timestamp). The entry carries no training or retention flag, so the data policy is not checked on this channel. The 2026-12-31 daily free-catalogue check first reported it as a new $0 id. We have not called it."
 }
 ]

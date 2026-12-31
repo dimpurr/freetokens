@@ -5226,5 +5226,30 @@
       "label": "Daily free-catalogue check of the Kilo Gateway model list (own tool)",
       "url": "https://api.kilo.ai/api/gateway/models"
     }
+  },
+  {
+    "date": "2026-12-31",
+    "lanes": [
+      "crux-alpha-free-zen"
+    ],
+    "kind": "listed",
+    "text": "opencode/crux-alpha-free (crux-alpha-free) is listed at cost text input/cache-read/output 0/0/0 in the OpenCode Zen model list: the 2026-12-31 daily free-catalogue check (09:01Z) first reported it as a new free id (no earlier new report in the retained daily history of 2026-12-15 to 2026-12-30) and our same-day reads at 09:32:29Z, 09:34:09Z and 09:35:47Z of the 144-model list (11 ids under the watch.py cost.text.input/output price-0 test, including this one; the response bodies differ only in the per-entry created timestamp generated at read time) each carry the raw id crux-alpha-free with name \"Crux-Alpha Free\", release_date and last_updated 2026-12-30, description \"Stealth reasoning model, free for a limited time\", 1,048,576 context, 131,072 output, text and image/jpeg, image/png, image/webp, image/gif in and text out, tools and reasoning supported, cost {\"text\":{\"input\":{\"price\":0,\"cache\":{\"read\":0}},\"output\":{\"price\":0}}}; the entry carries no training or retention flag, so the data policy is not checked on this channel; catalogue read only, no call was made",
+    "source": {
+      "label": "Daily free-catalogue check of the OpenCode Zen model list (own tool)",
+      "url": "https://opencode.ai/zen/v1/models"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "lanes": [
+      "scaledown-vercel"
+    ],
+    "kind": "ended",
+    "end_date": "2026-12-31",
+    "source": {
+      "label": "Daily free-catalogue check of the Vercel AI Gateway models API (own tool)",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    },
+    "text": "scaledown/toolcall is still listed in the Vercel AI Gateway model list but is no longer $0: the 2026-12-31 daily free-catalogue check (09:01Z) first reported it gone (no earlier gone report in the retained daily history of 2026-12-15 to 2026-12-30) and our same-day reads at 09:32:30Z, 09:34:10Z and 09:35:47Z of the 572-model list (the response body byte-identical across all three reads; 4 ids under the channel's type-language plus exact-zero price test, none of them this one) each find the id present with type \"language\", name \"Toolcall\" and owned_by scaledown but priced input \"0.00000005\" / output \"0\" (pricing input/output originally 0 when the lane was added at the 2026-12-02 check), so the entry's pricing input flipped from 0 to 0.00000005 while output stayed 0 and the id never left the directory; this is a free-to-paid price flip and not a catalogue removal or a rename; the free window from the 2026-12-02 checked record to the 2026-12-31 daily report is about 29 days; decided as an end by cpl request 6039e8d4 on the same Vercel single-source price-flip basis as arrow-2.5-vercel (2026-12-19), not on the xing4.1-preview-siliconflow dual-source basis because Vercel publishes no second price source; no official free-to-paid notice was found in the public page read (evidence absent, not confirmed absent); closed per the one-day rule for catalogue removals (ADR-022); no announced end date is recorded for this lane (ends.announced null); no call was made against this id"
   }
 ]
